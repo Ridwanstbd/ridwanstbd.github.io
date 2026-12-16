@@ -1,2 +1,2 @@
 # Ridwanstbd.github.io
-Ini adalah Portfolio milik Ridwan Setio Budi yang di buat menggunakan tailwind css
+Ini adalah Portfolio milik Ridwan Setio Budi. Satu file `index.html` mandiri (HTML, CSS, dan JS), tanpa proses build.
