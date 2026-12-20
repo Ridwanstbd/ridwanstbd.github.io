@@ -1,366 +1,1250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Remote Fullstack Developer — Ridwan Setio Budi</title>
-<meta name="description" content="Remote fullstack developer for business systems: POS, inventory, e-commerce and mobile apps. Projects from 600–5,000 USD, depending on scope.">
-<style>
-:root{--acc:#1240e0;--acc-dark:#0b2a99;--ink:#111;--mute:#555;--soft:#f2f5ff;--pad:clamp(16px,4vw,40px);--gap:clamp(14px,2.2vw,24px)}
-*,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
-body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:clamp(16px,.35vw + 15px,18px);line-height:1.6;color:var(--ink);background:#fff;overflow-x:clip;overflow-wrap:break-word}
-h1,h2,h3{line-height:1.15;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(28px,3.6vw + 14px,54px);letter-spacing:-.01em}
-h2{font-size:clamp(24px,2.2vw + 14px,38px)}
-h3{font-size:clamp(18px,.6vw + 15px,22px)}
-p{margin:0 0 14px}
-ul,ol{margin:0 0 14px;padding-left:22px}
-li{margin-bottom:8px}
-a{color:var(--acc)}
-section{padding:clamp(40px,7vw,96px) 0}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(var(--pad),env(safe-area-inset-left))}
-.narrow{max-width:800px}
-.alt{background:var(--soft)}
-img.foto{display:block;width:100%;height:auto;border:2px solid #000;background:#fff;margin:0 0 16px;object-fit:cover;border-radius:6px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;text-align:center;background:var(--acc);color:#fff;font-weight:700;font-size:clamp(16px,.4vw + 15px,18px);text-decoration:none;padding:14px 22px;border-radius:10px;margin:8px 0 10px;border:0;cursor:pointer;font-family:inherit}
-.btn:focus-visible,.filter button:focus-visible,.faq button:focus-visible,summary:focus-visible{outline:3px solid #000;outline-offset:3px}
-@media(min-width:560px){.btn{display:inline-flex;width:auto;padding:14px 32px}}
-@media(hover:hover){.btn:hover{background:var(--acc-dark)}.filter button:hover{background:#eef1ff}.filter button[aria-pressed="true"]:hover{background:#111}}
-.kecil{font-size:clamp(13px,.2vw + 13px,15px);color:var(--mute)}
-.isi-manual{background:#fff7c2;color:#222;padding:2px 6px;border-radius:4px;font-weight:600}
-.angka{font-weight:700;color:var(--acc)}
-.harga{font-size:clamp(19px,1vw + 15px,26px);font-weight:700;color:var(--ink)}
-.box{border:2px solid #000;border-radius:12px;padding:clamp(14px,2vw,22px);background:#fff;margin:0 0 18px}
-.teks-salin{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#eef1f8;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere;word-break:break-word}
-.grid{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--kolom,300px)),1fr))}
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Remote Fullstack Developer — Ridwan Setio Budi</title>
+    <meta
+      name="description"
+      content="Remote fullstack developer for business systems: POS, inventory, e-commerce and mobile apps. Projects from 600–5,000 USD, depending on scope."
+    />
+    <style>
+      :root {
+        --acc: #1240e0;
+        --acc-dark: #0b2a99;
+        --ink: #111;
+        --mute: #555;
+        --soft: #f2f5ff;
+        --pad: clamp(16px, 4vw, 40px);
+        --gap: clamp(14px, 2.2vw, 24px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        scroll-padding-top: 16px;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: clamp(16px, 0.35vw + 15px, 18px);
+        line-height: 1.6;
+        color: var(--ink);
+        background: #fff;
+        overflow-x: clip;
+        overflow-wrap: break-word;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+        margin: 0 0 0.5em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(28px, 3.6vw + 14px, 54px);
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: clamp(24px, 2.2vw + 14px, 38px);
+      }
+      h3 {
+        font-size: clamp(18px, 0.6vw + 15px, 22px);
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      ul,
+      ol {
+        margin: 0 0 14px;
+        padding-left: 22px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--acc);
+      }
+      section {
+        padding: clamp(40px, 7vw, 96px) 0;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding-inline: max(var(--pad), env(safe-area-inset-left));
+      }
+      .narrow {
+        max-width: 800px;
+      }
+      .alt {
+        background: var(--soft);
+      }
+      img.foto {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 2px solid #000;
+        background: #fff;
+        margin: 0 0 16px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 52px;
+        text-align: center;
+        background: var(--acc);
+        color: #fff;
+        font-weight: 700;
+        font-size: clamp(16px, 0.4vw + 15px, 18px);
+        text-decoration: none;
+        padding: 14px 22px;
+        border-radius: 10px;
+        margin: 8px 0 10px;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn:focus-visible,
+      .filter button:focus-visible,
+      .faq button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #000;
+        outline-offset: 3px;
+      }
+      @media (min-width: 560px) {
+        .btn {
+          display: inline-flex;
+          width: auto;
+          padding: 14px 32px;
+        }
+      }
+      @media (hover: hover) {
+        .btn:hover {
+          background: var(--acc-dark);
+        }
+        .filter button:hover {
+          background: #eef1ff;
+        }
+        .filter button[aria-pressed="true"]:hover {
+          background: #111;
+        }
+      }
+      .kecil {
+        font-size: clamp(13px, 0.2vw + 13px, 15px);
+        color: var(--mute);
+      }
+      .isi-manual {
+        background: #fff7c2;
+        color: #222;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+      .angka {
+        font-weight: 700;
+        color: var(--acc);
+      }
+      .harga {
+        font-size: clamp(19px, 1vw + 15px, 26px);
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .box {
+        border: 2px solid #000;
+        border-radius: 12px;
+        padding: clamp(14px, 2vw, 22px);
+        background: #fff;
+        margin: 0 0 18px;
+      }
+      .teks-salin {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        background: #eef1f8;
+        padding: 2px 6px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .grid {
+        display: grid;
+        gap: var(--gap);
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(min(100%, var(--kolom, 300px)), 1fr)
+        );
+      }
 
-/* Hero */
-.hero-grid{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
-.hero-media img.foto{aspect-ratio:16/10;margin:0}
-@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
-@media(max-width:899px){.hero-media{order:-1}.hero-media img.foto{max-height:46vh}}
+      /* Hero */
+      .hero-grid {
+        display: grid;
+        gap: clamp(20px, 4vw, 56px);
+        align-items: center;
+      }
+      .hero-media img.foto {
+        aspect-ratio: 16/10;
+        margin: 0;
+      }
+      @media (min-width: 900px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        }
+      }
+      @media (max-width: 899px) {
+        .hero-media {
+          order: -1;
+        }
+        .hero-media img.foto {
+          max-height: 46vh;
+        }
+      }
 
-/* Problem */
-#problem ol{display:grid;gap:12px;padding-left:24px}
+      /* Problem */
+      #problem ol {
+        display: grid;
+        gap: 12px;
+        padding-left: 24px;
+      }
 
-/* Gallery */
-.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.filter button{font:600 15px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;border:2px solid #000;background:#fff;color:#111;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
-.filter button[aria-pressed="true"]{background:#111;color:#fff}
-@media(max-width:479px){.filter{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}.filter button{flex:none;scroll-snap-align:start}}
-.karya{border:2px solid #000;border-radius:12px;background:#fff;padding:clamp(14px,1.6vw,18px);display:flex;flex-direction:column;height:100%}
-.karya img.foto{aspect-ratio:16/9;margin-bottom:12px}
-.karya .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.badge{font-size:13px;font-weight:700;padding:2px 9px;border-radius:4px;background:#e6ebff;color:var(--acc-dark)}
-.badge.demo{background:#ffe9c7;color:#7a4300}
-.karya h3{margin-bottom:8px}
-.karya dl{margin:0 0 10px}
-.karya dt{font-size:13px;font-weight:700;color:var(--mute);margin-top:8px}
-.karya dd{margin:0}
-.karya .hasil{font-weight:700;color:var(--acc);margin-top:auto;padding-top:8px}
-.karya .stack{font-size:14px;color:var(--mute);margin:6px 0 0}
-.lihat-lagi{margin-top:20px}
+      /* Gallery */
+      .filter {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 20px;
+      }
+      .filter button {
+        font:
+          600 15px/1.2 -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        border: 2px solid #000;
+        background: #fff;
+        color: #111;
+        border-radius: 999px;
+        padding: 9px 16px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      .filter button[aria-pressed="true"] {
+        background: #111;
+        color: #fff;
+      }
+      @media (max-width: 479px) {
+        .filter {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scroll-snap-type: x proximity;
+          padding-bottom: 6px;
+          margin-inline: calc(var(--pad) * -1);
+          padding-inline: var(--pad);
+        }
+        .filter button {
+          flex: none;
+          scroll-snap-align: start;
+        }
+      }
+      .karya {
+        border: 2px solid #000;
+        border-radius: 12px;
+        background: #fff;
+        padding: clamp(14px, 1.6vw, 18px);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .karya img.foto {
+        aspect-ratio: 16/9;
+        margin-bottom: 12px;
+      }
+      .karya .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .badge {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 4px;
+        background: #e6ebff;
+        color: var(--acc-dark);
+      }
+      .badge.demo {
+        background: #ffe9c7;
+        color: #7a4300;
+      }
+      .karya h3 {
+        margin-bottom: 8px;
+      }
+      .karya dl {
+        margin: 0 0 10px;
+      }
+      .karya dt {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--mute);
+        margin-top: 8px;
+      }
+      .karya dd {
+        margin: 0;
+      }
+      .karya .hasil {
+        font-weight: 700;
+        color: var(--acc);
+        margin-top: auto;
+        padding-top: 8px;
+      }
+      .karya .stack {
+        font-size: 14px;
+        color: var(--mute);
+        margin: 6px 0 0;
+      }
+      .lihat-lagi {
+        margin-top: 20px;
+      }
+      .karya {
+        position: relative;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .karya .buka {
+        align-self: flex-start;
+        margin-top: 12px;
+        padding: 8px 0;
+        min-height: 44px;
+        background: none;
+        border: 0;
+        color: var(--acc);
+        font:
+          700 15px/1.3 -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        text-align: left;
+      }
+      .karya .buka::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+      }
+      .karya .buka:focus-visible {
+        outline: none;
+      }
+      .karya:has(.buka:focus-visible) {
+        outline: 3px solid #000;
+        outline-offset: 3px;
+      }
+      .karya .jumlah {
+        font-size: 13px;
+        color: var(--mute);
+        margin: 4px 0 0;
+      }
+      @media (hover: hover) {
+        .karya.bisa-klik:hover {
+          transform: translate(-3px, -3px);
+          box-shadow: 6px 6px 0 #000;
+        }
+      }
 
-/* Benefits */
-.blok-grid{--kolom:320px;margin-bottom:18px}
-.blok{border:2px solid #000;border-top:6px solid var(--acc);border-radius:12px;padding:clamp(16px,2vw,24px);background:#fff}
-.blok h3{color:var(--acc-dark)}
-.blok p:last-child{margin-bottom:0}
+      /* Detail lightbox */
+      html:has(dialog[open]) {
+        overflow: hidden;
+      }
+      #detail {
+        width: min(880px, calc(100% - 24px));
+        max-width: none;
+        max-height: min(92vh, calc(100dvh - 24px));
+        padding: 0;
+        border: 2px solid #000;
+        border-radius: 14px;
+        color: var(--ink);
+        background: #fff;
+        overflow: hidden;
+      }
+      #detail[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      #detail::backdrop {
+        background: rgba(11, 13, 20, 0.72);
+      }
+      #detail .tutup {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 44px;
+        height: 44px;
+        border: 2px solid #000;
+        border-radius: 50%;
+        background: #fff;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 2;
+      }
+      #detail .tutup:focus-visible,
+      #detail .detail-nav button:focus-visible {
+        outline: 3px solid #000;
+        outline-offset: 2px;
+      }
+      .detail-scroll {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: clamp(18px, 3vw, 32px);
+        padding-top: clamp(18px, 3vw, 28px);
+      }
+      .detail-kepala {
+        padding-right: 52px;
+        margin-bottom: 18px;
+      }
+      .detail-kepala .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .detail-kepala h2 {
+        margin-bottom: 6px;
+      }
+      .ringkas {
+        display: grid;
+        gap: 4px 20px;
+        margin: 0 0 24px;
+        padding: 16px;
+        background: var(--soft);
+        border-radius: 10px;
+      }
+      @media (min-width: 640px) {
+        .ringkas {
+          grid-template-columns: 150px minmax(0, 1fr);
+        }
+      }
+      .ringkas dt {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--mute);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding-top: 3px;
+      }
+      .ringkas dd {
+        margin: 0 0 8px;
+      }
+      .ringkas dd.hasil {
+        font-weight: 700;
+        color: var(--acc);
+      }
+      .kep {
+        border-left: 4px solid var(--acc);
+        padding: 2px 0 2px clamp(12px, 2vw, 18px);
+        margin: 0 0 26px;
+      }
+      .kep h4 {
+        font-size: clamp(17px, 0.4vw + 15px, 19px);
+        margin: 0 0 8px;
+        line-height: 1.3;
+      }
+      .opsi {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px;
+      }
+      .opsi li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 12px;
+        border: 1px solid #d5d9e6;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        background: #fff;
+      }
+      .opsi li.dipilih {
+        border: 2px solid #0f7a3a;
+        background: #effaf3;
+      }
+      .opsi .tanda {
+        flex: none;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: #eceef3;
+        color: #444;
+        margin-top: 2px;
+      }
+      .opsi li.dipilih .tanda {
+        background: #0f7a3a;
+        color: #fff;
+      }
+      .kep .alasan {
+        margin: 0;
+      }
+      .lainnya {
+        margin-bottom: 24px;
+      }
+      .pelajaran {
+        background: #fffbe6;
+        border-color: #000;
+      }
+      .pelajaran p:last-child {
+        margin-bottom: 0;
+      }
+      .detail-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px clamp(12px, 2vw, 20px);
+        border-top: 2px solid #000;
+        background: #fff;
+      }
+      .detail-nav button {
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 2px solid #000;
+        border-radius: 8px;
+        background: #fff;
+        font:
+          600 15px/1.2 -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        cursor: pointer;
+        color: #111;
+      }
+      .detail-nav button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      @media (hover: hover) {
+        .detail-nav button:not(:disabled):hover,
+        #detail .tutup:hover {
+          background: #eef1ff;
+        }
+      }
+      @media (max-width: 599px) {
+        #detail {
+          width: 100%;
+          height: 100dvh;
+          max-height: 100dvh;
+          border: 0;
+          border-radius: 0;
+          margin: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .karya {
+          transition: none;
+        }
+        .karya.bisa-klik:hover {
+          transform: none;
+        }
+      }
 
-/* Testimonials */
-.tes-grid{--kolom:320px}
-.tes{border:2px solid #000;border-radius:12px;padding:16px;background:#fff}
-.tes img.foto{aspect-ratio:3/2}
-.tes .nama{display:inline-block;background:#ffd400;color:#000;font-weight:700;padding:3px 10px;border-radius:4px;margin-bottom:8px}
+      /* Benefits */
+      .blok-grid {
+        --kolom: 320px;
+        margin-bottom: 18px;
+      }
+      .blok {
+        border: 2px solid #000;
+        border-top: 6px solid var(--acc);
+        border-radius: 12px;
+        padding: clamp(16px, 2vw, 24px);
+        background: #fff;
+      }
+      .blok h3 {
+        color: var(--acc-dark);
+      }
+      .blok p:last-child {
+        margin-bottom: 0;
+      }
 
-/* About */
-.about-grid{display:grid;gap:clamp(20px,3vw,40px);align-items:start}
-.about-foto img.foto{aspect-ratio:1/1;max-width:320px}
-@media(min-width:760px){.about-grid{grid-template-columns:minmax(200px,300px) minmax(0,1fr)}.about-foto img.foto{max-width:none}}
-.box-grid{--kolom:280px}
-.box-grid .box{margin:0}
+      /* Testimonials */
+      .tes-grid {
+        --kolom: 320px;
+      }
+      .tes {
+        border: 2px solid #000;
+        border-radius: 12px;
+        padding: 16px;
+        background: #fff;
+      }
+      .tes img.foto {
+        aspect-ratio: 3/2;
+      }
+      .tes .nama {
+        display: inline-block;
+        background: #ffd400;
+        color: #000;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+      }
 
-/* FAQ */
-.faq button{display:block;width:100%;text-align:left;background:#fff;border:2px solid #000;border-radius:10px;padding:14px 48px 14px 16px;font:600 clamp(16px,.3vw + 15px,18px)/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;color:#111;cursor:pointer;position:relative;margin-top:12px;min-height:52px}
-.faq button::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1}
-.faq button[aria-expanded="true"]::after{content:"\2013"}
-.faq .jawab{display:none;padding:12px 16px 4px}
-.faq .jawab.buka{display:block}
+      /* About */
+      .about-grid {
+        display: grid;
+        gap: clamp(20px, 3vw, 40px);
+        align-items: start;
+      }
+      .about-foto img.foto {
+        aspect-ratio: 1/1;
+        max-width: 320px;
+      }
+      @media (min-width: 760px) {
+        .about-grid {
+          grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+        }
+        .about-foto img.foto {
+          max-width: none;
+        }
+      }
+      .box-grid {
+        --kolom: 280px;
+      }
+      .box-grid .box {
+        margin: 0;
+      }
 
-/* Footer, legal */
-footer{background:#0b0d14;color:#e9ecf7;padding:clamp(28px,5vw,48px) 0;font-size:15px}
-footer a{color:#9fb3ff}
-footer .kecil{color:#a2a8bd}
-.legal{padding:24px 0 calc(100px + env(safe-area-inset-bottom));font-size:15px}
-.legal details{border:1px solid #ccc;border-radius:10px;padding:12px 16px;margin:0 0 12px}
-.legal summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+      /* FAQ */
+      .faq button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: #fff;
+        border: 2px solid #000;
+        border-radius: 10px;
+        padding: 14px 48px 14px 16px;
+        font:
+          600 clamp(16px, 0.3vw + 15px, 18px)/1.4 -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: #111;
+        cursor: pointer;
+        position: relative;
+        margin-top: 12px;
+        min-height: 52px;
+      }
+      .faq button::after {
+        content: "+";
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 24px;
+        line-height: 1;
+      }
+      .faq button[aria-expanded="true"]::after {
+        content: "\2013";
+      }
+      .faq .jawab {
+        display: none;
+        padding: 12px 16px 4px;
+      }
+      .faq .jawab.buka {
+        display: block;
+      }
 
-/* Sticky CTA */
-#sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:2px solid #000;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:none;z-index:10}
-#sticky.tampil{display:block}
-#sticky .btn{margin:0 auto;width:100%;max-width:520px;display:flex}
-@media(min-width:1024px){#sticky{display:none!important}}
+      /* Footer, legal */
+      footer {
+        background: #0b0d14;
+        color: #e9ecf7;
+        padding: clamp(28px, 5vw, 48px) 0;
+        font-size: 15px;
+      }
+      footer a {
+        color: #9fb3ff;
+      }
+      footer .kecil {
+        color: #a2a8bd;
+      }
+      .legal {
+        padding: 24px 0 calc(100px + env(safe-area-inset-bottom));
+        font-size: 15px;
+      }
+      .legal details {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin: 0 0 12px;
+      }
+      .legal summary {
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+      }
 
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{#sticky,.filter,.lihat-lagi{display:none!important}section{padding:20px 0}}
-</style>
-</head>
-<body>
+      /* Sticky CTA */
+      #sticky {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.96);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border-top: 2px solid #000;
+        padding: 10px max(14px, env(safe-area-inset-right))
+          calc(10px + env(safe-area-inset-bottom))
+          max(14px, env(safe-area-inset-left));
+        display: none;
+        z-index: 10;
+      }
+      #sticky.tampil {
+        display: block;
+      }
+      #sticky .btn {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 520px;
+        display: flex;
+      }
+      @media (min-width: 1024px) {
+        #sticky {
+          display: none !important;
+        }
+      }
 
-<!-- ============ HERO ============ -->
-<section id="hero" class="alt">
-<div class="wrap hero-grid">
- <div>
-  <h1>Your backlog keeps growing. Hand the build to a developer who ships to production.</h1>
-  <p>I'm Ridwan, a remote fullstack developer (Laravel, React / Next.js, React Native, Node.js). I build POS, inventory, e-commerce and mobile systems that real businesses use every day, not demos that stay on a laptop.</p>
-  <p class="harga">Projects from 600–5,000 USD, depending on scope</p>
-  <!-- GANTI: cek ulang link checkout ini sebelum tayang -->
-  <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;to=ridwansetiobudi77@gmail.com&amp;su=Remote%20Fullstack%20Developer%20Opportunity">Email Me About Your Project</a>
-  <p class="kecil">Opens Gmail with my address and the subject already filled in. Just describe what you need and hit send.</p>
-  <p><a href="#karya">See my work first</a></p>
- </div>
- <div class="hero-media">
-  <!-- GANTI: ganti src ini dengan URL/path foto asli -->
-  <img class="foto" alt="Placeholder Hero Photo" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='500'%3E%3Crect%20width='100%25'%20height='100%25'%20fill='%23d9d9d9'/%3E%3Ctext%20x='50%25'%20y='50%25'%20font-family='sans-serif'%20font-size='40'%20fill='%23555'%20text-anchor='middle'%20dominant-baseline='middle'%3EHero%20Photo%3C/text%3E%3C/svg%3E">
- </div>
-</div>
-</section>
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        #sticky,
+        .filter,
+        .lihat-lagi,
+        #detail,
+        .karya .buka {
+          display: none !important;
+        }
+        section {
+          padding: 20px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="alt">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>
+            Your backlog keeps growing. Hand the build to a developer who ships
+            to production.
+          </h1>
+          <p>
+            I'm Ridwan, a remote fullstack developer (Laravel, React / Next.js,
+            React Native, Node.js). I build POS, inventory, e-commerce and
+            mobile systems that real businesses use every day, not demos that
+            stay on a laptop.
+          </p>
+          <p class="harga">Projects from 600–5,000 USD, depending on scope</p>
+          <!-- GANTI: cek ulang link checkout ini sebelum tayang -->
+          <a
+            class="btn"
+            href="https://mail.google.com/mail/?view=cm&amp;to=ridwansetiobudi77@gmail.com&amp;su=Remote%20Fullstack%20Developer%20Opportunity"
+            >Email Me About Your Project</a
+          >
+          <p class="kecil">
+            Opens Gmail with my address and the subject already filled in. Just
+            describe what you need and hit send.
+          </p>
+          <p><a href="#karya">See my work first</a></p>
+        </div>
+        <div class="hero-media">
+          <!-- GANTI: ganti src ini dengan URL/path foto asli -->
+          <img
+            class="foto"
+            alt="Placeholder Hero Photo"
+            src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='500'%3E%3Crect%20width='100%25'%20height='100%25'%20fill='%23d9d9d9'/%3E%3Ctext%20x='50%25'%20y='50%25'%20font-family='sans-serif'%20font-size='40'%20fill='%23555'%20text-anchor='middle'%20dominant-baseline='middle'%3EHero%20Photo%3C/text%3E%3C/svg%3E"
+          />
+        </div>
+      </div>
+    </section>
 
-<!-- ============ PROBLEM AGITATION ============ -->
-<section id="problem">
-<div class="wrap narrow">
-  <h2>Sound familiar?</h2>
-  <ol>
-    <li>Features you promised customers are still sitting in the backlog, and your own evenings disappear into code reviews?</li>
-    <li>You hired a freelancer once, then spent weeks chasing updates and untangling code nobody else could read?</li>
-    <li>The app works on the developer's laptop, but breaks the first day your staff actually use it?</li>
-  </ol>
-  <p>Every week that drags on costs you money and time you could spend growing the business, or at home with your family.</p>
-</div>
-</section>
+    <!-- ============ PROBLEM AGITATION ============ -->
+    <section id="problem">
+      <div class="wrap narrow">
+        <h2>Sound familiar?</h2>
+        <ol>
+          <li>
+            Features you promised customers are still sitting in the backlog,
+            and your own evenings disappear into code reviews?
+          </li>
+          <li>
+            You hired a freelancer once, then spent weeks chasing updates and
+            untangling code nobody else could read?
+          </li>
+          <li>
+            The app works on the developer's laptop, but breaks the first day
+            your staff actually use it?
+          </li>
+        </ol>
+        <p>
+          Every week that drags on costs you money and time you could spend
+          growing the business, or at home with your family.
+        </p>
+      </div>
+    </section>
 
-<!-- ============ PORTFOLIO / SELECTED WORK ============ -->
-<!-- GANTI: proyek ditambah/diubah lewat daftar KARYA di bagian script paling bawah file, bukan di sini -->
-<section id="karya" class="alt">
-<div class="wrap">
-  <h2>Selected work</h2>
-  <p>Each project is written the same way: the problem, what I built, and what changed. Tap a category to filter.</p>
-  <div class="filter" id="filter" role="group" aria-label="Filter projects by category"></div>
-  <div class="grid" id="karya-grid"></div>
-  <button type="button" class="btn lihat-lagi" id="lihat-lagi" hidden>Show more projects</button>
-  <p class="kecil">"Client project" = built for a real client. "Demo project" = built by me to show a skill, not for a client. Client source code stays private.</p>
-</div>
-</section>
+    <!-- ============ PORTFOLIO / SELECTED WORK ============ -->
+    <!-- GANTI: proyek ditambah/diubah lewat daftar KARYA di bagian script paling bawah file, bukan di sini -->
+    <section id="karya" class="alt">
+      <div class="wrap">
+        <h2>Selected work</h2>
+        <p>
+          Each project is written the same way: the problem, what I built, and
+          what changed. Tap a project to see the technical decisions behind it:
+          the options I weighed, what I chose, why, and what I'd do differently.
+          Each decision is labelled with my real role, so you can see which
+          calls were mine and which came from a lead.
+        </p>
+        <div
+          class="filter"
+          id="filter"
+          role="group"
+          aria-label="Filter projects by category"
+        ></div>
+        <div class="grid" id="karya-grid"></div>
+        <button type="button" class="btn lihat-lagi" id="lihat-lagi" hidden>
+          Show more projects
+        </button>
+        <p class="kecil">
+          "Client project" = built for a real client. "Demo project" = built by
+          me to show a skill, not for a client. Client source code stays
+          private.
+        </p>
+      </div>
+    </section>
 
-<!-- ============ BENEFIT BLOCKS ============ -->
-<section id="benefits">
-<div class="wrap">
-  <h2>What changes when I'm on your project</h2>
-  <div class="grid blok-grid">
+    <!-- ============ BENEFIT BLOCKS ============ -->
+    <section id="benefits">
+      <div class="wrap">
+        <h2>What changes when I'm on your project</h2>
+        <div class="grid blok-grid">
+          <div class="blok">
+            <h3>You review pull requests, not excuses</h3>
+            <p>
+              For 2+ years I've worked remotely with every change going through
+              a pull request and code review. On one e-commerce build, the work
+              shipped through
+              <span class="angka">35 reviewed pull requests</span>.
+            </p>
+            <p>
+              You see progress in small, readable steps. No silent weeks, no
+              surprise "big reveal" at the end.
+            </p>
+          </div>
 
-  <div class="blok">
-    <h3>You review pull requests, not excuses</h3>
-    <p>For 2+ years I've worked remotely with every change going through a pull request and code review. On one e-commerce build, the work shipped through <span class="angka">35 reviewed pull requests</span>.</p>
-    <p>You see progress in small, readable steps. No silent weeks, no surprise "big reveal" at the end.</p>
-  </div>
+          <div class="blok">
+            <h3>Systems that are still running years later</h3>
+            <p>
+              A multi-warehouse inventory system I built has been in daily
+              production use <span class="angka">since January 2024</span>. I
+              put the stock calculation in MySQL triggers, so the balance
+              updates in the same transaction as every movement.
+            </p>
+            <p>
+              It can't be skipped by a forgotten line of code. That's the kind
+              of decision that keeps your support inbox quiet.
+            </p>
+          </div>
 
-  <div class="blok">
-    <h3>Systems that are still running years later</h3>
-    <p>A multi-warehouse inventory system I built has been in daily production use <span class="angka">since January 2024</span>. I put the stock calculation in MySQL triggers, so the balance updates in the same transaction as every movement.</p>
-    <p>It can't be skipped by a forgotten line of code. That's the kind of decision that keeps your support inbox quiet.</p>
-  </div>
+          <div class="blok">
+            <h3>Hours of manual work cut to minutes</h3>
+            <p>
+              For a marketing supervisor who checked affiliate activity by hand,
+              I built an ROI dashboard with a courier API integration. Each
+              check went from
+              <span class="angka">1 hour to 10 minutes (−83%)</span>, with a
+              usability score of <span class="angka">91.35 (Excellent)</span>.
+            </p>
+            <p>
+              Your team gets their afternoons back, and you stop paying people
+              to copy numbers between tabs.
+            </p>
+          </div>
 
-  <div class="blok">
-    <h3>Hours of manual work cut to minutes</h3>
-    <p>For a marketing supervisor who checked affiliate activity by hand, I built an ROI dashboard with a courier API integration. Each check went from <span class="angka">1 hour to 10 minutes (−83%)</span>, with a usability score of <span class="angka">91.35 (Excellent)</span>.</p>
-    <p>Your team gets their afternoons back, and you stop paying people to copy numbers between tabs.</p>
-  </div>
+          <div class="blok">
+            <h3>Day one with real users doesn't fall apart</h3>
+            <p>
+              I test every module the way each user role will use it. On one
+              project, that caught <span class="angka">9 bugs</span> before
+              go-live.
+            </p>
+            <p>
+              When your staff log in for the first time, things work. You don't
+              spend launch week apologising.
+            </p>
+          </div>
 
-  <div class="blok">
-    <h3>Day one with real users doesn't fall apart</h3>
-    <p>I test every module the way each user role will use it. On one project, that caught <span class="angka">9 bugs</span> before go-live.</p>
-    <p>When your staff log in for the first time, things work. You don't spend launch week apologising.</p>
-  </div>
+          <div class="blok">
+            <h3>Hardware, mobile and the messy integrations</h3>
+            <p>
+              I've built a phone cashier app that scans barcodes and prints
+              receipts on a Bluetooth printer, a padel app where recording
+              starts from a physical button on the court, and WhatsApp OTP login
+              with courier API tracking.
+            </p>
+            <p>
+              The parts most developers avoid are the parts I've already
+              shipped.
+            </p>
+          </div>
+        </div>
+        <p class="kecil">
+          Results vary by project, depending on scope, data and how the system
+          is used.
+        </p>
+      </div>
+    </section>
 
-  <div class="blok">
-    <h3>Hardware, mobile and the messy integrations</h3>
-    <p>I've built a phone cashier app that scans barcodes and prints receipts on a Bluetooth printer, a padel app where recording starts from a physical button on the court, and WhatsApp OTP login with courier API tracking.</p>
-    <p>The parts most developers avoid are the parts I've already shipped.</p>
-  </div>
+    <!-- ============ SOCIAL PROOF ============ -->
+    <!-- GANTI: testimoni diisi lewat daftar TESTIMONI di bagian script paling bawah file, bukan di sini -->
+    <section id="testimonials">
+      <div class="wrap">
+        <h2>What clients say</h2>
+        <div class="grid tes-grid" id="tes-list"></div>
+      </div>
+    </section>
 
-  </div>
-  <p class="kecil">Results vary by project, depending on scope, data and how the system is used.</p>
-</div>
-</section>
+    <!-- ============ ABOUT THE SELLER ============ -->
+    <section id="tentang-penjual" class="alt">
+      <div class="wrap">
+        <h2>Who you'll be working with</h2>
+        <div class="about-grid">
+          <div class="about-foto">
+            <!-- GANTI: ganti src ini dengan URL/path foto asli -->
+            <img
+              class="foto"
+              alt="Placeholder Seller Photo"
+              src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='600'%3E%3Crect%20width='100%25'%20height='100%25'%20fill='%23d9d9d9'/%3E%3Ctext%20x='50%25'%20y='50%25'%20font-family='sans-serif'%20font-size='40'%20fill='%23555'%20text-anchor='middle'%20dominant-baseline='middle'%3ESeller%20Photo%3C/text%3E%3C/svg%3E"
+            />
+          </div>
+          <div>
+            <h3>Ridwan Setio Budi</h3>
+            <p>
+              I'm a fullstack developer who builds business systems end to end:
+              the backend, the web dashboard and the mobile app. Most of my work
+              is point-of-sale, inventory, e-commerce and Android apps that real
+              teams use every day. I like starting from the problem, writing
+              down what "done" means, and shipping in small pull requests you
+              can review.
+            </p>
+            <ul>
+              <li>
+                Fullstack developer, building production systems since January
+                2024
+              </li>
+              <li>
+                Remote developer at PT Sukses Sistem Nusantara (EstontInc) since
+                October 2024
+              </li>
+              <li>
+                Freelance developer for PT Eleanor Project Global Indonesia
+                (Eleanor Farm) since January 2024
+              </li>
+              <li>B.Comp. in Informatics, GPA 3.86</li>
+              <li>Based in Magetan, East Java, Indonesia (GMT+7)</li>
+            </ul>
+            <div class="grid box-grid">
+              <div class="box">
+                <p><strong>Contact details</strong></p>
+                <ul>
+                  <li>Address: Duwet Bendo, Magetan, East Java, Indonesia</li>
+                  <li>
+                    Email:
+                    <span class="teks-salin">ridwansetiobudi77@gmail.com</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="box">
+                <p>
+                  <strong>Work you can verify yourself</strong> (copy the
+                  address into your browser):
+                </p>
+                <ul>
+                  <li>
+                    Thesis, TikTok affiliate system:
+                    <span class="teks-salin">eprint.unipma.ac.id/8297</span>
+                  </li>
+                  <li>
+                    Village administration system (live):
+                    <span class="teks-salin">luworo-madiunkab.desa.id</span>
+                  </li>
+                  <li>
+                    GitHub:
+                    <span class="teks-salin">github.com/Ridwanstbd</span>
+                  </li>
+                  <li>
+                    LinkedIn:
+                    <span class="teks-salin"
+                      >linkedin.com/in/ridwansetiobudi</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- ============ SOCIAL PROOF ============ -->
-<!-- GANTI: testimoni diisi lewat daftar TESTIMONI di bagian script paling bawah file, bukan di sini -->
-<section id="testimonials">
-<div class="wrap">
-  <h2>What clients say</h2>
-  <div class="grid tes-grid" id="tes-list"></div>
-</div>
-</section>
+    <!-- ============ OFFER / PRICE ============ -->
+    <section id="offer">
+      <div class="wrap narrow">
+        <h2>Pricing</h2>
+        <div class="box">
+          <ul>
+            <li class="harga">
+              Projects from 600–5,000 USD, depending on scope
+            </li>
+            <li>
+              Pay the way that suits you: hourly, monthly contract, milestones,
+              or a fixed price per project
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-<!-- ============ ABOUT THE SELLER ============ -->
-<section id="tentang-penjual" class="alt">
-<div class="wrap">
-  <h2>Who you'll be working with</h2>
-  <div class="about-grid">
-  <div class="about-foto">
-  <!-- GANTI: ganti src ini dengan URL/path foto asli -->
-  <img class="foto" alt="Placeholder Seller Photo" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='600'%3E%3Crect%20width='100%25'%20height='100%25'%20fill='%23d9d9d9'/%3E%3Ctext%20x='50%25'%20y='50%25'%20font-family='sans-serif'%20font-size='40'%20fill='%23555'%20text-anchor='middle'%20dominant-baseline='middle'%3ESeller%20Photo%3C/text%3E%3C/svg%3E">
-  </div>
-  <div>
-  <h3>Ridwan Setio Budi</h3>
-  <p>I'm a fullstack developer who builds business systems end to end: the backend, the web dashboard and the mobile app. Most of my work is point-of-sale, inventory, e-commerce and Android apps that real teams use every day. I like starting from the problem, writing down what "done" means, and shipping in small pull requests you can review.</p>
-  <ul>
-    <li>Fullstack developer, 2+ years of remote work</li>
-    <li>B.Comp. in Informatics, GPA 3.86</li>
-    <li>Based in Magetan, East Java, Indonesia (GMT+7)</li>
-  </ul>
-  <div class="grid box-grid">
-  <div class="box">
-    <p><strong>Contact details</strong></p>
-    <ul>
-      <li>Address: Duwet Bendo, Magetan, East Java, Indonesia</li>
-      <li>Email: <span class="teks-salin">ridwansetiobudi77@gmail.com</span></li>
-    </ul>
-  </div>
-  <div class="box">
-    <p><strong>Work you can verify yourself</strong> (copy the address into your browser):</p>
-    <ul>
-      <li>Thesis, TikTok affiliate system: <span class="teks-salin">eprint.unipma.ac.id/8297</span></li>
-      <li>Village administration system (live): <span class="teks-salin">luworo-madiunkab.desa.id</span></li>
-      <li>GitHub: <span class="teks-salin">github.com/Ridwanstbd</span></li>
-      <li>LinkedIn: <span class="teks-salin">linkedin.com/in/ridwansetiobudi</span></li>
-    </ul>
-  </div>
-  </div>
-  </div>
-  </div>
-</div>
-</section>
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="alt">
+      <div class="wrap narrow faq">
+        <h2>Questions clients usually ask</h2>
 
-<!-- ============ OFFER / PRICE ============ -->
-<section id="offer">
-<div class="wrap narrow">
-  <h2>Pricing</h2>
-  <div class="box">
-    <ul>
-      <li class="harga">Projects from 600–5,000 USD, depending on scope</li>
-      <li>Pay the way that suits you: hourly, monthly contract, milestones, or a fixed price per project</li>
-    </ul>
-  </div>
-</div>
-</section>
+        <button type="button" aria-expanded="false" aria-controls="j1">
+          What if the result isn't what we agreed? Is there a guarantee or
+          refund?
+        </button>
+        <div class="jawab" id="j1">
+          <!-- GANTI: isi Kebijakan garansi/refund & cara klaim asli -->
+          <p>
+            <span class="isi-manual"
+              >[ISI: Guarantee / refund policy &amp; how to claim]</span
+            >
+          </p>
+        </div>
 
-<!-- ============ FAQ ============ -->
-<section id="faq" class="alt">
-<div class="wrap narrow faq">
-  <h2>Questions clients usually ask</h2>
+        <button type="button" aria-expanded="false" aria-controls="j2">
+          How long does a project take, and how does it work?
+        </button>
+        <div class="jawab" id="j2">
+          <!-- GANTI: isi Proses & durasi pengerjaan asli -->
+          <p><span class="isi-manual">[ISI: Process &amp; timeline]</span></p>
+          <p>
+            I always start from your workflow and write down what "done" means
+            before building anything.
+          </p>
+        </div>
 
-  <button type="button" aria-expanded="false" aria-controls="j1">What if the result isn't what we agreed? Is there a guarantee or refund?</button>
-  <div class="jawab" id="j1">
-    <!-- GANTI: isi Kebijakan garansi/refund & cara klaim asli -->
-    <p><span class="isi-manual">[ISI: Guarantee / refund policy &amp; how to claim]</span></p>
-  </div>
+        <button type="button" aria-expanded="false" aria-controls="j3">
+          You're in Indonesia. How do time zones and communication work?
+        </button>
+        <div class="jawab" id="j3">
+          <p>
+            I'm on GMT+7, which overlaps with business hours in Asia and
+            Australia. I've worked remotely for 2+ years, with every change
+            going through pull requests and code review.
+          </p>
+        </div>
 
-  <button type="button" aria-expanded="false" aria-controls="j2">How long does a project take, and how does it work?</button>
-  <div class="jawab" id="j2">
-    <!-- GANTI: isi Proses & durasi pengerjaan asli -->
-    <p><span class="isi-manual">[ISI: Process &amp; timeline]</span></p>
-    <p>I always start from your workflow and write down what "done" means before building anything.</p>
-  </div>
+        <button type="button" aria-expanded="false" aria-controls="j4">
+          How much does it cost, and how do I pay?
+        </button>
+        <div class="jawab" id="j4">
+          <p>Projects range from 600–5,000 USD, depending on scope.</p>
+          <p>
+            I follow the payment setup that works for you: hourly, a monthly
+            contract, milestone payments, or a fixed price per project. We agree
+            on it in writing before work starts.
+          </p>
+          <p>
+            Transfer methods: Wise, PayPal, or another method that works for
+            you.
+          </p>
+        </div>
 
-  <button type="button" aria-expanded="false" aria-controls="j3">You're in Indonesia. How do time zones and communication work?</button>
-  <div class="jawab" id="j3">
-    <p>I'm on GMT+7, which overlaps with business hours in Asia and Australia. I've worked remotely for 2+ years, with every change going through pull requests and code review.</p>
-  </div>
+        <button type="button" aria-expanded="false" aria-controls="j5">
+          Will our code stay confidential?
+        </button>
+        <div class="jawab" id="j5">
+          <p>
+            Yes. Client source code stays private. Code samples in my portfolio
+            are short illustrative rewrites of the pattern, never client code.
+          </p>
+        </div>
 
-  <button type="button" aria-expanded="false" aria-controls="j4">How much does it cost, and how do I pay?</button>
-  <div class="jawab" id="j4">
-    <p>Projects range from 600–5,000 USD, depending on scope.</p>
-    <p>I follow the payment setup that works for you: hourly, a monthly contract, milestone payments, or a fixed price per project. We agree on it in writing before work starts.</p>
-    <p>Transfer methods: Wise, PayPal, or another method that works for you.</p>
-  </div>
+        <button type="button" aria-expanded="false" aria-controls="j6">
+          Can someone else maintain the system after you?
+        </button>
+        <div class="jawab" id="j6">
+          <p>
+            That's the goal. I hand over API collections, clear commits and
+            documentation, so another developer can pick up the work.
+          </p>
+        </div>
+      </div>
+    </section>
 
-  <button type="button" aria-expanded="false" aria-controls="j5">Will our code stay confidential?</button>
-  <div class="jawab" id="j5">
-    <p>Yes. Client source code stays private. Code samples in my portfolio are short illustrative rewrites of the pattern, never client code.</p>
-  </div>
+    <!-- ============ CLOSING CTA + GUARANTEE ============ -->
+    <section id="closing">
+      <div class="wrap narrow">
+        <h2>Tell me what's stuck in your backlog</h2>
+        <p>
+          A few lines is enough: what your business does, what you need built,
+          and when you'd like it live.
+        </p>
+        <p class="harga">Projects from 600–5,000 USD, depending on scope</p>
+        <!-- GANTI: cek ulang link checkout ini sebelum tayang -->
+        <a
+          class="btn"
+          href="https://mail.google.com/mail/?view=cm&amp;to=ridwansetiobudi77@gmail.com&amp;su=Remote%20Fullstack%20Developer%20Opportunity"
+          >Email Me About Your Project</a
+        >
+      </div>
+    </section>
 
-  <button type="button" aria-expanded="false" aria-controls="j6">Can someone else maintain the system after you?</button>
-  <div class="jawab" id="j6">
-    <p>That's the goal. I hand over API collections, clear commits and documentation, so another developer can pick up the work.</p>
-  </div>
-</div>
-</section>
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="wrap">
+        <p><strong>Ridwan Setio Budi</strong> · Remote Fullstack Developer</p>
+        <p>Address: Duwet Bendo, Magetan, East Java, Indonesia</p>
+        <p>Email: ridwansetiobudi77@gmail.com</p>
+        <p>
+          <a href="#syarat-ketentuan">Terms &amp; Conditions</a> ·
+          <a href="#kebijakan-privasi">Privacy Policy</a>
+        </p>
+        <p class="kecil">
+          Results vary by project, depending on scope, data and how the system
+          is used.
+        </p>
+        <p class="kecil">© 2026 Ridwan Setio Budi</p>
+      </div>
+    </footer>
 
-<!-- ============ CLOSING CTA + GUARANTEE ============ -->
-<section id="closing">
-<div class="wrap narrow">
-  <h2>Tell me what's stuck in your backlog</h2>
-  <p>A few lines is enough: what your business does, what you need built, and when you'd like it live.</p>
-  <p class="harga">Projects from 600–5,000 USD, depending on scope</p>
-  <!-- GANTI: cek ulang link checkout ini sebelum tayang -->
-  <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;to=ridwansetiobudi77@gmail.com&amp;su=Remote%20Fullstack%20Developer%20Opportunity">Email Me About Your Project</a>
-</div>
-</section>
+    <!-- ============ TERMS + PRIVACY ============ -->
+    <div class="legal">
+      <div class="wrap narrow">
+        <!-- GANTI: tinjau ulang teks S&K/Kebijakan Privasi ini sebelum tayang -->
+        <details id="syarat-ketentuan">
+          <summary>Terms &amp; Conditions</summary>
+          <ol>
+            <li>
+              <strong>Provider.</strong> Services are provided by Ridwan Setio
+              Budi, Duwet Bendo, Magetan, Indonesia. Contact:
+              ridwansetiobudi77@gmail.com.
+            </li>
+            <li>
+              <strong>How to order.</strong> Orders start by sending an email
+              through the button on this page. Scope, price and schedule are
+              agreed in writing before work begins.
+            </li>
+            <li>
+              <strong>Price and payment.</strong> Projects range from 600–5,000
+              USD, depending on scope. The payment scheme follows the client's
+              preference (hourly, monthly contract, milestones, or fixed price
+              per project) and is agreed in writing before work begins.
+            </li>
+          </ol>
+        </details>
+        <details id="kebijakan-privasi">
+          <summary>Privacy Policy</summary>
+          <ol>
+            <li>
+              <strong>Data controller.</strong> Ridwan Setio Budi. Contact:
+              ridwansetiobudi77@gmail.com.
+            </li>
+            <li>
+              <strong>Data collected.</strong> This page has no forms. We only
+              receive what you send yourself by email, such as your name, email
+              address and message. This page does not use analytics or
+              advertising cookies, pixels or trackers. The email button opens
+              Gmail, which is run by Google under its own privacy policy.
+            </li>
+            <li>
+              <strong>How data is used.</strong> Only to reply to your enquiry,
+              prepare a proposal, and deliver the agreed project.
+            </li>
+            <li>
+              <strong>Not sold.</strong> Your data is never sold or rented to
+              third parties.
+            </li>
+            <li>
+              <strong>Deletion.</strong> You can ask for your data to be deleted
+              by emailing ridwansetiobudi77@gmail.com.
+            </li>
+          </ol>
+        </details>
+      </div>
+    </div>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-<div class="wrap">
-  <p><strong>Ridwan Setio Budi</strong> · Remote Fullstack Developer</p>
-  <p>Address: Duwet Bendo, Magetan, East Java, Indonesia</p>
-  <p>Email: ridwansetiobudi77@gmail.com</p>
-  <p><a href="#syarat-ketentuan">Terms &amp; Conditions</a> · <a href="#kebijakan-privasi">Privacy Policy</a></p>
-  <p class="kecil">Results vary by project, depending on scope, data and how the system is used.</p>
-  <p class="kecil">© 2026 Ridwan Setio Budi</p>
-</div>
-</footer>
+    <!-- Lightbox detail proyek: isinya dibuat otomatis dari daftar KARYA di script bawah -->
+    <dialog id="detail" aria-labelledby="detail-judul">
+      <button
+        type="button"
+        class="tutup"
+        id="detail-tutup"
+        aria-label="Close project details"
+      >
+        &times;
+      </button>
+      <div class="detail-scroll" id="detail-isi"></div>
+      <div class="detail-nav">
+        <button type="button" id="detail-prev">&larr; Previous project</button>
+        <button type="button" id="detail-next">Next project &rarr;</button>
+      </div>
+    </dialog>
 
-<!-- ============ TERMS + PRIVACY ============ -->
-<div class="legal">
-<div class="wrap narrow">
-  <!-- GANTI: tinjau ulang teks S&K/Kebijakan Privasi ini sebelum tayang -->
-  <details id="syarat-ketentuan">
-    <summary>Terms &amp; Conditions</summary>
-    <ol>
-      <li><strong>Provider.</strong> Services are provided by Ridwan Setio Budi, Duwet Bendo, Magetan, Indonesia. Contact: ridwansetiobudi77@gmail.com.</li>
-      <li><strong>How to order.</strong> Orders start by sending an email through the button on this page. Scope, price and schedule are agreed in writing before work begins.</li>
-      <li><strong>Price and payment.</strong> Projects range from 600–5,000 USD, depending on scope. The payment scheme follows the client's preference (hourly, monthly contract, milestones, or fixed price per project) and is agreed in writing before work begins.</li>
-    </ol>
-  </details>
-  <details id="kebijakan-privasi">
-    <summary>Privacy Policy</summary>
-    <ol>
-      <li><strong>Data controller.</strong> Ridwan Setio Budi. Contact: ridwansetiobudi77@gmail.com.</li>
-      <li><strong>Data collected.</strong> This page has no forms. We only receive what you send yourself by email, such as your name, email address and message. This page does not use analytics or advertising cookies, pixels or trackers. The email button opens Gmail, which is run by Google under its own privacy policy.</li>
-      <li><strong>How data is used.</strong> Only to reply to your enquiry, prepare a proposal, and deliver the agreed project.</li>
-      <li><strong>Not sold.</strong> Your data is never sold or rented to third parties.</li>
-      <li><strong>Deletion.</strong> You can ask for your data to be deleted by emailing ridwansetiobudi77@gmail.com.</li>
-    </ol>
-  </details>
-</div>
-</div>
+    <!-- Sticky CTA: appears after scrolling past the hero -->
+    <div id="sticky">
+      <!-- GANTI: cek ulang link checkout ini sebelum tayang -->
+      <a
+        class="btn"
+        href="https://mail.google.com/mail/?view=cm&amp;to=ridwansetiobudi77@gmail.com&amp;su=Remote%20Fullstack%20Developer%20Opportunity"
+        >Email Me About Your Project</a
+      >
+    </div>
 
-<!-- Sticky CTA: appears after scrolling past the hero -->
-<div id="sticky">
-  <!-- GANTI: cek ulang link checkout ini sebelum tayang -->
-  <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;to=ridwansetiobudi77@gmail.com&amp;su=Remote%20Fullstack%20Developer%20Opportunity">Email Me About Your Project</a>
-</div>
-
-<script>
-/* =====================================================================
+    <script>
+      /* =====================================================================
    DAFTAR KARYA — TAMBAH / UBAH PROYEK DI SINI
    Salin satu blok { ... }, tempel di dalam daftar, lalu isi:
    - judul    : nama proyek
    - tipe     : "Client project" (untuk klien nyata) ATAU "Demo project" (proyek latihan/dummy buatan sendiri)
                 PENTING: proyek dummy WAJIB pakai "Demo project" supaya klien tidak tertipu.
    - kategori : salah satu: "Web app", "Mobile", "API", "Dashboard", "Security" (boleh bikin kategori baru)
+   - peran    : peran Anda yang jujur, mis. "Solo developer" atau "Developer in a team, with a project lead"
+   - periode  : waktu pengerjaan, mis. "Jan 2024 – Oct 2024" ("" kalau tidak ingin ditampilkan)
    - masalah  : masalah yang diselesaikan
    - solusi   : apa yang dibangun
    - hasil    : hasil nyata (kosongkan "" kalau belum ada angka, JANGAN mengarang)
@@ -368,121 +1252,880 @@ footer .kecil{color:#a2a8bd}
    - link     : alamat demo/repo sebagai teks (bukan link aktif), kosongkan "" kalau tidak ada
    - foto     : URL/path screenshot. Kosongkan "" untuk memakai placeholder abu-abu.
                 Isi "tanpa" kalau kartu ini tidak perlu gambar sama sekali.
-   ===================================================================== */
-var KARYA = [
-  {
-    judul: "TikTok affiliate management system",
-    tipe: "Client project",
-    kategori: "Dashboard",
-    masalah: "A marketing supervisor checked affiliate activity by hand; each round took about an hour.",
-    solusi: "ROI analysis dashboard with a courier API integration, built end to end with UML and a Waterfall process (thesis, Mar–Jul 2026).",
-    hasil: "1 hour → 10 minutes per check (−83%) · SUS 91.35 (Excellent, 21 respondents)",
-    stack: "Laravel, MySQL, Courier API",
-    link: "eprint.unipma.ac.id/8297",
-    foto: ""
-  },
-  {
-    judul: "Point-of-sale system with a mobile cashier app",
-    tipe: "Client project",
-    kategori: "Mobile",
-    masalah: "The business needed a POS backend safe for different staff roles, and a phone cashier app that scans and prints.",
-    solusi: "REST API with JWT login for 5 roles, plus a React Native cashier app with camera barcode scanning and Bluetooth receipt printing.",
-    hasil: "5 roles through one API · 1 phone handles scanning, checkout and printing",
-    stack: "CodeIgniter 4, JWT, React Native",
-    link: "",
-    foto: ""
-  },
-  {
-    judul: "Multi-warehouse inventory system",
-    tipe: "Client project",
-    kategori: "Web app",
-    masalah: "Stock was spread across several warehouses and had to stay correct after every movement.",
-    solusi: "9 modules including stock adjustments and PDF reports; stock balance updated by MySQL triggers in the same transaction.",
-    hasil: "In daily production use since January 2024",
-    stack: "PHP, MySQL triggers, PDF reports",
-    link: "",
-    foto: ""
-  },
-  {
-    judul: "Google Play release & padel recording app",
-    tipe: "Client project",
-    kategori: "Mobile",
-    masalah: "Apps had to reach users and keep them on the latest version; a padel app needed recording started by a physical court button.",
-    solusi: "Release pipeline (.aab builds, closed testing, Play Console) and 6 modules: auth, video player, basic video editing, score input, super-admin panel.",
-    hasil: "146 downloads · 83% of devices on the latest version after an update",
-    stack: "React Native, Expo / EAS, Play Console",
-    link: "",
-    foto: ""
-  },
-  {
-    judul: "WhatsApp-based e-commerce",
-    tipe: "Client project",
-    kategori: "Web app",
-    masalah: "Selling through chat meant shipping costs, waybills and vouchers were handled manually.",
-    solusi: "WhatsApp OTP login, JNE courier API for shipping cost, waybills and tracking, QR vouchers, Docker deployment.",
-    hasil: "Delivered through 35 reviewed pull requests",
-    stack: "Laravel 11, Docker, JNE API",
-    link: "",
-    foto: ""
-  },
-  {
-    judul: "Inventory & repair ticket system",
-    tipe: "Client project",
-    kategori: "Web app",
-    masalah: "Four user roles had to manage consumable parts and repair tickets without stepping on each other.",
-    solusi: "Role-based access and CRUD for consumable parts, tested module by module and role by role.",
-    hasil: "9 bugs found and fixed before go-live",
-    stack: "Laravel, TypeScript, RBAC",
-    link: "",
-    foto: ""
-  },
-  {
-    judul: "REST API for a Japanese course platform",
-    tipe: "Client project",
-    kategori: "API",
-    masalah: "The platform needed a backend for file uploads and tracking learning activity.",
-    solusi: "9+ Node.js endpoints including file upload and learning-activity tracking, delivered with a Postman collection.",
-    hasil: "Positive feedback from the client at review",
-    stack: "Node.js, REST API, Postman",
-    link: "",
-    foto: ""
-  },
-  {
-    judul: "Analytics dashboard",
-    tipe: "Client project",
-    kategori: "Dashboard",
-    masalah: "The team needed to see user growth, AI usage and subscription-plan changes in one place.",
-    solusi: "5+ charts of user growth and AI usage logs, including a plan-migration chart whose calculation logic I designed.",
-    hasil: "Custom metric logic, not just charts",
-    stack: "React, ApexCharts",
-    link: "",
-    foto: ""
-  },
-  {
-    judul: "Server security check",
-    tipe: "Client project",
-    kategori: "Security",
-    masalah: "Production servers were running outdated software versions.",
-    solusi: "Identified vulnerable PHP versions, wrote the upgrade steps, and set a minimum safe Node.js version.",
-    hasil: "2 production servers covered",
-    stack: "PHP, Node.js, Linux",
-    link: "",
-    foto: "tanpa"
-  },
-  {
-    judul: "Village administration system",
-    tipe: "Client project",
-    kategori: "Web app",
-    masalah: "Residents had to come in person for letters, and website content depended on a developer.",
-    solusi: "Letters processed from any device; staff manage 5 content types themselves. Started as a university community-service project, later extended with new features.",
-    hasil: "Live site",
-    stack: "Laravel 10",
-    link: "luworo-madiunkab.desa.id",
-    foto: ""
-  }
-];
 
-/* =====================================================================
+   ISI LIGHTBOX (muncul saat kartu diklik). Kalau "keputusan" kosong [], kartu tidak bisa diklik.
+   - keputusan : daftar keputusan teknis, tiap keputusan berisi:
+       judul   : keputusannya, ditulis sebagai kalimat singkat
+       peran   : "My call" / "Joint call with the lead" / "Lead's call, I implemented it"
+       konteks : apa masalahnya dan bagaimana saya menemukan penyebabnya
+       opsi    : daftar opsi yang ditimbang: { teks: "...", dipilih: true/false }
+       alasan  : kenapa opsi itu yang dipilih (dan kenapa opsi lain kalah)
+   - lainnya   : keputusan kecil lain dalam satu kalimat (boleh [])
+   - pelajaran : yang akan saya lakukan berbeda ("" kalau tidak ada)
+   ===================================================================== */
+      var KARYA = [
+        {
+          judul: "TikTok affiliate management system",
+          tipe: "Client project",
+          kategori: "Dashboard",
+          peran:
+            "Solo developer for PT Eleanor Project Global Indonesia (Eleanor Farm), working directly with the owner",
+          periode: "Feb – Jul 2026",
+          masalah:
+            "A marketing supervisor checked affiliate activity by hand; each round took about an hour.",
+          solusi:
+            "ROI analysis dashboard with a courier API integration, built end to end with UML and a Waterfall process (thesis, Mar–Jul 2026).",
+          hasil:
+            "1 hour → 10 minutes per check (−83%) · SUS 91.35 (Excellent, 21 respondents)",
+          stack: "Laravel, MySQL, Courier API",
+          link: "eprint.unipma.ac.id/8297",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Confirm the real problem before building anything",
+              peran: "My call",
+              konteks:
+                'The brief was one line: "we need a system to manage our TikTok affiliates." My first reading was a reporting tool: the admin uploads TikTok\'s CSV reports, the backend parses them and the dashboard shows performance.',
+              opsi: [
+                {
+                  teks: "Build the CSV import and analytics dashboard from my own reading of the brief",
+                  dipilih: false,
+                },
+                {
+                  teks: "Write my assumption down, send it to the owner to correct, and keep asking until the core problem was clear",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                'The owner corrected me: sales data already lives on the seller side, so a CSV importer would duplicate it. The real pain was operational. Sample requests and video-link submissions from affiliates were scattered across WhatsApp chats. The scope changed from "analytics dashboard" to "sample-request and video-reporting workflow". Building from my first assumption would have produced a parser for data nobody needed.',
+            },
+            {
+              judul: "Ask the business rule, don't invent it",
+              peran: "My call",
+              konteks:
+                "Affiliates who break the rules can be blacklisted. The code could treat a blacklist as permanent or as resettable, and either choice changes how admins work.",
+              opsi: [
+                {
+                  teks: "Pick one behaviour in code and let the client discover it later",
+                  dipilih: false,
+                },
+                {
+                  teks: "Ask the owner before implementing: can a blacklist be reset, or is it permanent?",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "It's a business policy, not a technical detail. If I guess wrong, it turns into a support issue as soon as the first affiliate appeals.",
+            },
+          ],
+          lainnya: [],
+          pelajaran:
+            "For every new request I now write a one-paragraph problem summary and get it approved before designing a single screen.",
+        },
+        {
+          judul: "Point-of-sale system with a mobile cashier app",
+          tipe: "Client project",
+          kategori: "Mobile",
+          peran:
+            "Solo developer for PT Eleanor Project Global Indonesia (Eleanor Farm & Shanie Hijab), working directly with the owner",
+          periode: "Mar 2024 – Oct 2026",
+          masalah:
+            "The business needed a POS backend safe for different staff roles, and a phone cashier app that scans and prints.",
+          solusi:
+            "REST API with JWT login for 5 roles, plus a React Native cashier app with camera barcode scanning and Bluetooth receipt printing.",
+          hasil:
+            "5 roles through one API · 1 phone handles scanning, checkout and printing",
+          stack: "CodeIgniter 4, JWT, React Native",
+          link: "",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Fix how receipts print, not which printer prints them",
+              peran: "My call",
+              konteks:
+                "The first version was a web cashier, and it printed fine on my laptop. Once it was deployed, the print button stopped working. The print library talked to the printer from the server. On localhost the server and printer were on the same machine, but a hosted server can't reach a printer sitting in the shop. The owner asked if he should buy a different printer (about IDR 1 million).",
+              opsi: [
+                {
+                  teks: 'Buy another printer that "supports web printing"',
+                  dipilih: false,
+                },
+                {
+                  teks: "Print through the browser, with the layout and margins matched to the paper width (first system)",
+                  dipilih: true,
+                },
+                {
+                  teks: "Native Android app paired directly with a Bluetooth printer (second system, 2026)",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                'The problem was architectural: who can reach the printer. The printer brand had nothing to do with it, so a new printer would have failed the same way. The owner kept his money ("Alhamdulillah, that saves the cost"). For the second system I moved scanning and printing into a phone app, which removes the distance between server and printer entirely.',
+            },
+            {
+              judul:
+                "Make barcodes fit the label instead of buying bigger labels",
+              peran: "My call",
+              konteks:
+                "Staff had already printed a large batch of labels when some stopped scanning. I checked on site with the admin. The first failure wasn't the labels at all: the system wasn't listing every item, so the printed labels could still be used. The later failures came from long SKUs with hyphens, which squeeze the bars too tight on a 58 mm label.",
+              opsi: [
+                {
+                  teks: "Bigger labels, which means new paper and possibly a new printer",
+                  dipilih: false,
+                },
+                {
+                  teks: "Limit SKUs to under 10 characters with no hyphens",
+                  dipilih: true,
+                },
+                {
+                  teks: "Add manual SKU entry as a fallback when a scan fails",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The shorter format works on the hardware they already own. The manual fallback keeps checkout moving when a label is damaged, which the owner said happens often.",
+            },
+            {
+              judul: "Share product images through an API, not a shared folder",
+              peran: "My call, prompted by the client's question",
+              konteks:
+                "The cashier ran on its own domain and needed product photos from the warehouse app. Both apps used the same database, but the images were files inside the warehouse app's folder. The cashier could read text and numbers, but not the files.",
+              opsi: [
+                {
+                  teks: "Copy the image files into the cashier app",
+                  dipilih: false,
+                },
+                {
+                  teks: "Have the warehouse backend serve image URLs through an API",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "One source of truth for images. A photo updated in the warehouse appears in the cashier without any syncing.",
+            },
+          ],
+          lainnya: [],
+          pelajaran:
+            "Before a client buys hardware, I test printing on the real hosting with the real printer. I also agree the SKU format with the client before the first label is printed, and validate it in the input form.",
+        },
+        {
+          judul: "Multi-warehouse inventory system",
+          tipe: "Client project",
+          kategori: "Web app",
+          peran:
+            "Solo developer for PT Eleanor Project Global Indonesia (Eleanor Farm), working directly with the owner",
+          periode: "Jan 2024 – Oct 2024, maintained since",
+          masalah:
+            "Stock was spread across several warehouses and had to stay correct after every movement.",
+          solusi:
+            "9 modules including stock adjustments and PDF reports; stock balance updated by MySQL triggers in the same transaction.",
+          hasil: "In daily production use since January 2024",
+          stack: "PHP, MySQL triggers, PDF reports",
+          link: "",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Separate product data from per-warehouse stock",
+              peran: "My call",
+              konteks:
+                "Two complaints had the same root cause. Editing a product's price set its stock to zero. After warehouses were added, some SKUs stopped decreasing when goods left. Product details and stock lived in one record and were edited through one form, and a single stock column can't describe several warehouses.",
+              opsi: [
+                { teks: "Patch each bug in the form", dipilih: false },
+                {
+                  teks: "Split the data: a products table (SKU, name, description, price) and a warehouse-stock table (SKU, warehouse ID, quantity)",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Stock belongs to a product-and-warehouse pair, not to a product. I did patch the price bug first because it was urgent, but patching wouldn't make multi-warehouse work. The owner was worried about losing data, so I backed up before migrating and checked that the full in/out history survived.",
+            },
+            {
+              judul:
+                "Keep the stock balance in the database, not in application code",
+              peran: "My call",
+              konteks:
+                "Every in, out and adjustment has to change the balance, and the balance must never drift from the movement history.",
+              opsi: [
+                {
+                  teks: "Update the balance in each controller that records a movement",
+                  dipilih: false,
+                },
+                {
+                  teks: "MySQL triggers that update the balance in the same transaction as the movement",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                'A trigger can\'t be skipped by a forgotten line in a new feature. When I later added "deleting an outbound transaction returns the stock", the balance stayed correct without touching every code path.',
+            },
+          ],
+          lainnya: [
+            "Cost price and margin are visible to the super admin only. Staff don't need them, and the owner didn't want them shared.",
+            "Prices changed from decimal to integer. Rupiah has no cents, and the decimals confused staff.",
+            "Movement notifications go to Telegram, with stock-in and stock-out sent as separate messages so they're easy to scan.",
+          ],
+          pelajaran:
+            "I'd separate product and stock from version one. The price bug reached real data, and stock that had already been zeroed had to be re-entered by hand.",
+        },
+        {
+          judul: "Google Play release & padel recording app",
+          tipe: "Client project",
+          kategori: "Mobile",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
+          periode: "Sep 2025 – Nov 2026",
+          masalah:
+            "Apps had to reach users and keep them on the latest version; a padel app needed recording started by a physical court button.",
+          solusi:
+            "Release pipeline (.aab builds, closed testing, Play Console) and 6 modules: auth, video player, basic video editing, score input, super-admin panel.",
+          hasil:
+            "146 downloads · 83% of devices on the latest version after an update",
+          stack: "React Native, Expo / EAS, Play Console",
+          link: "",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Log the production error instead of guessing",
+              peran: "My call",
+              konteks:
+                "After going live, payments were still pointing at the payment gateway's sandbox, so users couldn't buy. The first cause was a missing production environment variable in the build. Weeks later, a different error showed up only in production. Locally everything worked.",
+              opsi: [
+                {
+                  teks: "Guess at the cause, rebuild and republish until it goes away",
+                  dipilih: false,
+                },
+                {
+                  teks: "Ship a build that sends errors to a Discord channel, then read the real production error",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Each Play Store release goes through review, so every guess costs a day. The log showed the real cause: another build had been made from a machine without the same environment. Since then, variables are registered per environment with eas env, not kept in each developer's local .env.",
+            },
+            {
+              judul: "Choose a maintained video library for in-app editing",
+              peran: "My call, with a correction from the lead",
+              konteks:
+                "Users needed to trim, mute and save a clip to the gallery.",
+              opsi: [
+                {
+                  teks: "react-video-trimmer: it turned out to be web-only",
+                  dipilih: false,
+                },
+                {
+                  teks: "expo-av: deprecated, which the lead pointed out",
+                  dipilih: false,
+                },
+                {
+                  teks: "expo-video together with expo-video-thumbnails",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "It's maintained and works inside the Expo build we already had, with no ejecting to native code.",
+            },
+          ],
+          lainnya: [
+            "For a creative video app, the homepage hung because every video autoplayed at once. I added an in-viewport component so only visible videos play. GIFs were rejected because the files came out larger than the videos.",
+          ],
+          pelajaran:
+            "I once lost the password of an Android upload keystore, which blocked an update until a new key was approved. Release credentials now live in a shared, safe place on day one.",
+        },
+        {
+          judul: "WhatsApp-based e-commerce",
+          tipe: "Client project",
+          kategori: "Web app",
+          peran:
+            "Solo developer for PT Eleanor Project Global Indonesia (Eleanor Farm), working directly with the owner",
+          periode: "Jun 2024 – Oct 2025",
+          masalah:
+            "Selling through chat meant shipping costs, waybills and vouchers were handled manually.",
+          solusi:
+            "WhatsApp OTP login, JNE courier API for shipping cost, waybills and tracking, QR vouchers, Docker deployment.",
+          hasil: "Delivered through 35 reviewed pull requests",
+          stack: "Laravel 11, Docker, JNE API",
+          link: "",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Report an integration limit before building around it",
+              peran: "My call",
+              konteks:
+                "The owner wanted a third-party order form plugged into the shop's cart. When I checked, that service only supports one form per product on a landing page. It can't take a multi-item cart.",
+              opsi: [
+                {
+                  teks: "Force it in and ship a cart that half works",
+                  dipilih: false,
+                },
+                {
+                  teks: "Tell the owner before building, and keep our own cart with WhatsApp checkout and a CS rotator",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                'A half-working checkout loses orders silently. Saying "this tool can\'t do it" up front costs one message.',
+            },
+          ],
+          lainnya: [
+            "Products per page went from 24 to 8 on mobile, so customers reach the testimonials without endless scrolling.",
+          ],
+          pelajaran: "",
+        },
+        {
+          judul: "Inventory & repair ticket system",
+          tipe: "Client project",
+          kategori: "Web app",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
+          periode: "Apr – Aug 2026",
+          masalah:
+            "Four user roles had to manage consumable parts and repair tickets without stepping on each other.",
+          solusi:
+            "Role-based access and CRUD for consumable parts, tested module by module and role by role.",
+          hasil: "9 bugs found and fixed before go-live",
+          stack: "Laravel, TypeScript, RBAC",
+          link: "",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Test every action as every role, and log the root cause",
+              peran: "My call",
+              konteks:
+                "After a large FE and BE rework, the system had to be demo-ready the next day.",
+              opsi: [
+                {
+                  teks: "Click through the main happy path as an admin",
+                  dipilih: false,
+                },
+                {
+                  teks: "Run every action as each role, writing down each bug with its cause and fix",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Bugs hide in the roles you don't log in as. Three examples: a form that failed silently because an address field was validated as required but had no asterisk; work durations missing because an Eloquent $appends block had been removed; engineers unable to start a ticket because arrived_at was required, fixed with a config default.",
+            },
+            {
+              judul: "Grant a shortcut without changing the workflow",
+              peran: "My call",
+              konteks:
+                "The client wanted warehouse admins to add items directly, skipping the request-approval flow, but asked that the flow itself stay the same.",
+              opsi: [
+                {
+                  teks: "Rewrite the request flow to allow direct adds",
+                  dipilih: false,
+                },
+                {
+                  teks: "Give a permission through a pair of seeders, one to grant and one to revoke",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The shortcut can be switched off with one command, without a deploy or code change, if the client changes their mind.",
+            },
+            {
+              judul: "Pick parts by physical unit, not by product",
+              peran: "Joint call with the lead",
+              konteks:
+                'Consumable parts replaced a "damage category" field on tickets. A product like a UPS can have several units, each with its own serial number and status.',
+              opsi: [
+                {
+                  teks: "A separate consumable-parts list, unrelated to existing products",
+                  dipilih: false,
+                },
+                {
+                  teks: "Link consumables to existing products, and list available units by serial number",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Availability belongs to the physical unit. Picking a product would leave the system not knowing which unit was used.",
+            },
+          ],
+          lainnya: [],
+          pelajaran: "",
+        },
+        {
+          judul: "REST API for a Japanese course platform",
+          tipe: "Client project",
+          kategori: "API",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
+          periode: "Dec 2025 – Feb 2026",
+          masalah:
+            "The platform needed a backend for file uploads and tracking learning activity.",
+          solusi:
+            "9+ Node.js endpoints including file upload and learning-activity tracking, delivered with a Postman collection.",
+          hasil: "Positive feedback from the client at review",
+          stack: "Node.js, REST API, Postman",
+          link: "",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Store lesson content as data, not as uploaded files",
+              peran: "Lead's call, I implemented it",
+              konteks:
+                "Course sections were authored in Excel. My first understanding was to store the uploaded file and save its path.",
+              opsi: [
+                {
+                  teks: "Keep the Excel file and save its path",
+                  dipilih: false,
+                },
+                {
+                  teks: "Parse the sheet on upload and save its contents as JSON in the section record",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The app renders and queries the content. Nobody needs the original file, and JSON can be read without parsing a spreadsheet on every request.",
+            },
+            {
+              judul:
+                "Compute activity duration on the server when the activity ends",
+              peran: "My call",
+              konteks:
+                "The app tracks how long a learner spends on a section, with a start call and an end call.",
+              opsi: [
+                { teks: "Let the client send the duration", dipilih: false },
+                {
+                  teks: "Record the start time on start, and compute the duration on end",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The server owns both timestamps, so the duration can't be skewed by a device clock.",
+            },
+          ],
+          lainnya: [
+            "I had added Prisma, and the lead asked me to revert it as too heavy for this project. The existing migration script stayed.",
+          ],
+          pelajaran: "",
+        },
+        {
+          judul: "Analytics dashboard",
+          tipe: "Client project",
+          kategori: "Dashboard",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
+          periode: "Mar 2025",
+          masalah:
+            "The team needed to see user growth, AI usage and subscription-plan changes in one place.",
+          solusi:
+            "5+ charts of user growth and AI usage logs, including a plan-migration chart whose calculation logic I designed.",
+          hasil: "Custom metric logic, not just charts",
+          stack: "React, ApexCharts",
+          link: "",
+          foto: "",
+          keputusan: [
+            {
+              judul: "Infer the plan from the amount paid",
+              peran: "My call (price ranges from the lead)",
+              konteks:
+                'The chart had to show monthly→yearly, yearly→monthly and "stayed" transitions, but the transactions table had no plan column.',
+              opsi: [
+                {
+                  teks: "Add a plan column and backfill history by hand",
+                  dipilih: false,
+                },
+                {
+                  teks: "Classify each transaction by its amount range (monthly vs yearly)",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "It works on existing data immediately. I explained the logic in a screen recording before it went to production.",
+            },
+            {
+              judul: 'Count "stayed" only on renewal',
+              peran: "My call",
+              konteks:
+                'The lead asked: if someone pays monthly four months in a row, does month one count as "stayed"?',
+              opsi: [
+                {
+                  teks: 'Count every monthly payment as "stayed monthly"',
+                  dipilih: false,
+                },
+                {
+                  teks: 'Count "stayed" only when the previous period was the same plan',
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Month one is a new subscriber, not a retained one. Counting it would inflate retention.",
+            },
+            {
+              judul: "Compare full calendar months, not day counts",
+              peran: "Lead's call; I had proposed day counts",
+              konteks:
+                "Filtering by date made the previous-period number jump from 4 to 27, because February only has 28 days.",
+              opsi: [
+                {
+                  teks: "Compare periods by number of days (my proposal)",
+                  dipilih: false,
+                },
+                {
+                  teks: "Check whether the selected range is a full calendar month",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Users think in months, not days. A number that shifts with month length looks like a bug to them.",
+            },
+          ],
+          lainnya: [
+            "Error alerts go to Discord only on failures. Read requests stopped posting, so the channel stays readable.",
+          ],
+          pelajaran: "",
+        },
+        {
+          judul: "Server security check",
+          tipe: "Client project",
+          kategori: "Security",
+          peran:
+            "At PT Sukses Sistem Nusantara (EstontInc): analysis by me; the lead applied the upgrades",
+          periode: "Oct 2026",
+          masalah:
+            "Production servers were running outdated software versions.",
+          solusi:
+            "Identified vulnerable PHP versions, wrote the upgrade steps, and set a minimum safe Node.js version.",
+          hasil: "2 production servers covered",
+          stack: "PHP, Node.js, Linux",
+          link: "",
+          foto: "tanpa",
+          keputusan: [
+            {
+              judul: "Give the version to install first, then explain why",
+              peran: "My call, after feedback",
+              konteks:
+                "For a Node.js zlib/Brotli vulnerability, my first write-up explained the attack in detail. The lead asked for the conclusion: which version, changed to what.",
+              opsi: [
+                {
+                  teks: "A long explanation of the vulnerability",
+                  dipilih: false,
+                },
+                {
+                  teks: "Minimum patched versions per release line, plus temporary mitigations until the upgrade",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The person acting on it needs a version number, not a lecture. The mitigations were turning off request decompression in the body parser and rejecting Brotli-encoded requests at the reverse proxy.",
+            },
+            {
+              judul: "Check exposure before raising an alarm",
+              peran: "My call",
+              konteks: "A TLS advisory for the Dart/Flutter SDK came up.",
+              opsi: [
+                {
+                  teks: "Treat it as urgent across all projects",
+                  dipilih: false,
+                },
+                { teks: "Check our stack first", dipilih: true },
+              ],
+              alasan:
+                "All our mobile apps are React Native, so we weren't affected, and nobody lost a day to it.",
+            },
+          ],
+          lainnya: [],
+          pelajaran: "Lead with the answer, then the explanation.",
+        },
+        {
+          judul: "Laravel to Go API migration",
+          tipe: "Client project",
+          kategori: "API",
+          peran:
+            "At PT Sukses Sistem Nusantara (EstontInc): the lead set the goal and constraints; I did the migration and verification",
+          periode: "Nov 2026",
+          masalah:
+            "A production Laravel API needed to be faster and lighter on RAM, while other systems already depended on its exact responses.",
+          solusi:
+            "Migrated 295 endpoints to Go on the standard library (net/http with Go 1.22+ ServeMux), on a separate branch, with test results documented in the README.",
+          hasil:
+            "295 endpoints migrated, merged and deployed with no change to the API contract",
+          stack: "Go (net/http), Redis, Laravel (source)",
+          link: "",
+          foto: "tanpa",
+          keputusan: [
+            {
+              judul: "Standard library instead of a web framework",
+              peran: "Lead's call, I implemented it",
+              konteks:
+                "I asked before writing any code: net/http, or a framework like Gin, Echo or chi?",
+              opsi: [
+                {
+                  teks: "A framework, for faster routing code",
+                  dipilih: false,
+                },
+                { teks: "net/http with the built-in ServeMux", dipilih: true },
+              ],
+              alasan:
+                "Faster and lower RAM, which was the point of the migration, and fewer dependencies that could pick up CVEs.",
+            },
+            {
+              judul: "Match production, not my laptop",
+              peran: "My call",
+              konteks:
+                "Behaviour had to stay identical. A cache layer that behaves differently from production would only break once it's live.",
+              opsi: [
+                {
+                  teks: "Use whatever cache driver my local setup had",
+                  dipilih: false,
+                },
+                {
+                  teks: "Ask which cache driver production uses (Redis) and match it",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                '"Identical behaviour" has to mean identical to production.',
+            },
+            {
+              judul: "Re-sync with the old codebase before testing",
+              peran: "My call",
+              konteks:
+                "The Laravel repo kept receiving fixes during the migration.",
+              opsi: [
+                {
+                  teks: "Test against the snapshot I started from",
+                  dipilih: false,
+                },
+                {
+                  teks: "Pull the latest Laravel, port the new fixes to Go, then test",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Otherwise the Go version would quietly bring back bugs that had already been fixed.",
+            },
+          ],
+          lainnya: [],
+          pelajaran:
+            "I'd build automated contract tests on day one, comparing Laravel and Go responses per endpoint. With 295 endpoints, checking by hand is slow and easy to get wrong.",
+        },
+        {
+          judul: "WordPress to CMS product sync",
+          tipe: "Client project",
+          kategori: "API",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
+          periode: "May 2025",
+          masalah:
+            "Products synced from a WordPress API into a Laravel CMS: some failed to import, the server always reported success, large syncs timed out, and the client feared duplicates.",
+          solusi:
+            "Fixed the data at its source, replaced a fixed timeout with paged fetching, surfaced real errors, and made re-syncs idempotent.",
+          hasil:
+            "Re-running the sync no longer creates duplicates, and failed items show up in a sync history",
+          stack: "Laravel, WordPress REST API",
+          link: "",
+          foto: "tanpa",
+          keputusan: [
+            {
+              judul: "Fix the source data instead of loosening the schema",
+              peran: "My diagnosis, joint call with the lead",
+              konteks:
+                "The logs showed a foreign-key violation on collection_id = 0. The API was sending products with no category.",
+              opsi: [
+                {
+                  teks: "Make the relation nullable so everything imports",
+                  dipilih: false,
+                },
+                {
+                  teks: "Have the API skip products without a category, and report it to the API owner",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "A CMS full of uncategorised orphan products is worse than a short report of items that were skipped.",
+            },
+            {
+              judul: "Page the fetch instead of raising the timeout",
+              peran: "Lead's call after review",
+              konteks:
+                "I had first raised a fixed timeout. The lead rejected it in review.",
+              opsi: [
+                { teks: "A higher fixed timeout", dipilih: false },
+                {
+                  teks: "Paged or AJAX fetching, with a loading overlay that blocks navigation mid-sync",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "A bigger timeout only delays the failure as the catalogue grows.",
+            },
+            {
+              judul: "Stop reporting success when the sync failed",
+              peran: "My call",
+              konteks:
+                "The controller always returned 200, so a failed sync looked successful on the server.",
+              opsi: [
+                {
+                  teks: "Leave it, and debug from user reports",
+                  dipilih: false,
+                },
+                {
+                  teks: "try/catch with real error responses, plus a per-item failure log in the sync history",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "A misleading 200 made us guess for longer than the actual bug needed.",
+            },
+          ],
+          lainnya: ["The API key moved from code to .env."],
+          pelajaran:
+            "Every endpoint I write now returns an honest status code from day one.",
+        },
+        {
+          judul: "WhatsApp connection in an e-commerce dashboard",
+          tipe: "Client project",
+          kategori: "Dashboard",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
+          periode: "Aug 2025",
+          masalah:
+            "The QR code for linking a WhatsApp account was always rejected when scanned, while the same endpoint worked in Swagger.",
+          solusi:
+            "Traced the bug to my own data transformation, then fixed status handling, chat polling and product-variant edits in the same module.",
+          hasil:
+            "WhatsApp linking and the chat module working before the client's deploy",
+          stack: "Next.js 15, TypeScript, zod",
+          link: "",
+          foto: "tanpa",
+          keputusan: [
+            {
+              judul: "Suspect my own transformations first",
+              peran: "My call, the lead helped narrow it down",
+              konteks:
+                "Swagger proved the backend was correct, so the bug was somewhere between the API response and the screen. My first guess, the status-polling interval, was wrong. Opening the QR URL by hand and scanning it worked.",
+              opsi: [
+                {
+                  teks: "Keep using the Image component, with extra configuration",
+                  dipilih: false,
+                },
+                {
+                  teks: "Render the QR data exactly as received, with no decodeURIComponent",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "A QR code is data that must pass through untouched, not an image to optimise. The decode step I had added was corrupting it.",
+            },
+          ],
+          lainnya: [
+            "Connection status was read from the wrong level of the response (status instead of data.status).",
+            "3-second chat polling was fighting with infinite scroll-up, and the history endpoint fired three times. Fixed both.",
+            "Editing a product re-created its variants with random IDs because the variant ID wasn't in the payload. It's now sent, using PUT.",
+            "The cancel-order endpoint only accepts the first two statuses. I documented this so it isn't mistaken for a frontend bug.",
+          ],
+          pelajaran:
+            "Each transformation I add to API data goes on a list. When something breaks, that list is the first place I look.",
+        },
+        {
+          judul: "Village administration system",
+          tipe: "Client project",
+          kategori: "Web app",
+          peran:
+            "Web lead in a university community-service team (Nov – Dec 2025), then paid follow-up work for the village government (May – Oct 2026)",
+          periode: "Nov 2025 – Oct 2026",
+          masalah:
+            "Residents had to come in person for letters, and website content depended on a developer.",
+          solusi:
+            "Letters processed from any device; staff manage 5 content types themselves. Started as a university community-service project, later extended with a public-information (PPID) module as separate paid work.",
+          hasil: "Live on the official desa.id domain since June 2026",
+          stack: "Laravel 10, MySQL, Bootstrap 5, PhpWord",
+          link: "luworo-madiunkab.desa.id",
+          foto: "",
+          keputusan: [
+            {
+              judul:
+                "Let village staff add new letter types without a developer",
+              peran: "My call",
+              konteks:
+                "Residents had to visit the office, fill in their details by hand, wait for staff to type the letter and come back to collect it. Status couldn't be tracked and the same data was retyped for every letter. Once the community-service team left, there would be no developer in the village.",
+              opsi: [
+                {
+                  teks: "One hard-coded form and template per letter type: fast for the first few, but every new type needs a developer",
+                  dipilih: false,
+                },
+                {
+                  teks: "Dynamic templates: staff upload a Word file with placeholders, define its fields and attachment rules, and the request form is generated from that definition; the .docx letter is produced with PhpWord",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The measure of success was that the village could keep adding letter types after we left. Staff already work in Word, so the letter layout stays in their hands.",
+            },
+            {
+              judul: "Serve walk-in residents through the same system",
+              peran: "My call",
+              konteks:
+                "Some residents have no phone or account, but their requests still need to be recorded and reported.",
+              opsi: [
+                {
+                  teks: "Keep walk-in requests on paper, outside the system",
+                  dipilih: false,
+                },
+                {
+                  teks: "Let admins file a request on a resident's behalf, marked as verified straight away",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Every letter goes through one workflow and shows up in the reports, whether the resident applied online or at the counter.",
+            },
+            {
+              judul: "WhatsApp notifications through a link, not a gateway",
+              peran: "My call",
+              konteks:
+                "Residents should hear when their letter is ready or rejected, and WhatsApp is what they actually read.",
+              opsi: [
+                {
+                  teks: "A WhatsApp gateway that sends messages automatically",
+                  dipilih: false,
+                },
+                {
+                  teks: "A button that opens WhatsApp with a ready-to-send message",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "A gateway means a monthly fee and a dedicated number the village would have to maintain on its own. The trade-off is that staff still press send themselves, and I documented that limitation.",
+            },
+            {
+              judul:
+                "Structure the PPID module around the public-information law, not developer taste",
+              peran: "My call, with village staff as the client",
+              konteks:
+                "Separate paid work after the community-service project. Villages must publish public information such as budgets, regulations and financial reports under Law No. 14/2008 on Public Information Disclosure, but those documents had never been published and were hard to find. The first brief was just \"a PPID feature\". Before quoting, I asked whether one flat list was enough or whether documents should follow the law's categories. The client checked the regulation and asked another village whose PPID already worked well. The answer was the law's three classes. I sent a layout for approval before writing code.",
+              opsi: [
+                {
+                  teks: "A form for staff to create every category themselves: flexible, but they start from a blank page and can misclassify",
+                  dipilih: false,
+                },
+                {
+                  teks: "Categories hard-coded by me: ready at once, but rigid if the rules change",
+                  dipilih: false,
+                },
+                {
+                  teks: "Both: a three-level structure (category → sub-category → PDF document) seeded with 3 categories and 25 sub-categories from the law, which staff can still edit",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The village starts with a structure that already matches the regulation, so staff only upload PDFs into the right place, and a rule change doesn't need a developer. The seeder is idempotent, so it can run on production without duplicating data.",
+            },
+          ],
+          lainnya: [
+            "Voice guidance for blind residents uses the browser's built-in Web Speech API, with no extra library. It's turned off for admins, and at the staff's request it reads only the content, without prefixes like \"Link\".",
+            "PPID documents have draft and published states; the public can preview a PDF in a modal or download it under its original file name.",
+            "Staff profiles: instead of long profile pages, I proposed a CV as a PDF opened from each official's card. Only PDFs are accepted so they open in the modal, and Word files are rejected with a clear message.",
+            "I helped the village rent hosting and connect it to its desa.id domain through the communications ministry, then wrote as-built PRD and FRS documents from the source code for whoever maintains it next.",
+          ],
+          pelajaran:
+            "I'd write automated authorization tests from day one: who may see and change whose requests. Writing the as-built docs, my code review found access rules that need tightening, and fixing them is next. I'd also settle display rules (like whether empty sub-categories are shown) together with the first layout, because that one changed twice after release.",
+        },
+      ];
+
+      /* =====================================================================
    DAFTAR TESTIMONI — ISI TESTIMONI DI SINI
    Tambahkan blok { ... } di dalam daftar, contoh:
    { nama: "Nama Klien", peran: "Jabatan, Perusahaan", kota: "Kota, Negara",
@@ -495,99 +2138,396 @@ var KARYA = [
    - foto   : URL/path foto klien. "" = placeholder abu-abu, "tanpa" = tanpa foto
    Biarkan daftar kosong [] kalau belum ada testimoni.
    ===================================================================== */
-var TESTIMONI = [];
-/* Kalau daftar TESTIMONI masih kosong:
+      var TESTIMONI = [];
+      /* Kalau daftar TESTIMONI masih kosong:
    false = tampilkan 2 kartu placeholder kuning (untuk mengingatkan Anda)
    true  = sembunyikan seluruh bagian testimoni (pakai ini saat halaman sudah tayang) */
-var SEMBUNYIKAN_TESTIMONI_JIKA_KOSONG = false;
+      var SEMBUNYIKAN_TESTIMONI_JIKA_KOSONG = false;
 
-(function(){
-  var TAMPIL_AWAL = 6;            // jumlah kartu yang tampil sebelum tombol "Show more"
+      (function () {
+        var TAMPIL_AWAL = 6; // jumlah kartu yang tampil sebelum tombol "Show more"
 
-  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function placeholder(teks, lebar, tinggi, font){
-    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + lebar + "' height='" + tinggi + "'><rect width='100%' height='100%' fill='#d9d9d9'/><text x='50%' y='50%' font-family='sans-serif' font-size='" + font + "' fill='#555' text-anchor='middle' dominant-baseline='middle'>" + teks.replace(/[<>&'"]/g,'') + "</text></svg>";
-    return 'data:image/svg+xml,' + encodeURIComponent(svg);
-  }
+        function esc(s) {
+          return String(s || "").replace(/[&<>"']/g, function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          });
+        }
+        function placeholder(teks, lebar, tinggi, font) {
+          var svg =
+            "<svg xmlns='http://www.w3.org/2000/svg' width='" +
+            lebar +
+            "' height='" +
+            tinggi +
+            "'><rect width='100%' height='100%' fill='#d9d9d9'/><text x='50%' y='50%' font-family='sans-serif' font-size='" +
+            font +
+            "' fill='#555' text-anchor='middle' dominant-baseline='middle'>" +
+            teks.replace(/[<>&'"]/g, "") +
+            "</text></svg>";
+          return "data:image/svg+xml," + encodeURIComponent(svg);
+        }
 
-  /* Testimoni */
-  function kartuTestimoni(t, i){
-    var foto = t.foto === 'tanpa' ? '' :
-      '<img class="foto" loading="lazy" alt="' + (t.foto ? 'Photo of ' : 'Placeholder photo of ') + esc(t.nama) + '" src="' + (t.foto ? esc(t.foto) : placeholder('Testimonial Photo ' + (i + 1), 600, 400, 34)) + '">';
-    var info = [t.peran, t.kota].filter(Boolean).map(esc).join(' · ');
-    return '<div class="tes">' + foto +
-      '<span class="nama">' + esc(t.nama) + '</span>' +
-      (info ? '<p class="kecil">' + info + '</p>' : '') +
-      '<p>&ldquo;' + esc(t.isi) + '&rdquo;</p>' +
-      (t.sumber ? '<p class="kecil">Verify: <span class="teks-salin">' + esc(t.sumber) + '</span></p>' : '') +
-      '</div>';
-  }
-  function kartuTestimoniKosong(n){
-    return '<div class="tes"><img class="foto" alt="Placeholder Testimonial Photo ' + n + '" src="' + placeholder('Testimonial Photo ' + n, 600, 400, 34) + '">' +
-      '<span class="nama"><span class="isi-manual">[ISI: Client\'s real name]</span></span>' +
-      '<p class="kecil"><span class="isi-manual">[ISI: Role, company / city / source]</span></p>' +
-      '<p><span class="isi-manual">[ISI: Real testimonial text]</span></p></div>';
-  }
-  if (!TESTIMONI.length && SEMBUNYIKAN_TESTIMONI_JIKA_KOSONG) {
-    document.getElementById('testimonials').hidden = true;
-  } else {
-    document.getElementById('tes-list').innerHTML =
-      (TESTIMONI.length ? TESTIMONI.map(kartuTestimoni) : [1, 2].map(kartuTestimoniKosong)).join('');
-  }
+        /* Testimoni */
+        function kartuTestimoni(t, i) {
+          var foto =
+            t.foto === "tanpa"
+              ? ""
+              : '<img class="foto" loading="lazy" alt="' +
+                (t.foto ? "Photo of " : "Placeholder photo of ") +
+                esc(t.nama) +
+                '" src="' +
+                (t.foto
+                  ? esc(t.foto)
+                  : placeholder("Testimonial Photo " + (i + 1), 600, 400, 34)) +
+                '">';
+          var info = [t.peran, t.kota].filter(Boolean).map(esc).join(" · ");
+          return (
+            '<div class="tes">' +
+            foto +
+            '<span class="nama">' +
+            esc(t.nama) +
+            "</span>" +
+            (info ? '<p class="kecil">' + info + "</p>" : "") +
+            "<p>&ldquo;" +
+            esc(t.isi) +
+            "&rdquo;</p>" +
+            (t.sumber
+              ? '<p class="kecil">Verify: <span class="teks-salin">' +
+                esc(t.sumber) +
+                "</span></p>"
+              : "") +
+            "</div>"
+          );
+        }
+        function kartuTestimoniKosong(n) {
+          return (
+            '<div class="tes"><img class="foto" alt="Placeholder Testimonial Photo ' +
+            n +
+            '" src="' +
+            placeholder("Testimonial Photo " + n, 600, 400, 34) +
+            '">' +
+            '<span class="nama"><span class="isi-manual">[ISI: Client\'s real name]</span></span>' +
+            '<p class="kecil"><span class="isi-manual">[ISI: Role, company / city / source]</span></p>' +
+            '<p><span class="isi-manual">[ISI: Real testimonial text]</span></p></div>'
+          );
+        }
+        if (!TESTIMONI.length && SEMBUNYIKAN_TESTIMONI_JIKA_KOSONG) {
+          document.getElementById("testimonials").hidden = true;
+        } else {
+          document.getElementById("tes-list").innerHTML = (
+            TESTIMONI.length
+              ? TESTIMONI.map(kartuTestimoni)
+              : [1, 2].map(kartuTestimoniKosong)
+          ).join("");
+        }
 
-  /* Karya + filter */
-  var grid = document.getElementById('karya-grid');
-  var filterBox = document.getElementById('filter');
-  var tombolLagi = document.getElementById('lihat-lagi');
-  var aktif = 'All', semua = false;
+        /* Karya + filter */
+        var grid = document.getElementById("karya-grid");
+        var filterBox = document.getElementById("filter");
+        var tombolLagi = document.getElementById("lihat-lagi");
+        var aktif = "All",
+          semua = false;
+        var daftarAktif = []; // proyek yang lolos filter, dipakai tombol Previous/Next di lightbox
 
-  function kartuKarya(k){
-    var gambar = k.foto === 'tanpa' ? '' :
-      '<img class="foto" loading="lazy" alt="' + (k.foto ? 'Screenshot ' : 'Placeholder Screenshot ') + esc(k.judul) + '" src="' + (k.foto ? esc(k.foto) : placeholder('Screenshot: ' + k.judul, 800, 450, 30)) + '">';
-    return '<article class="karya">' + gambar +
-      '<div class="meta"><span class="badge' + (k.tipe === 'Demo project' ? ' demo' : '') + '">' + esc(k.tipe) + '</span><span class="badge">' + esc(k.kategori) + '</span></div>' +
-      '<h3>' + esc(k.judul) + '</h3>' +
-      '<dl><dt>Problem</dt><dd>' + esc(k.masalah) + '</dd><dt>What I built</dt><dd>' + esc(k.solusi) + '</dd></dl>' +
-      (k.hasil ? '<p class="hasil">' + esc(k.hasil) + '</p>' : '') +
-      '<p class="stack">' + esc(k.stack) + '</p>' +
-      (k.link ? '<p class="kecil">Check it: <span class="teks-salin">' + esc(k.link) + '</span></p>' : '') +
-      '</article>';
-  }
-  function render(){
-    var daftar = KARYA.filter(function(k){return aktif === 'All' || k.kategori === aktif;});
-    grid.innerHTML = (semua ? daftar : daftar.slice(0, TAMPIL_AWAL)).map(kartuKarya).join('');
-    tombolLagi.hidden = semua || daftar.length <= TAMPIL_AWAL;
-  }
-  var kategori = ['All'].concat(KARYA.map(function(k){return k.kategori;}).filter(function(v,i,a){return a.indexOf(v) === i;}));
-  filterBox.innerHTML = kategori.map(function(c){
-    return '<button type="button" aria-pressed="' + (c === 'All') + '" data-k="' + esc(c) + '">' + esc(c) + '</button>';
-  }).join('');
-  filterBox.addEventListener('click', function(e){
-    var b = e.target.closest('button'); if (!b) return;
-    aktif = b.getAttribute('data-k'); semua = false;
-    filterBox.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x === b);});
-    render();
-  });
-  tombolLagi.addEventListener('click', function(){ semua = true; render(); });
-  render();
+        function slug(s) {
+          return String(s)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+        }
+        function punyaDetail(k) {
+          return k.keputusan && k.keputusan.length > 0;
+        }
+        function badges(k) {
+          return (
+            '<span class="badge' +
+            (k.tipe === "Demo project" ? " demo" : "") +
+            '">' +
+            esc(k.tipe) +
+            '</span><span class="badge">' +
+            esc(k.kategori) +
+            "</span>"
+          );
+        }
 
-  /* FAQ */
-  document.querySelectorAll('.faq button').forEach(function(b){
-    b.addEventListener('click', function(){
-      var buka = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', buka);
-      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('buka', buka);
-    });
-  });
+        function kartuKarya(k) {
+          var i = KARYA.indexOf(k);
+          var gambar =
+            k.foto === "tanpa"
+              ? ""
+              : '<img class="foto" loading="lazy" alt="' +
+                (k.foto ? "Screenshot " : "Placeholder Screenshot ") +
+                esc(k.judul) +
+                '" src="' +
+                (k.foto
+                  ? esc(k.foto)
+                  : placeholder("Screenshot: " + k.judul, 800, 450, 30)) +
+                '">';
+          var n = punyaDetail(k) ? k.keputusan.length : 0;
+          return (
+            '<article class="karya' +
+            (n ? " bisa-klik" : "") +
+            '">' +
+            gambar +
+            '<div class="meta">' +
+            badges(k) +
+            "</div>" +
+            "<h3>" +
+            esc(k.judul) +
+            "</h3>" +
+            "<dl><dt>Problem</dt><dd>" +
+            esc(k.masalah) +
+            "</dd><dt>What I built</dt><dd>" +
+            esc(k.solusi) +
+            "</dd></dl>" +
+            (k.hasil ? '<p class="hasil">' + esc(k.hasil) + "</p>" : "") +
+            '<p class="stack">' +
+            esc(k.stack) +
+            "</p>" +
+            (k.link
+              ? '<p class="kecil">Check it: <span class="teks-salin">' +
+                esc(k.link) +
+                "</span></p>"
+              : "") +
+            (n
+              ? '<button type="button" class="buka" data-i="' +
+                i +
+                '" aria-haspopup="dialog">See the decisions behind it &rarr;</button>' +
+                '<p class="jumlah">' +
+                n +
+                " key decision" +
+                (n > 1 ? "s" : "") +
+                ", with the options I rejected</p>"
+              : "") +
+            "</article>"
+          );
+        }
+        function render() {
+          var daftar = KARYA.filter(function (k) {
+            return aktif === "All" || k.kategori === aktif;
+          });
+          daftarAktif = daftar.filter(punyaDetail);
+          grid.innerHTML = (semua ? daftar : daftar.slice(0, TAMPIL_AWAL))
+            .map(kartuKarya)
+            .join("");
+          tombolLagi.hidden = semua || daftar.length <= TAMPIL_AWAL;
+        }
 
-  /* Sticky CTA */
-  if ('IntersectionObserver' in window) {
-    var sticky = document.getElementById('sticky');
-    new IntersectionObserver(function(e){
-      sticky.classList.toggle('tampil', !e[0].isIntersecting);
-    }).observe(document.getElementById('hero'));
-  }
-})();
-</script>
-</body>
+        /* Lightbox detail keputusan */
+        var dialog = document.getElementById("detail");
+        var isi = document.getElementById("detail-isi");
+        var btnPrev = document.getElementById("detail-prev");
+        var btnNext = document.getElementById("detail-next");
+        var pemicu = null,
+          sekarang = null;
+
+        function detailHTML(k) {
+          var info = [k.peran, k.periode].filter(Boolean).map(esc).join(" · ");
+          var h =
+            '<div class="detail-kepala"><div class="meta">' +
+            badges(k) +
+            "</div>" +
+            '<h2 id="detail-judul">' +
+            esc(k.judul) +
+            "</h2>" +
+            (info ? '<p class="kecil">' + info + "</p>" : "") +
+            "</div>";
+          h +=
+            '<dl class="ringkas"><dt>Problem</dt><dd>' +
+            esc(k.masalah) +
+            "</dd>" +
+            "<dt>What I built</dt><dd>" +
+            esc(k.solusi) +
+            "</dd>" +
+            (k.hasil
+              ? '<dt>Result</dt><dd class="hasil">' + esc(k.hasil) + "</dd>"
+              : "") +
+            "<dt>Stack</dt><dd>" +
+            esc(k.stack) +
+            "</dd></dl>";
+          h += "<h3>Key decisions</h3>";
+          k.keputusan.forEach(function (d, n) {
+            h +=
+              '<section class="kep"><h4>' +
+              (n + 1) +
+              ". " +
+              esc(d.judul) +
+              "</h4>" +
+              (d.peran
+                ? '<p class="kecil">Role in this decision: ' +
+                  esc(d.peran) +
+                  "</p>"
+                : "") +
+              (d.konteks ? "<p>" + esc(d.konteks) + "</p>" : "") +
+              (d.opsi && d.opsi.length
+                ? '<p class="kecil"><strong>Options I weighed</strong></p><ul class="opsi">' +
+                  d.opsi
+                    .map(function (o) {
+                      return (
+                        '<li class="' +
+                        (o.dipilih ? "dipilih" : "ditolak") +
+                        '"><span class="tanda">' +
+                        (o.dipilih ? "Chosen" : "Rejected") +
+                        "</span><span>" +
+                        esc(o.teks) +
+                        "</span></li>"
+                      );
+                    })
+                    .join("") +
+                  "</ul>"
+                : "") +
+              (d.alasan
+                ? '<p class="alasan"><strong>Why:</strong> ' +
+                  esc(d.alasan) +
+                  "</p>"
+                : "") +
+              "</section>";
+          });
+          if (k.lainnya && k.lainnya.length) {
+            h +=
+              '<div class="lainnya"><h3>Smaller calls in the same project</h3><ul>' +
+              k.lainnya
+                .map(function (t) {
+                  return "<li>" + esc(t) + "</li>";
+                })
+                .join("") +
+              "</ul></div>";
+          }
+          if (k.pelajaran) {
+            h +=
+              '<div class="box pelajaran"><p><strong>What I\'d do differently</strong></p><p>' +
+              esc(k.pelajaran) +
+              "</p></div>";
+          }
+          return h;
+        }
+        function tampilkan(k) {
+          sekarang = k;
+          isi.innerHTML = detailHTML(k);
+          isi.scrollTop = 0;
+          var pos = daftarAktif.indexOf(k);
+          btnPrev.disabled = pos <= 0;
+          btnNext.disabled = pos === -1 || pos >= daftarAktif.length - 1;
+          if (history.replaceState)
+            history.replaceState(null, "", "#proyek-" + slug(k.judul));
+        }
+        function bukaDetail(k, tombol) {
+          if (!k || !punyaDetail(k)) return;
+          if (daftarAktif.indexOf(k) === -1)
+            daftarAktif = KARYA.filter(punyaDetail);
+          pemicu = tombol || null;
+          tampilkan(k);
+          if (!dialog.open) {
+            if (dialog.showModal) dialog.showModal();
+            else dialog.setAttribute("open", "");
+          }
+          document.getElementById("detail-tutup").focus();
+        }
+        function tutupDetail() {
+          if (dialog.open) dialog.close();
+        }
+
+        grid.addEventListener("click", function (e) {
+          var b = e.target.closest(".buka");
+          if (!b) return;
+          bukaDetail(KARYA[+b.getAttribute("data-i")], b);
+        });
+        document
+          .getElementById("detail-tutup")
+          .addEventListener("click", tutupDetail);
+        btnPrev.addEventListener("click", function () {
+          tampilkan(daftarAktif[daftarAktif.indexOf(sekarang) - 1]);
+        });
+        btnNext.addEventListener("click", function () {
+          tampilkan(daftarAktif[daftarAktif.indexOf(sekarang) + 1]);
+        });
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) tutupDetail();
+        }); // klik area gelap = tutup
+        dialog.addEventListener("close", function () {
+          if (history.replaceState)
+            history.replaceState(null, "", location.pathname + location.search);
+          var balik = pemicu && document.body.contains(pemicu) ? pemicu : null;
+          if (!balik && sekarang)
+            balik = grid.querySelector(
+              '.buka[data-i="' + KARYA.indexOf(sekarang) + '"]',
+            );
+          if (balik) balik.focus();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!dialog.open) return;
+          if (e.key === "ArrowRight" && !btnNext.disabled) btnNext.click();
+          if (e.key === "ArrowLeft" && !btnPrev.disabled) btnPrev.click();
+        });
+        function bukaDariHash() {
+          var m = location.hash.match(/^#proyek-(.+)$/);
+          if (!m) return;
+          var k = KARYA.filter(function (x) {
+            return slug(x.judul) === m[1];
+          })[0];
+          if (k) bukaDetail(k, null);
+        }
+        var kategori = ["All"].concat(
+          KARYA.map(function (k) {
+            return k.kategori;
+          }).filter(function (v, i, a) {
+            return a.indexOf(v) === i;
+          }),
+        );
+        filterBox.innerHTML = kategori
+          .map(function (c) {
+            return (
+              '<button type="button" aria-pressed="' +
+              (c === "All") +
+              '" data-k="' +
+              esc(c) +
+              '">' +
+              esc(c) +
+              "</button>"
+            );
+          })
+          .join("");
+        filterBox.addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (!b) return;
+          aktif = b.getAttribute("data-k");
+          semua = false;
+          filterBox.querySelectorAll("button").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b);
+          });
+          render();
+        });
+        tombolLagi.addEventListener("click", function () {
+          semua = true;
+          render();
+        });
+        render();
+        bukaDariHash(); // link langsung, mis. .../#proyek-multi-warehouse-inventory-system
+
+        /* FAQ */
+        document.querySelectorAll(".faq button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var buka = b.getAttribute("aria-expanded") !== "true";
+            b.setAttribute("aria-expanded", buka);
+            document
+              .getElementById(b.getAttribute("aria-controls"))
+              .classList.toggle("buka", buka);
+          });
+        });
+
+        /* Sticky CTA */
+        if ("IntersectionObserver" in window) {
+          var sticky = document.getElementById("sticky");
+          new IntersectionObserver(function (e) {
+            sticky.classList.toggle("tampil", !e[0].isIntersecting);
+          }).observe(document.getElementById("hero"));
+        }
+      })();
+    </script>
+  </body>
 </html>
