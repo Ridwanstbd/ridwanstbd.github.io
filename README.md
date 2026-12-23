@@ -19,7 +19,7 @@ src/
   app/                 layout, halaman, dan CSS global (warna, tipografi)
   components/
     atoms/             elemen dasar: Button, Badge, Photo, Container, ...
-    molecules/         gabungan atom: ProjectCard, FaqItem, EmailCta, ...
+    molecules/         gabungan atom: ProjectCard, FaqItem, WhatsappCta, ...
     organisms/         bagian halaman: HeroSection, WorkSection, ProjectDialog, ...
     templates/         kerangka halaman: LandingTemplate
   data/                semua isi halaman
@@ -34,7 +34,7 @@ Komponen hanya mengimpor dari tingkat yang sama atau di bawahnya. Isi halaman ti
 
 | Yang diubah | File |
 |---|---|
-| Harga, email, teks tombol | `src/data/site.ts` |
+| Harga, email, nomor WhatsApp, teks tombol | `src/data/site.ts` |
 | Judul bagian, label, teks tombol | `src/data/ui.ts` |
 | Proyek | satu file per proyek di `src/data/projects/`, lalu daftarkan di `index.ts` |
 | Teks Indonesia proyek | file bernama sama di `src/data/projects/id/`, lalu daftarkan di `index.ts`-nya |

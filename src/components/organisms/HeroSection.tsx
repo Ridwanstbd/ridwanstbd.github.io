@@ -1,7 +1,7 @@
 import { Photo } from "@/components/atoms/Photo";
 import { PriceText } from "@/components/atoms/PriceText";
 import { SmallText } from "@/components/atoms/SmallText";
-import { EmailCta } from "@/components/molecules/EmailCta";
+import { WhatsappCta } from "@/components/molecules/WhatsappCta";
 import { Section } from "@/components/molecules/Section";
 import { ui } from "@/data/ui";
 import type { Lang } from "@/types/lang";
@@ -19,7 +19,7 @@ export function HeroSection({ lang }: { lang: Lang }) {
           <p>
             <PriceText lang={lang} />
           </p>
-          <EmailCta lang={lang} />
+          <WhatsappCta lang={lang} />
           <SmallText>{text.ctaNote}</SmallText>
           <p>
             <a href="#karya">{text.workLink}</a>

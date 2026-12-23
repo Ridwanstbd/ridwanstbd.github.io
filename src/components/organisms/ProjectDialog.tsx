@@ -7,7 +7,7 @@ import { Photo } from "@/components/atoms/Photo";
 import { SmallText } from "@/components/atoms/SmallText";
 import { DecisionItem } from "@/components/molecules/DecisionItem";
 import { DemoLink } from "@/components/molecules/DemoLink";
-import { EmailCta } from "@/components/molecules/EmailCta";
+import { WhatsappCta } from "@/components/molecules/WhatsappCta";
 import { ProjectBadges } from "@/components/molecules/ProjectBadges";
 import { ProjectSummary } from "@/components/molecules/ProjectSummary";
 import { ShareProject } from "@/components/molecules/ShareProject";
@@ -69,7 +69,7 @@ export function ProjectDialog({ lang, project, onClose, onPrevious, onNext }: Pr
         <Button variant="outline" disabled={!onPrevious} onClick={onPrevious}>
           &larr; {text.previous}
         </Button>
-        <EmailCta lang={lang} compact className={styles.cta} />
+        <WhatsappCta lang={lang} compact className={styles.cta} />
         <Button variant="outline" disabled={!onNext} onClick={onNext}>
           {text.next} &rarr;
         </Button>

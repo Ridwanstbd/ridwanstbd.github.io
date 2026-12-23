@@ -1,5 +1,5 @@
 import { PriceText } from "@/components/atoms/PriceText";
-import { EmailCta } from "@/components/molecules/EmailCta";
+import { WhatsappCta } from "@/components/molecules/WhatsappCta";
 import { Section } from "@/components/molecules/Section";
 import { ui } from "@/data/ui";
 import type { Lang } from "@/types/lang";
@@ -13,7 +13,7 @@ export function ClosingSection({ lang }: { lang: Lang }) {
       <p>
         <PriceText lang={lang} />
       </p>
-      <EmailCta lang={lang} />
+      <WhatsappCta lang={lang} />
     </Section>
   );
 }

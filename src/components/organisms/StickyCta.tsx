@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EmailCta } from "@/components/molecules/EmailCta";
+import { WhatsappCta } from "@/components/molecules/WhatsappCta";
 import type { Lang } from "@/types/lang";
 import styles from "./StickyCta.module.css";
 
@@ -20,7 +20,7 @@ export function StickyCta({ watchId, lang }: { watchId: string; lang: Lang }) {
   if (!visible) return null;
   return (
     <div className={styles.sticky} data-sticky-cta>
-      <EmailCta lang={lang} className={styles.cta} />
+      <WhatsappCta lang={lang} className={styles.cta} />
     </div>
   );
 }

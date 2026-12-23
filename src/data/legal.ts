@@ -19,7 +19,7 @@ const en: LegalDocument[] = [
       },
       {
         title: "How to order.",
-        text: "Orders start by sending an email through the button on this page. Scope, price and schedule are agreed in writing before work begins.",
+        text: "Orders start by sending a WhatsApp message through the button on this page. Scope, price and schedule are agreed in writing before work begins.",
       },
       {
         title: "Price and payment.",
@@ -34,7 +34,7 @@ const en: LegalDocument[] = [
       { title: "Data controller.", text: `${site.en.name}. Contact: ${site.en.email}.` },
       {
         title: "Data collected.",
-        text: "This page has no forms. We only receive what you send yourself by email, such as your name, email address and message. This page does not use analytics or advertising cookies, pixels or trackers. The email button opens Gmail, which is run by Google under its own privacy policy.",
+        text: "This page has no forms. We only receive what you send yourself by WhatsApp or email, such as your name, phone number, email address and message. This page does not use analytics or advertising cookies, pixels or trackers. The WhatsApp button opens WhatsApp, which is run by Meta under its own privacy policy.",
       },
       {
         title: "How data is used.",
@@ -60,7 +60,7 @@ const id: LegalDocument[] = [
       },
       {
         title: "Cara memesan.",
-        text: "Pemesanan dimulai dengan mengirim email lewat tombol di halaman ini. Ruang lingkup, harga, dan jadwal disepakati secara tertulis sebelum pekerjaan dimulai.",
+        text: "Pemesanan dimulai dengan mengirim pesan WhatsApp lewat tombol di halaman ini. Ruang lingkup, harga, dan jadwal disepakati secara tertulis sebelum pekerjaan dimulai.",
       },
       {
         title: "Harga dan pembayaran.",
@@ -75,7 +75,7 @@ const id: LegalDocument[] = [
       { title: "Pengendali data.", text: `${site.id.name}. Kontak: ${site.id.email}.` },
       {
         title: "Data yang dikumpulkan.",
-        text: "Halaman ini tidak memiliki formulir. Kami hanya menerima apa yang Anda kirim sendiri lewat email, seperti nama, alamat email, dan pesan Anda. Halaman ini tidak memakai cookie, pixel, atau pelacak untuk analitik maupun iklan. Tombol email membuka Gmail, yang dijalankan oleh Google dengan kebijakan privasinya sendiri.",
+        text: "Halaman ini tidak memiliki formulir. Kami hanya menerima apa yang Anda kirim sendiri lewat WhatsApp atau email, seperti nama, nomor telepon, alamat email, dan pesan Anda. Halaman ini tidak memakai cookie, pixel, atau pelacak untuk analitik maupun iklan. Tombol WhatsApp membuka WhatsApp, yang dijalankan oleh Meta dengan kebijakan privasinya sendiri.",
       },
       {
         title: "Penggunaan data.",

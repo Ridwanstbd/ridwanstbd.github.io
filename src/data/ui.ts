@@ -8,7 +8,7 @@ const en = {
     intro:
       "I'm Ridwan, a remote fullstack developer (Laravel, Go, Node.js, React / Next.js, React Native). I build POS, inventory, e-commerce and mobile systems that real businesses use every day, not demos that stay on a laptop.",
     ctaNote:
-      "Opens Gmail with my address and the subject already filled in. Just describe what you need and hit send.",
+      "Opens a WhatsApp chat with me and the first message already started. Just describe what you need and hit send.",
     workLink: "See my work first",
     imageAlt: "Affiliate dashboard on a laptop and its product catalogue on a phone",
   },
@@ -97,7 +97,7 @@ const id: typeof en = {
     intro:
       "Saya Ridwan, developer fullstack remote (Laravel, Go, Node.js, React / Next.js, React Native). Saya membangun sistem POS, inventaris, e-commerce, dan mobile yang dipakai bisnis sungguhan setiap hari, bukan demo yang hanya berjalan di laptop.",
     ctaNote:
-      "Membuka Gmail dengan alamat saya dan subjek yang sudah terisi. Cukup jelaskan kebutuhan Anda, lalu kirim.",
+      "Membuka chat WhatsApp dengan saya dan pesan pembuka yang sudah terisi. Cukup jelaskan kebutuhan Anda, lalu kirim.",
     workLink: "Lihat hasil kerja saya dulu",
     imageAlt: "Dasbor afiliasi di laptop dan katalog produknya di HP",
   },
