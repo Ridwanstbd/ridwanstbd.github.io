@@ -13,6 +13,7 @@ export const villageAdministration: Project = {
   result: "Live on the official desa.id domain since June 2026",
   stack: "Laravel 10, MySQL, Bootstrap 5, PhpWord, spatie/laravel-permission",
   link: "luworo-madiunkab.desa.id",
+  demoUrl: "https://luworo-madiunkab.desa.id",
   cover: "placeholder",
   decisions: [
     {

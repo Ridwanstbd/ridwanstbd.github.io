@@ -3,6 +3,7 @@ import { Photo } from "@/components/atoms/Photo";
 import { SmallText } from "@/components/atoms/SmallText";
 import { cx } from "@/lib/cx";
 import type { Project } from "@/types/project";
+import { DemoLink } from "./DemoLink";
 import { ProjectBadges } from "./ProjectBadges";
 import styles from "./ProjectCard.module.css";
 
@@ -41,6 +42,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
           Check it: <CopyText>{link}</CopyText>
         </SmallText>
       )}
+      <DemoLink project={project} className={styles.demo} />
       {decisionCount > 0 && (
         <>
           <button

@@ -6,9 +6,11 @@ import { Button } from "@/components/atoms/Button";
 import { Photo } from "@/components/atoms/Photo";
 import { SmallText } from "@/components/atoms/SmallText";
 import { DecisionItem } from "@/components/molecules/DecisionItem";
+import { DemoLink } from "@/components/molecules/DemoLink";
 import { EmailCta } from "@/components/molecules/EmailCta";
 import { ProjectBadges } from "@/components/molecules/ProjectBadges";
 import { ProjectSummary } from "@/components/molecules/ProjectSummary";
+import { ShareProject } from "@/components/molecules/ShareProject";
 import type { Project } from "@/types/project";
 import styles from "./ProjectDialog.module.css";
 
@@ -82,6 +84,11 @@ function ProjectDetail({ project }: { project: Project }) {
         <ProjectBadges project={project} />
         <h2 id="detail-judul">{title}</h2>
         <SmallText>{[role, period].filter(Boolean).join(" · ")}</SmallText>
+        <div className={styles.actions}>
+          <DemoLink project={project} />
+          {/* key: status "copied" tidak terbawa saat pindah proyek. */}
+          <ShareProject key={title} project={project} />
+        </div>
       </header>
       <ProjectSummary project={project} />
       {screenshots.map((src, index) => (

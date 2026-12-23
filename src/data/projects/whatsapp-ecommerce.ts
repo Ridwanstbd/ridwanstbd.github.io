@@ -13,6 +13,7 @@ export const whatsappEcommerce: Project = {
   result: "Delivered through 35 reviewed pull requests",
   stack: "Laravel 11, Docker, JNE API",
   link: "eleanorfarm.com",
+  demoUrl: "https://eleanorfarm.com",
   cover: "placeholder",
   decisions: [
     {

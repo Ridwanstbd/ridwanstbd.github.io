@@ -32,6 +32,8 @@ export interface Project {
   stack: string;
   /** Alamat yang bisa dicek, ditampilkan sebagai teks. */
   link?: string;
+  /** URL lengkap (https://...). Kalau diisi, tombol "Open demo" tampil di kartu dan modal. */
+  demoUrl?: string;
   /** Path gambar di public/, "placeholder" (kotak abu-abu), atau "none" (tanpa gambar). */
   cover: string;
   /** Screenshot tambahan, tampil di modal setelah cover. */

@@ -1,0 +1,42 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/atoms/Button";
+import { CopyText } from "@/components/atoms/CopyText";
+import { SmallText } from "@/components/atoms/SmallText";
+import { projectHash } from "@/lib/project-hash";
+import type { Project } from "@/types/project";
+import styles from "./ShareProject.module.css";
+
+/** Menyalin tautan yang membuka halaman ini dengan modal proyek langsung terbuka. */
+export function ShareProject({ project }: { project: Project }) {
+  const [link, setLink] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  async function share() {
+    const url = location.origin + location.pathname + projectHash(project);
+    setLink(url);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      // Clipboard ditolak browser: tautan tetap tampil untuk disalin manual.
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className={styles.share}>
+      <Button variant="outline" onClick={share}>
+        Share project
+      </Button>
+      <div role="status">
+        {link && (
+          <SmallText>
+            {copied ? "Link copied:" : "Copy this link:"} <CopyText>{link}</CopyText>
+          </SmallText>
+        )}
+      </div>
+    </div>
+  );
+}

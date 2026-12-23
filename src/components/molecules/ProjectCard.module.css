@@ -45,6 +45,13 @@
   font-size: 14px;
   color: var(--mute);
 }
+/* Di atas .open::after supaya tetap bisa diklik sendiri. */
+.demo {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin-top: 12px;
+}
 .open {
   align-self: flex-start;
   min-height: 44px;
