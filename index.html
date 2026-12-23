@@ -762,8 +762,8 @@
             to production.
           </h1>
           <p>
-            I'm Ridwan, a remote fullstack developer (Laravel, React / Next.js,
-            React Native, Node.js). I build POS, inventory, e-commerce and
+            I'm Ridwan, a remote fullstack developer (Laravel, Go, Node.js,
+            React / Next.js, React Native). I build POS, inventory, e-commerce and
             mobile systems that real businesses use every day, not demos that
             stay on a laptop.
           </p>
@@ -840,8 +840,9 @@
         </button>
         <p class="kecil">
           "Client project" = built for a real client. "Demo project" = built by
-          me to show a skill, not for a client. Client source code stays
-          private.
+          me to show a skill, not for a client. "Research prototype" = built at
+          work to answer a technical question before a real product. Client
+          source code stays private.
         </p>
       </div>
     </section>
@@ -928,6 +929,56 @@
       </div>
     </section>
 
+    <!-- ============ HOW I WORK ============ -->
+    <section id="how-i-work" class="alt">
+      <div class="wrap narrow">
+        <h2>How I work</h2>
+        <ol>
+          <li>
+            <strong>Separate frontend from backend before changing code.</strong>
+            I compare against Swagger, curl or Postman first, so I fix the side
+            that is actually broken.
+          </li>
+          <li>
+            <strong>Protect the contract and the data.</strong> I'd rather fix
+            the data source than loosen a relation, and API responses don't
+            change during a migration.
+          </li>
+          <li>
+            <strong>Prefer changes that can be undone.</strong> For example, an
+            extra permission through a grant/revoke seeder instead of a
+            rewritten workflow.
+          </li>
+          <li>
+            <strong>Report limits honestly.</strong> If an API doesn't provide
+            the data yet, I report it instead of filling the gap with fake data.
+            If research says "this can't be done", I tell you that too.
+          </li>
+          <li>
+            <strong>Show the evidence.</strong> I explain logic and results with
+            screen recordings, READMEs and API documentation.
+          </li>
+        </ol>
+        <div class="box">
+          <h3>What I'm still improving</h3>
+          <ul>
+            <li>
+              Visual accuracy against Figma designs. It's the correction I've
+              received most often, so I now check element by element.
+            </li>
+            <li>
+              Asking for help sooner. I once spent a full day on a bug that took
+              15 minutes of pairing to solve.
+            </li>
+            <li>
+              Putting the conclusion first. Readers need the answer before the
+              explanation.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SOCIAL PROOF ============ -->
     <!-- GANTI: testimoni diisi lewat daftar TESTIMONI di bagian script paling bawah file, bukan di sini -->
     <section id="testimonials">
@@ -967,11 +1018,21 @@
               </li>
               <li>
                 Remote developer at PT Sukses Sistem Nusantara (EstontInc) since
-                October 2024
+                October 2024, on client projects in healthcare, education,
+                e-commerce and energy
+              </li>
+              <li>
+                Technical point of contact between clients and developers since
+                July 2026
               </li>
               <li>
                 Freelance developer for PT Eleanor Project Global Indonesia
-                (Eleanor Farm) since January 2024
+                (Eleanor Farm and Shanie Hijab) since January 2024
+              </li>
+              <li>
+                Stack: Laravel, Express / Sequelize, Go (net/http), React,
+                Next.js, TypeScript, React Native (Expo), MySQL, PostgreSQL,
+                Redis, Docker
               </li>
               <li>B.Comp. in Informatics, GPA 3.86</li>
               <li>Based in Magetan, East Java, Indonesia (GMT+7)</li>
@@ -1000,6 +1061,10 @@
                   <li>
                     Village administration system (live):
                     <span class="teks-salin">luworo-madiunkab.desa.id</span>
+                  </li>
+                  <li>
+                    Eleanor Farm online store (live):
+                    <span class="teks-salin">eleanorfarm.com</span>
                   </li>
                   <li>
                     GitHub:
@@ -1241,6 +1306,7 @@
    Salin satu blok { ... }, tempel di dalam daftar, lalu isi:
    - judul    : nama proyek
    - tipe     : "Client project" (untuk klien nyata) ATAU "Demo project" (proyek latihan/dummy buatan sendiri)
+                ATAU "Research prototype" (prototipe riset, bukan produk klien)
                 PENTING: proyek dummy WAJIB pakai "Demo project" supaya klien tidak tertipu.
    - kategori : salah satu: "Web app", "Mobile", "API", "Dashboard", "Security" (boleh bikin kategori baru)
    - peran    : peran Anda yang jujur, mis. "Solo developer" atau "Developer in a team, with a project lead"
@@ -1343,7 +1409,7 @@
               judul: "Fix how receipts print, not which printer prints them",
               peran: "My call",
               konteks:
-                "The first version was a web cashier, and it printed fine on my laptop. Once it was deployed, the print button stopped working. The print library talked to the printer from the server. On localhost the server and printer were on the same machine, but a hosted server can't reach a printer sitting in the shop. The owner asked if he should buy a different printer (about IDR 1 million).",
+                "The first version was a web cashier, and it printed fine on my laptop. Once it was deployed, the print button stopped working. The print library talked to the printer from the server. On localhost the server and printer were on the same machine, but a hosted server can't reach a printer sitting in the shop. The owner asked whether to buy a different printer (about IDR 1 million). Two smaller faults followed: the 58 mm driver printed receipts too long while the 80 mm driver cut them early, and totals were clipped because my code ignored the margin the printer adds.",
               opsi: [
                 {
                   teks: 'Buy another printer that "supports web printing"',
@@ -1359,7 +1425,7 @@
                 },
               ],
               alasan:
-                'The problem was architectural: who can reach the printer. The printer brand had nothing to do with it, so a new printer would have failed the same way. The owner kept his money ("Alhamdulillah, that saves the cost"). For the second system I moved scanning and printing into a phone app, which removes the distance between server and printer entirely.',
+                'The problem was architectural: who can reach the printer. The printer brand had nothing to do with it, so a new printer would have failed the same way. The owner replied: "Alhamdulillah, that saves the cost." I matched the receipt and the 40 × 30 mm barcode label to the printable area of each paper. For the second system I moved scanning and printing into a phone app, which removes the distance between server and printer entirely.',
             },
             {
               judul:
@@ -1382,7 +1448,22 @@
                 },
               ],
               alasan:
-                "The shorter format works on the hardware they already own. The manual fallback keeps checkout moving when a label is damaged, which the owner said happens often.",
+                "The shorter format works on the hardware they already own. The manual fallback keeps checkout moving when a label is damaged, which the owner said happens often. The owner asked for that fallback, and I offered it as a small paid add-on.",
+            },
+            {
+              judul: "Sort the catalogue the way staff look for products",
+              peran: "My call",
+              konteks:
+                "Products looked shuffled: size M, then L, then M again. They were sorted by UUID, which is random, not by the order staff uploaded them.",
+              opsi: [
+                { teks: "Sort by SKU", dipilih: false },
+                {
+                  teks: "Ask how the client names products, then sort by name with 25–50 products per page",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "I asked before changing the sort, and it turned out that SKU order doesn't follow name order. Sorting by name keeps variants of the same model together.",
             },
             {
               judul: "Share product images through an API, not a shared folder",
@@ -1405,7 +1486,7 @@
           ],
           lainnya: [],
           pelajaran:
-            "Before a client buys hardware, I test printing on the real hosting with the real printer. I also agree the SKU format with the client before the first label is printed, and validate it in the input form.",
+            "Before a client buys hardware, I'd test printing on the real hosting with a borrowed printer; here the printer was bought before I knew the library's limits. I'd also agree the SKU format with the client before the first label is printed and validate it in the input form, because this time the rule came after hundreds of labels.",
         },
         {
           judul: "Multi-warehouse inventory system",
@@ -1420,7 +1501,7 @@
             "9 modules including stock adjustments and PDF reports; stock balance updated by MySQL triggers in the same transaction.",
           hasil: "In daily production use since January 2024",
           stack: "PHP, MySQL triggers, PDF reports",
-          link: "",
+          link: "gudangeleanor.com",
           foto: "",
           keputusan: [
             {
@@ -1460,6 +1541,7 @@
           ],
           lainnya: [
             "Cost price and margin are visible to the super admin only. Staff don't need them, and the owner didn't want them shared.",
+            "Prices are the same in every warehouse, so the product page shows one price and lists which warehouses have the item.",
             "Prices changed from decimal to integer. Rupiah has no cents, and the decimals confused staff.",
             "Movement notifications go to Telegram, with stock-in and stock-out sent as separate messages so they're easy to scan.",
           ],
@@ -1524,11 +1606,53 @@
                 "It's maintained and works inside the Expo build we already had, with no ejecting to native code.",
             },
           ],
-          lainnya: [
-            "For a creative video app, the homepage hung because every video autoplayed at once. I added an in-viewport component so only visible videos play. GIFs were rejected because the files came out larger than the videos.",
-          ],
+          lainnya: [],
           pelajaran:
             "I once lost the password of an Android upload keystore, which blocked an update until a new key was approved. Release credentials now live in a shared, safe place on day one.",
+        },
+        {
+          judul: "Crash and performance fixes for a creative video app",
+          tipe: "Client project",
+          kategori: "Mobile",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
+          periode: "Mar – Apr 2026",
+          masalah:
+            "The demo APK crashed on almost every page change, and the homepage was slow enough to freeze my test phone.",
+          solusi:
+            "Videos that play only while visible, player cleanup when a page closes, and cached images.",
+          hasil:
+            "Page-change crashes gone · homepage videos load one by one as you scroll",
+          stack: "React Native, Expo, expo-image",
+          link: "",
+          foto: "tanpa",
+          keputusan: [
+            {
+              judul: "Limit how many videos play, not which format they use",
+              peran: "My call",
+              konteks:
+                "Every video on the homepage and in the community gallery autoplayed at once, so the phone was decoding many videos at the same time.",
+              opsi: [
+                {
+                  teks: "Replace the videos with GIFs: when the lead tested it, the files were larger and the quality dropped",
+                  dipilih: false,
+                },
+                {
+                  teks: "Play a video only while it's on screen, so one or two are active at a time",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "The root cause was the number of videos playing together, not the file format, so changing the format would have solved nothing. I built an InViewPort component that plays a video when it enters the viewport and stops it when it leaves.",
+            },
+          ],
+          lainnya: [
+            "The crash came from calling .pause() on a video player that had already been destroyed when the page closed. I cleaned up those calls.",
+            "Images moved to expo-image, which has caching.",
+            "Homepage videos are forced to volume 0, because sound still came through on Android.",
+          ],
+          pelajaran:
+            "I'd test performance on a mid-range phone from the start, not only on an emulator. This problem only surfaced once the demo APK was built.",
         },
         {
           judul: "WhatsApp-based e-commerce",
@@ -1543,7 +1667,7 @@
             "WhatsApp OTP login, JNE courier API for shipping cost, waybills and tracking, QR vouchers, Docker deployment.",
           hasil: "Delivered through 35 reviewed pull requests",
           stack: "Laravel 11, Docker, JNE API",
-          link: "",
+          link: "eleanorfarm.com",
           foto: "",
           keputusan: [
             {
@@ -1836,11 +1960,11 @@
             "At PT Sukses Sistem Nusantara (EstontInc): the lead set the goal and constraints; I did the migration and verification",
           periode: "Nov 2026",
           masalah:
-            "A production Laravel API needed to be faster and lighter on RAM, while other systems already depended on its exact responses.",
+            "The production Laravel API of a medical education platform needed to be faster and lighter on RAM, while other systems already depended on its exact responses.",
           solusi:
             "Migrated 295 endpoints to Go on the standard library (net/http with Go 1.22+ ServeMux), on a separate branch, with test results documented in the README.",
           hasil:
-            "295 endpoints migrated, merged and deployed with no change to the API contract",
+            "295 endpoints merged and deployed on 28 November 2026, with existing integrations still running",
           stack: "Go (net/http), Redis, Laravel (source)",
           link: "",
           foto: "tanpa",
@@ -1909,7 +2033,7 @@
             "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",
           periode: "May 2025",
           masalah:
-            "Products synced from a WordPress API into a Laravel CMS: some failed to import, the server always reported success, large syncs timed out, and the client feared duplicates.",
+            "On a design-asset marketplace, products synced from a WordPress API into a Laravel CMS: some failed to import, the server always reported success, large syncs timed out, and the client feared duplicates.",
           solusi:
             "Fixed the data at its source, replaced a fixed timeout with paged fetching, surfaced real errors, and made re-syncs idempotent.",
           hasil:
@@ -1970,12 +2094,15 @@
                 "A misleading 200 made us guess for longer than the actual bug needed.",
             },
           ],
-          lainnya: ["The API key moved from code to .env."],
+          lainnya: [
+            "Re-running the sync replaces old data instead of adding to it, so products aren't duplicated.",
+            "The API key moved from code to .env.",
+          ],
           pelajaran:
             "Every endpoint I write now returns an honest status code from day one.",
         },
         {
-          judul: "WhatsApp connection in an e-commerce dashboard",
+          judul: "WhatsApp connection in an AI e-commerce dashboard",
           tipe: "Client project",
           kategori: "Dashboard",
           peran:
@@ -2020,6 +2147,46 @@
             "Each transformation I add to API data goes on a list. When something breaks, that list is the first place I look.",
         },
         {
+          judul: "Subscription billing prototype with Lemon Squeezy",
+          tipe: "Research prototype",
+          kategori: "Web app",
+          peran:
+            "Developer at PT Sukses Sistem Nusantara (EstontInc); the lead asked the question, I built the prototype",
+          periode: "Nov 2024",
+          masalah:
+            "If Lemon Squeezy handles payments, how can buyers see or cancel their subscription when we don't hold their credentials?",
+          solusi:
+            "A working prototype: products listed from the API, checkout on Lemon Squeezy's page, and purchase history looked up by email, with no password.",
+          hasil:
+            "Question answered with a running prototype, and a free-access loophole caught before it reached a real product",
+          stack: "Next.js, Lemon Squeezy API",
+          link: "",
+          foto: "tanpa",
+          keputusan: [
+            {
+              judul: "Changing a status is not the same as charging",
+              peran: "My call, prompted by the lead's question",
+              konteks:
+                "My first cancel and resubscribe features only sent a PATCH that changed the subscription status. The lead tried it and asked why resubscribing after a cancellation didn't require payment. Only the status had changed; no new charge was created.",
+              opsi: [
+                {
+                  teks: "Keep resubscribing through a status change: easy to build, but users could get the service without paying",
+                  dipilih: false,
+                },
+                {
+                  teks: "Remove resubscribe, so a cancelled user goes through a new checkout",
+                  dipilih: true,
+                },
+              ],
+              alasan:
+                "Every reactivation has to pass through payment, so the status in the app always matches a real charge.",
+            },
+          ],
+          lainnya: [],
+          pelajaran:
+            "For any action that involves money, I'd write the test scenario from the billing side first (\"was a new charge created?\"), not only from the screen.",
+        },
+        {
           judul: "Village administration system",
           tipe: "Client project",
           kategori: "Web app",
@@ -2031,7 +2198,7 @@
           solusi:
             "Letters processed from any device; staff manage 5 content types themselves. Started as a university community-service project, later extended with a public-information (PPID) module as separate paid work.",
           hasil: "Live on the official desa.id domain since June 2026",
-          stack: "Laravel 10, MySQL, Bootstrap 5, PhpWord",
+          stack: "Laravel 10, MySQL, Bootstrap 5, PhpWord, spatie/laravel-permission",
           link: "luworo-madiunkab.desa.id",
           foto: "",
           keputusan: [
@@ -2246,7 +2413,7 @@
         function badges(k) {
           return (
             '<span class="badge' +
-            (k.tipe === "Demo project" ? " demo" : "") +
+            (k.tipe !== "Client project" ? " demo" : "") +
             '">' +
             esc(k.tipe) +
             '</span><span class="badge">' +
