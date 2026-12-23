@@ -1,0 +1,5 @@
+.list {
+  display: grid;
+  gap: 12px;
+  padding-left: 24px;
+}

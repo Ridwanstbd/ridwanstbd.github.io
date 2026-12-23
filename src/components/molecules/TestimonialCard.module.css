@@ -1,0 +1,18 @@
+.card {
+  border: 2px solid #000;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+}
+.photo {
+  aspect-ratio: 3 / 2;
+}
+.name {
+  display: inline-block;
+  background: #ffd400;
+  color: #000;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}

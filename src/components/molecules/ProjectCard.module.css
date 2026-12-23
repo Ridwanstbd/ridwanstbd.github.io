@@ -1,0 +1,95 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(14px, 1.6vw, 18px);
+  border: 2px solid #000;
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.card:has(.open:focus-visible) {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+.cover {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 12px;
+}
+.card h3 {
+  margin-bottom: 8px;
+}
+.card dl {
+  margin: 0 0 10px;
+}
+.card dt {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.card dd {
+  margin: 0;
+}
+.result {
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 700;
+  color: var(--acc);
+}
+.stack {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+.open {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--acc);
+  font: 700 15px/1.3 var(--font);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* Seluruh kartu bisa diklik lewat tombol ini. */
+.open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.open:focus-visible {
+  outline: none;
+}
+.count {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+@media (hover: hover) {
+  .clickable:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 #000;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .clickable:hover {
+    transform: none;
+  }
+}
+@media print {
+  .open {
+    display: none;
+  }
+}

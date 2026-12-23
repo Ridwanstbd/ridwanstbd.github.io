@@ -1,0 +1,4 @@
+.price {
+  font-size: clamp(19px, 1vw + 15px, 26px);
+  font-weight: 700;
+}

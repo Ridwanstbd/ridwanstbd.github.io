@@ -1,0 +1,4 @@
+.small {
+  font-size: clamp(13px, 0.2vw + 13px, 15px);
+  color: var(--mute);
+}

@@ -1,0 +1,72 @@
+:root {
+  --acc: #1240e0;
+  --acc-dark: #0b2a99;
+  --ink: #111;
+  --mute: #555;
+  --soft: #f2f5ff;
+  --hover: #eef1ff;
+  --font: -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pad: clamp(16px, 4vw, 40px);
+  --gap: clamp(14px, 2.2vw, 24px);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 16px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(16px, 0.35vw + 15px, 18px);
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(28px, 3.6vw + 14px, 54px);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: clamp(24px, 2.2vw + 14px, 38px);
+}
+h3 {
+  font-size: clamp(18px, 0.6vw + 15px, 22px);
+}
+p {
+  margin: 0 0 14px;
+}
+ul,
+ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+li {
+  margin-bottom: 8px;
+}
+a {
+  color: var(--acc);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

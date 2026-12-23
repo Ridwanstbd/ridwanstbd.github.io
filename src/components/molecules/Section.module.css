@@ -1,0 +1,11 @@
+.section {
+  padding: clamp(40px, 7vw, 96px) 0;
+}
+.soft {
+  background: var(--soft);
+}
+@media print {
+  .section {
+    padding: 20px 0;
+  }
+}

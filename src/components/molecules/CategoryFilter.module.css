@@ -1,0 +1,48 @@
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.chip {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 15px/1.2 var(--font);
+  cursor: pointer;
+}
+.chip:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--hover);
+  }
+}
+.chip[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+@media (max-width: 479px) {
+  .filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 6px;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+  }
+  .chip {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+@media print {
+  .filter {
+    display: none;
+  }
+}

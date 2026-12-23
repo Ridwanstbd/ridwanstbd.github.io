@@ -1,2 +1,6 @@
 node_modules/
-package.json
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env

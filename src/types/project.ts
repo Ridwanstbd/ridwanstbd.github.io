@@ -1,0 +1,44 @@
+export type ProjectType = "Client project" | "Demo project" | "Research prototype";
+
+export interface DecisionOption {
+  text: string;
+  chosen: boolean;
+}
+
+export interface Decision {
+  /** Keputusannya, ditulis sebagai kalimat singkat. */
+  title: string;
+  /** Peran yang jujur, mis. "My call" atau "Lead's call, I implemented it". */
+  role: string;
+  /** Apa masalahnya dan bagaimana penyebabnya ditemukan. */
+  context: string;
+  options: DecisionOption[];
+  /** Kenapa opsi itu yang dipilih, dan kenapa opsi lain kalah. */
+  reason: string;
+}
+
+export interface Project {
+  title: string;
+  /** Proyek dummy WAJIB memakai "Demo project" supaya klien tidak tertipu. */
+  type: ProjectType;
+  /** Dipakai sebagai filter. Kategori baru otomatis muncul di filter. */
+  category: string;
+  role: string;
+  period: string;
+  problem: string;
+  solution: string;
+  /** Hasil nyata. Jangan mengarang angka. */
+  result: string;
+  stack: string;
+  /** Alamat yang bisa dicek, ditampilkan sebagai teks. */
+  link?: string;
+  /** Path gambar di public/, "placeholder" (kotak abu-abu), atau "none" (tanpa gambar). */
+  cover: string;
+  /** Screenshot tambahan, tampil di modal setelah cover. */
+  gallery?: string[];
+  decisions: Decision[];
+  /** Keputusan kecil lain, masing-masing satu kalimat. */
+  smallerCalls?: string[];
+  /** Yang akan dilakukan berbeda. */
+  lesson?: string;
+}

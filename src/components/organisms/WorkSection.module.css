@@ -1,0 +1,8 @@
+.more {
+  margin-top: 20px;
+}
+@media print {
+  .more {
+    display: none;
+  }
+}

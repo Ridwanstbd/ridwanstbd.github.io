@@ -1,0 +1,28 @@
+.summary {
+  display: grid;
+  gap: 4px 20px;
+  margin: 0 0 24px;
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+@media (min-width: 640px) {
+  .summary {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+}
+.summary dt {
+  padding-top: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.summary dd {
+  margin: 0 0 8px;
+}
+.summary .result {
+  font-weight: 700;
+  color: var(--acc);
+}
