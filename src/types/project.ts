@@ -44,3 +44,19 @@ export interface Project {
   /** Yang akan dilakukan berbeda. */
   lesson?: string;
 }
+
+/** Teks terjemahan. Data lain (tipe, gambar, link, opsi terpilih) tetap diambil dari `Project`. */
+export interface ProjectTranslation extends Pick<
+  Project,
+  "title" | "role" | "period" | "problem" | "solution" | "result" | "smallerCalls" | "lesson"
+> {
+  /** Kosong = sama dengan versi Inggris. */
+  stack?: string;
+  /** Urutan keputusan dan opsi harus sama dengan versi Inggris. */
+  decisions: (Omit<Decision, "options"> & { options: string[] })[];
+}
+
+export interface LocalizedProject extends Project {
+  /** Dipakai di tautan, sama untuk semua bahasa. */
+  slug: string;
+}

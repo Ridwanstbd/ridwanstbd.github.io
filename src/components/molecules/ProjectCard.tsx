@@ -1,19 +1,23 @@
 import { CopyText } from "@/components/atoms/CopyText";
 import { Photo } from "@/components/atoms/Photo";
 import { SmallText } from "@/components/atoms/SmallText";
+import { ui } from "@/data/ui";
 import { cx } from "@/lib/cx";
-import type { Project } from "@/types/project";
+import type { Lang } from "@/types/lang";
+import type { LocalizedProject } from "@/types/project";
 import { DemoLink } from "./DemoLink";
 import { ProjectBadges } from "./ProjectBadges";
 import styles from "./ProjectCard.module.css";
 
 interface ProjectCardProps {
-  project: Project;
-  onOpen: (project: Project) => void;
+  project: LocalizedProject;
+  lang: Lang;
+  onOpen: (project: LocalizedProject) => void;
 }
 
-export function ProjectCard({ project, onOpen }: ProjectCardProps) {
+export function ProjectCard({ project, lang, onOpen }: ProjectCardProps) {
   const { title, cover, problem, solution, result, stack, link } = project;
+  const text = ui[lang].project;
   const decisionCount = project.decisions.length;
 
   return (
@@ -21,28 +25,28 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       {cover !== "none" && (
         <Photo
           src={cover === "placeholder" ? undefined : cover}
-          alt={`Screenshot: ${title}`}
+          alt={`${text.screenshot}: ${title}`}
           width={800}
           height={450}
           className={styles.cover}
         />
       )}
-      <ProjectBadges project={project} />
+      <ProjectBadges project={project} lang={lang} />
       <h3>{title}</h3>
       <dl>
-        <dt>Problem</dt>
+        <dt>{text.problem}</dt>
         <dd>{problem}</dd>
-        <dt>What I built</dt>
+        <dt>{text.solution}</dt>
         <dd>{solution}</dd>
       </dl>
       {result && <p className={styles.result}>{result}</p>}
       <p className={styles.stack}>{stack}</p>
       {link && (
         <SmallText>
-          Check it: <CopyText>{link}</CopyText>
+          {text.checkIt} <CopyText>{link}</CopyText>
         </SmallText>
       )}
-      <DemoLink project={project} className={styles.demo} />
+      <DemoLink project={project} lang={lang} className={styles.demo} />
       {decisionCount > 0 && (
         <>
           <button
@@ -51,11 +55,9 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
             aria-haspopup="dialog"
             onClick={() => onOpen(project)}
           >
-            See the decisions behind it &rarr;
+            {text.openDecisions} &rarr;
           </button>
-          <p className={styles.count}>
-            {decisionCount} key decision{decisionCount > 1 && "s"}, with the options I rejected
-          </p>
+          <p className={styles.count}>{text.decisionCount(decisionCount)}</p>
         </>
       )}
     </article>

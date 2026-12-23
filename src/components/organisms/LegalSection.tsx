@@ -1,12 +1,13 @@
 import { Container } from "@/components/atoms/Container";
 import { legalDocuments } from "@/data/legal";
+import type { Lang } from "@/types/lang";
 import styles from "./LegalSection.module.css";
 
-export function LegalSection() {
+export function LegalSection({ lang }: { lang: Lang }) {
   return (
     <div className={styles.legal}>
       <Container narrow>
-        {legalDocuments.map(({ id, title, clauses }) => (
+        {legalDocuments[lang].map(({ id, title, clauses }) => (
           <details key={id} id={id}>
             <summary>{title}</summary>
             <ol>

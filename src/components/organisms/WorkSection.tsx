@@ -7,8 +7,10 @@ import { SmallText } from "@/components/atoms/SmallText";
 import { CategoryFilter } from "@/components/molecules/CategoryFilter";
 import { ProjectCard } from "@/components/molecules/ProjectCard";
 import { Section } from "@/components/molecules/Section";
+import { ui } from "@/data/ui";
 import { projectHash } from "@/lib/project-hash";
-import type { Project } from "@/types/project";
+import type { Lang } from "@/types/lang";
+import type { LocalizedProject } from "@/types/project";
 import { ProjectDialog } from "./ProjectDialog";
 import styles from "./WorkSection.module.css";
 
@@ -20,10 +22,16 @@ function setHash(hash: string) {
   history.replaceState(history.state, "", hash || location.pathname + location.search);
 }
 
-export function WorkSection({ projects }: { projects: Project[] }) {
+interface WorkSectionProps {
+  lang: Lang;
+  projects: LocalizedProject[];
+}
+
+export function WorkSection({ lang, projects }: WorkSectionProps) {
+  const text = ui[lang].work;
   const [category, setCategory] = useState(ALL);
   const [showAll, setShowAll] = useState(false);
-  const [selected, setSelected] = useState<Project | null>(null);
+  const [selected, setSelected] = useState<LocalizedProject | null>(null);
 
   const categories = [ALL, ...new Set(projects.map((project) => project.category))];
   const filtered = projects.filter((project) => category === ALL || project.category === category);
@@ -47,7 +55,7 @@ export function WorkSection({ projects }: { projects: Project[] }) {
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [projects]);
 
-  function open(project: Project) {
+  function open(project: LocalizedProject) {
     setSelected(project);
     setHash(projectHash(project));
   }
@@ -66,30 +74,27 @@ export function WorkSection({ projects }: { projects: Project[] }) {
   const next = position >= 0 ? browsable[position + 1] : undefined;
 
   return (
-    <Section id="karya" title="Selected work" soft>
-      <p>
-        Each project is written the same way: the problem, what I built, and what changed. Tap a
-        project to see the technical decisions behind it: the options I weighed, what I chose, why,
-        and what I&apos;d do differently. Each decision is labelled with my real role, so you can
-        see which calls were mine and which came from a lead.
-      </p>
-      <CategoryFilter categories={categories} active={category} onChange={changeCategory} />
+    <Section id="karya" title={text.title} soft>
+      <p>{text.intro}</p>
+      <CategoryFilter
+        lang={lang}
+        categories={categories}
+        active={category}
+        onChange={changeCategory}
+      />
       <Grid>
         {visible.map((project) => (
-          <ProjectCard key={project.title} project={project} onOpen={open} />
+          <ProjectCard key={project.title} project={project} lang={lang} onOpen={open} />
         ))}
       </Grid>
       {visible.length < filtered.length && (
         <Button className={styles.more} onClick={() => setShowAll(true)}>
-          Show more projects
+          {text.showMore}
         </Button>
       )}
-      <SmallText>
-        &quot;Client project&quot; = built for a real client. &quot;Demo project&quot; = built by me
-        to show a skill, not for a client. &quot;Research prototype&quot; = built at work to answer
-        a technical question before a real product. Client source code stays private.
-      </SmallText>
+      <SmallText>{text.typesNote}</SmallText>
       <ProjectDialog
+        lang={lang}
         project={selected}
         onClose={close}
         onPrevious={previous && (() => open(previous))}

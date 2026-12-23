@@ -3,37 +3,32 @@ import { PriceText } from "@/components/atoms/PriceText";
 import { SmallText } from "@/components/atoms/SmallText";
 import { EmailCta } from "@/components/molecules/EmailCta";
 import { Section } from "@/components/molecules/Section";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 import styles from "./HeroSection.module.css";
 
-export function HeroSection() {
+export function HeroSection({ lang }: { lang: Lang }) {
+  const text = ui[lang].hero;
+
   return (
     <Section id="hero" soft>
       <div className={styles.layout}>
         <div>
-          <h1>
-            Your backlog keeps growing. Hand the build to a developer who ships to production.
-          </h1>
+          <h1>{text.title}</h1>
+          <p>{text.intro}</p>
           <p>
-            I&apos;m Ridwan, a remote fullstack developer (Laravel, Go, Node.js, React / Next.js,
-            React Native). I build POS, inventory, e-commerce and mobile systems that real
-            businesses use every day, not demos that stay on a laptop.
+            <PriceText lang={lang} />
           </p>
+          <EmailCta lang={lang} />
+          <SmallText>{text.ctaNote}</SmallText>
           <p>
-            <PriceText />
-          </p>
-          <EmailCta />
-          <SmallText>
-            Opens Gmail with my address and the subject already filled in. Just describe what you
-            need and hit send.
-          </SmallText>
-          <p>
-            <a href="#karya">See my work first</a>
+            <a href="#karya">{text.workLink}</a>
           </p>
         </div>
         <div className={styles.media}>
           <Photo
             src="/img/hero-image.webp"
-            alt="Affiliate dashboard on a laptop and its product catalogue on a phone"
+            alt={text.imageAlt}
             width={2304}
             height={1728}
             plain

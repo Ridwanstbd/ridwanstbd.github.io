@@ -35,13 +35,23 @@ Komponen hanya mengimpor dari tingkat yang sama atau di bawahnya. Isi halaman ti
 | Yang diubah | File |
 |---|---|
 | Harga, email, teks tombol | `src/data/site.ts` |
+| Judul bagian, label, teks tombol | `src/data/ui.ts` |
 | Proyek | satu file per proyek di `src/data/projects/`, lalu daftarkan di `index.ts` |
+| Teks Indonesia proyek | file bernama sama di `src/data/projects/id/`, lalu daftarkan di `index.ts`-nya |
 | Testimoni | `src/data/testimonials.ts` |
 | FAQ | `src/data/faqs.tsx` |
 | Profil | `src/data/about.ts` |
 | Terms & Privacy | `src/data/legal.ts` |
 
 Penjelasan tiap kolom proyek ada di `src/types/project.ts`.
+
+## Bahasa
+
+Inggris ada di `/`, Indonesia di `/id/`. Keduanya memakai komponen yang sama dengan prop `lang`, dan setiap file di `data/` memuat teks `en` dan `id`.
+
+Tautan proyek yang dibagikan memakai alamat halaman yang sedang dibuka, jadi bahasanya ikut terbawa: `/id/#proyek-...` selalu terbuka dalam bahasa Indonesia. Bagian `#proyek-...` dibuat dari judul Inggris dan sama di kedua bahasa.
+
+Kalau keputusan, opsi, atau catatan proyek ditambah di versi Inggris tetapi belum diterjemahkan, `npm run build` akan gagal dengan nama proyeknya.
 
 ## Deploy
 

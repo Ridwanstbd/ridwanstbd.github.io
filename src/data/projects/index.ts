@@ -1,8 +1,11 @@
-import type { Project } from "@/types/project";
+import { localizeProject } from "@/lib/localize-project";
+import type { Lang } from "@/types/lang";
+import type { LocalizedProject } from "@/types/project";
 import { affiliateSystem } from "./affiliate-system";
 import { analyticsDashboard } from "./analytics-dashboard";
 import { coursePlatformApi } from "./course-platform-api";
 import { creativeVideoApp } from "./creative-video-app";
+import { indonesian } from "./id";
 import { laravelToGo } from "./laravel-to-go";
 import { playStoreRelease } from "./play-store-release";
 import { pointOfSale } from "./point-of-sale";
@@ -16,7 +19,7 @@ import { whatsappEcommerce } from "./whatsapp-ecommerce";
 import { wordpressSync } from "./wordpress-sync";
 
 /** Urutan di sini = urutan kartu di halaman. */
-export const projects: Project[] = [
+const originals = {
   affiliateSystem,
   pointOfSale,
   warehouseInventory,
@@ -32,4 +35,11 @@ export const projects: Project[] = [
   whatsappConnection,
   subscriptionPrototype,
   villageAdministration,
-];
+};
+
+const names = Object.keys(originals) as (keyof typeof originals)[];
+
+export const projects: Record<Lang, LocalizedProject[]> = {
+  en: names.map((name) => localizeProject(originals[name])),
+  id: names.map((name) => localizeProject(originals[name], indonesian[name])),
+};

@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { Highlight } from "@/components/atoms/Highlight";
+import type { Lang } from "@/types/lang";
 
 export interface Benefit {
   title: string;
   paragraphs: ReactNode[];
 }
 
-export const benefits: Benefit[] = [
+const en: Benefit[] = [
   {
     title: "You review pull requests, not excuses",
     paragraphs: [
@@ -59,3 +60,59 @@ export const benefits: Benefit[] = [
     ],
   },
 ];
+
+const id: Benefit[] = [
+  {
+    title: "Anda me-review pull request, bukan alasan",
+    paragraphs: [
+      <>
+        Selama 2+ tahun saya bekerja remote dengan setiap perubahan melewati pull request dan code
+        review. Di satu proyek e-commerce, hasilnya dikirim lewat{" "}
+        <Highlight>35 pull request yang di-review</Highlight>.
+      </>,
+      "Anda melihat kemajuan dalam langkah kecil yang mudah dibaca. Tidak ada minggu tanpa kabar, tidak ada kejutan besar di akhir.",
+    ],
+  },
+  {
+    title: "Sistem yang tetap berjalan bertahun-tahun kemudian",
+    paragraphs: [
+      <>
+        Sistem inventaris multi-gudang yang saya bangun dipakai setiap hari di production{" "}
+        <Highlight>sejak Januari 2024</Highlight>. Perhitungan stoknya saya taruh di trigger MySQL,
+        jadi saldo diperbarui dalam transaksi yang sama dengan setiap pergerakan.
+      </>,
+      "Perhitungan itu tidak bisa terlewat karena satu baris kode yang lupa ditulis. Keputusan seperti inilah yang membuat kotak masuk support Anda tetap tenang.",
+    ],
+  },
+  {
+    title: "Kerja manual berjam-jam menjadi hitungan menit",
+    paragraphs: [
+      <>
+        Untuk supervisor pemasaran yang mengecek aktivitas afiliasi secara manual, saya membangun
+        dasbor ROI dengan integrasi API kurir. Setiap pengecekan turun dari{" "}
+        <Highlight>1 jam menjadi 10 menit (−83%)</Highlight>, dengan skor usability{" "}
+        <Highlight>91,35 (Sangat Baik)</Highlight>.
+      </>,
+      "Tim Anda mendapatkan kembali waktunya, dan Anda tidak lagi membayar orang untuk menyalin angka antar tab.",
+    ],
+  },
+  {
+    title: "Hari pertama dengan pengguna asli tidak berantakan",
+    paragraphs: [
+      <>
+        Saya menguji setiap modul sesuai cara setiap peran pengguna akan memakainya. Di satu proyek,
+        cara ini menangkap <Highlight>9 bug</Highlight> sebelum dirilis.
+      </>,
+      "Saat staf Anda login pertama kali, semuanya berjalan. Minggu peluncuran tidak habis untuk meminta maaf.",
+    ],
+  },
+  {
+    title: "Perangkat keras, mobile, dan integrasi yang rumit",
+    paragraphs: [
+      "Saya pernah membangun aplikasi kasir di HP yang memindai barcode dan mencetak struk di printer Bluetooth, aplikasi padel yang rekamannya dimulai dari tombol fisik di lapangan, dan login OTP WhatsApp dengan pelacakan lewat API kurir.",
+      "Bagian yang dihindari kebanyakan developer adalah bagian yang sudah pernah saya selesaikan.",
+    ],
+  },
+];
+
+export const benefits: Record<Lang, Benefit[]> = { en, id };

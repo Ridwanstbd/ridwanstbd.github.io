@@ -5,45 +5,53 @@ import { Photo } from "@/components/atoms/Photo";
 import { Section } from "@/components/molecules/Section";
 import { about } from "@/data/about";
 import { site } from "@/data/site";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 import styles from "./AboutSection.module.css";
 
-export function AboutSection() {
+export function AboutSection({ lang }: { lang: Lang }) {
+  const text = ui[lang].about;
+  const { bio, facts, proofs } = about[lang];
+  const { name, address, email } = site[lang];
+
   return (
-    <Section id="tentang-penjual" title="Who you'll be working with" soft>
+    <Section id="tentang-penjual" title={text.title} soft>
       <div className={styles.layout}>
         <Photo
           src="/img/profile.webp"
-          alt={site.name}
+          alt={name}
           width={848}
           height={848}
           className={styles.photo}
         />
         <div>
-          <h3>{site.name}</h3>
-          <p>{about.bio}</p>
+          <h3>{name}</h3>
+          <p>{bio}</p>
           <ul>
-            {about.facts.map((fact) => (
+            {facts.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}
           </ul>
           <Grid minColumn={280}>
             <Box className={styles.box}>
               <p>
-                <strong>Contact details</strong>
+                <strong>{text.contact}</strong>
               </p>
               <ul>
-                <li>Address: {site.address}</li>
                 <li>
-                  Email: <CopyText>{site.email}</CopyText>
+                  {text.address} {address}
+                </li>
+                <li>
+                  Email: <CopyText>{email}</CopyText>
                 </li>
               </ul>
             </Box>
             <Box className={styles.box}>
               <p>
-                <strong>Work you can verify yourself</strong> (copy the address into your browser):
+                <strong>{text.proofs}</strong> {text.proofsNote}
               </p>
               <ul>
-                {about.proofs.map(({ label, url }) => (
+                {proofs.map(({ label, url }) => (
                   <li key={url}>
                     {label}: <CopyText>{url}</CopyText>
                   </li>

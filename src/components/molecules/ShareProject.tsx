@@ -4,16 +4,20 @@ import { useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { CopyText } from "@/components/atoms/CopyText";
 import { SmallText } from "@/components/atoms/SmallText";
+import { ui } from "@/data/ui";
 import { projectHash } from "@/lib/project-hash";
-import type { Project } from "@/types/project";
+import type { Lang } from "@/types/lang";
+import type { LocalizedProject } from "@/types/project";
 import styles from "./ShareProject.module.css";
 
 /** Menyalin tautan yang membuka halaman ini dengan modal proyek langsung terbuka. */
-export function ShareProject({ project }: { project: Project }) {
+export function ShareProject({ project, lang }: { project: LocalizedProject; lang: Lang }) {
+  const text = ui[lang].project;
   const [link, setLink] = useState("");
   const [copied, setCopied] = useState(false);
 
   async function share() {
+    // pathname memuat bahasa halaman (/ atau /id/), jadi tautan terbuka dalam bahasa yang sama.
     const url = location.origin + location.pathname + projectHash(project);
     setLink(url);
     try {
@@ -28,12 +32,12 @@ export function ShareProject({ project }: { project: Project }) {
   return (
     <div className={styles.share}>
       <Button variant="outline" onClick={share}>
-        Share project
+        {text.share}
       </Button>
       <div role="status">
         {link && (
           <SmallText>
-            {copied ? "Link copied:" : "Copy this link:"} <CopyText>{link}</CopyText>
+            {copied ? text.linkCopied : text.copyLink} <CopyText>{link}</CopyText>
           </SmallText>
         )}
       </div>

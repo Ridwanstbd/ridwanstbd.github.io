@@ -11,19 +11,23 @@ import { EmailCta } from "@/components/molecules/EmailCta";
 import { ProjectBadges } from "@/components/molecules/ProjectBadges";
 import { ProjectSummary } from "@/components/molecules/ProjectSummary";
 import { ShareProject } from "@/components/molecules/ShareProject";
-import type { Project } from "@/types/project";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
+import type { LocalizedProject } from "@/types/project";
 import styles from "./ProjectDialog.module.css";
 
 interface ProjectDialogProps {
+  lang: Lang;
   /** null = modal tertutup. */
-  project: Project | null;
+  project: LocalizedProject | null;
   onClose: () => void;
   /** Kosong = tidak ada proyek sebelumnya/berikutnya. */
   onPrevious?: () => void;
   onNext?: () => void;
 }
 
-export function ProjectDialog({ project, onClose, onPrevious, onNext }: ProjectDialogProps) {
+export function ProjectDialog({ lang, project, onClose, onPrevious, onNext }: ProjectDialogProps) {
+  const text = ui[lang].dialog;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -53,60 +57,61 @@ export function ProjectDialog({ project, onClose, onPrevious, onNext }: ProjectD
       <button
         type="button"
         className={styles.close}
-        aria-label="Close project details"
+        aria-label={text.close}
         onClick={() => dialogRef.current?.close()}
       >
         &times;
       </button>
       <div ref={scrollRef} className={styles.scroll}>
-        {project && <ProjectDetail project={project} />}
+        {project && <ProjectDetail project={project} lang={lang} />}
       </div>
       <div className={styles.nav}>
         <Button variant="outline" disabled={!onPrevious} onClick={onPrevious}>
-          &larr; Previous project
+          &larr; {text.previous}
         </Button>
-        <EmailCta compact className={styles.cta} />
+        <EmailCta lang={lang} compact className={styles.cta} />
         <Button variant="outline" disabled={!onNext} onClick={onNext}>
-          Next project &rarr;
+          {text.next} &rarr;
         </Button>
       </div>
     </dialog>
   );
 }
 
-function ProjectDetail({ project }: { project: Project }) {
+function ProjectDetail({ project, lang }: { project: LocalizedProject; lang: Lang }) {
+  const text = ui[lang].dialog;
   const { title, role, period, cover, gallery = [], decisions, smallerCalls, lesson } = project;
   const screenshots = [...(cover.startsWith("/") ? [cover] : []), ...gallery];
 
   return (
     <>
       <header className={styles.header}>
-        <ProjectBadges project={project} />
+        <ProjectBadges project={project} lang={lang} />
         <h2 id="detail-judul">{title}</h2>
         <SmallText>{[role, period].filter(Boolean).join(" · ")}</SmallText>
         <div className={styles.actions}>
-          <DemoLink project={project} />
+          <DemoLink project={project} lang={lang} />
           {/* key: status "copied" tidak terbawa saat pindah proyek. */}
-          <ShareProject key={title} project={project} />
+          <ShareProject key={title} project={project} lang={lang} />
         </div>
       </header>
-      <ProjectSummary project={project} />
+      <ProjectSummary project={project} lang={lang} />
       {screenshots.map((src, index) => (
         <Photo
           key={src}
           src={src}
-          alt={`Screenshot ${index + 1}: ${title}`}
+          alt={`${ui[lang].project.screenshot} ${index + 1}: ${title}`}
           width={2560}
           height={1600}
         />
       ))}
-      <h3>Key decisions</h3>
+      <h3>{text.decisions}</h3>
       {decisions.map((decision, index) => (
-        <DecisionItem key={decision.title} number={index + 1} decision={decision} />
+        <DecisionItem key={decision.title} number={index + 1} decision={decision} lang={lang} />
       ))}
       {smallerCalls && (
         <div className={styles.smallerCalls}>
-          <h3>Smaller calls in the same project</h3>
+          <h3>{text.smallerCalls}</h3>
           <ul>
             {smallerCalls.map((call) => (
               <li key={call}>{call}</li>
@@ -117,7 +122,7 @@ function ProjectDetail({ project }: { project: Project }) {
       {lesson && (
         <Box tone="note">
           <p>
-            <strong>What I&apos;d do differently</strong>
+            <strong>{text.lesson}</strong>
           </p>
           <p>{lesson}</p>
         </Box>

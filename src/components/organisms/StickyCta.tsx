@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { EmailCta } from "@/components/molecules/EmailCta";
+import type { Lang } from "@/types/lang";
 import styles from "./StickyCta.module.css";
 
 /** CTA di bawah layar HP/tablet, muncul setelah elemen `watchId` terlewati. */
-export function StickyCta({ watchId }: { watchId: string }) {
+export function StickyCta({ watchId, lang }: { watchId: string; lang: Lang }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -18,8 +19,8 @@ export function StickyCta({ watchId }: { watchId: string }) {
 
   if (!visible) return null;
   return (
-    <div className={styles.sticky}>
-      <EmailCta className={styles.cta} />
+    <div className={styles.sticky} data-sticky-cta>
+      <EmailCta lang={lang} className={styles.cta} />
     </div>
   );
 }

@@ -1,8 +1,16 @@
 import { ButtonLink } from "@/components/atoms/Button";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 import type { Project } from "@/types/project";
 
+interface DemoLinkProps {
+  project: Project;
+  lang: Lang;
+  className?: string;
+}
+
 /** Tombol demo untuk semua tipe proyek. Tidak tampil kalau demoUrl kosong. */
-export function DemoLink({ project, className }: { project: Project; className?: string }) {
+export function DemoLink({ project, lang, className }: DemoLinkProps) {
   if (!project.demoUrl) return null;
 
   return (
@@ -12,9 +20,9 @@ export function DemoLink({ project, className }: { project: Project; className?:
       href={project.demoUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Open demo: ${project.title} (opens in a new tab)`}
+      aria-label={ui[lang].project.demoLabel(project.title)}
     >
-      Open demo &#8599;
+      {ui[lang].project.demo} &#8599;
     </ButtonLink>
   );
 }

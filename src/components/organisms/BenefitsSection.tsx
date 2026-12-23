@@ -4,17 +4,19 @@ import { BenefitCard } from "@/components/molecules/BenefitCard";
 import { Section } from "@/components/molecules/Section";
 import { benefits } from "@/data/benefits";
 import { site } from "@/data/site";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 import styles from "./BenefitsSection.module.css";
 
-export function BenefitsSection() {
+export function BenefitsSection({ lang }: { lang: Lang }) {
   return (
-    <Section id="benefits" title="What changes when I'm on your project">
+    <Section id="benefits" title={ui[lang].benefitsTitle}>
       <Grid minColumn={320} className={styles.grid}>
-        {benefits.map((benefit) => (
+        {benefits[lang].map((benefit) => (
           <BenefitCard key={benefit.title} {...benefit} />
         ))}
       </Grid>
-      <SmallText>{site.resultsDisclaimer}</SmallText>
+      <SmallText>{site[lang].resultsDisclaimer}</SmallText>
     </Section>
   );
 }

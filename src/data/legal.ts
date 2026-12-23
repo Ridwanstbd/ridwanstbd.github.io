@@ -1,3 +1,4 @@
+import type { Lang } from "@/types/lang";
 import { site } from "./site";
 
 export interface LegalDocument {
@@ -7,14 +8,14 @@ export interface LegalDocument {
 }
 
 // GANTI: tinjau ulang teks ini sebelum tayang
-export const legalDocuments: LegalDocument[] = [
+const en: LegalDocument[] = [
   {
     id: "syarat-ketentuan",
     title: "Terms & Conditions",
     clauses: [
       {
         title: "Provider.",
-        text: `Services are provided by ${site.name}, Duwet Bendo, Magetan, Indonesia. Contact: ${site.email}.`,
+        text: `Services are provided by ${site.en.name}, Duwet Bendo, Magetan, Indonesia. Contact: ${site.en.email}.`,
       },
       {
         title: "How to order.",
@@ -22,7 +23,7 @@ export const legalDocuments: LegalDocument[] = [
       },
       {
         title: "Price and payment.",
-        text: `The rate is ${site.price}. The payment scheme follows the client's preference (hourly, monthly contract, milestones, or fixed price per project) and is agreed in writing before work begins.`,
+        text: `The rate is ${site.en.price}. The payment scheme follows the client's preference (hourly, monthly contract, milestones, or fixed price per project) and is agreed in writing before work begins.`,
       },
     ],
   },
@@ -30,7 +31,7 @@ export const legalDocuments: LegalDocument[] = [
     id: "kebijakan-privasi",
     title: "Privacy Policy",
     clauses: [
-      { title: "Data controller.", text: `${site.name}. Contact: ${site.email}.` },
+      { title: "Data controller.", text: `${site.en.name}. Contact: ${site.en.email}.` },
       {
         title: "Data collected.",
         text: "This page has no forms. We only receive what you send yourself by email, such as your name, email address and message. This page does not use analytics or advertising cookies, pixels or trackers. The email button opens Gmail, which is run by Google under its own privacy policy.",
@@ -42,8 +43,54 @@ export const legalDocuments: LegalDocument[] = [
       { title: "Not sold.", text: "Your data is never sold or rented to third parties." },
       {
         title: "Deletion.",
-        text: `You can ask for your data to be deleted by emailing ${site.email}.`,
+        text: `You can ask for your data to be deleted by emailing ${site.en.email}.`,
       },
     ],
   },
 ];
+
+const id: LegalDocument[] = [
+  {
+    id: "syarat-ketentuan",
+    title: "Syarat & Ketentuan",
+    clauses: [
+      {
+        title: "Penyedia jasa.",
+        text: `Jasa disediakan oleh ${site.id.name}, Duwet Bendo, Magetan, Indonesia. Kontak: ${site.id.email}.`,
+      },
+      {
+        title: "Cara memesan.",
+        text: "Pemesanan dimulai dengan mengirim email lewat tombol di halaman ini. Ruang lingkup, harga, dan jadwal disepakati secara tertulis sebelum pekerjaan dimulai.",
+      },
+      {
+        title: "Harga dan pembayaran.",
+        text: `Tarifnya ${site.id.price}. Skema pembayaran mengikuti pilihan klien (per jam, kontrak bulanan, per milestone, atau harga tetap per proyek) dan disepakati secara tertulis sebelum pekerjaan dimulai.`,
+      },
+    ],
+  },
+  {
+    id: "kebijakan-privasi",
+    title: "Kebijakan Privasi",
+    clauses: [
+      { title: "Pengendali data.", text: `${site.id.name}. Kontak: ${site.id.email}.` },
+      {
+        title: "Data yang dikumpulkan.",
+        text: "Halaman ini tidak memiliki formulir. Kami hanya menerima apa yang Anda kirim sendiri lewat email, seperti nama, alamat email, dan pesan Anda. Halaman ini tidak memakai cookie, pixel, atau pelacak untuk analitik maupun iklan. Tombol email membuka Gmail, yang dijalankan oleh Google dengan kebijakan privasinya sendiri.",
+      },
+      {
+        title: "Penggunaan data.",
+        text: "Hanya untuk membalas pertanyaan Anda, menyiapkan penawaran, dan mengerjakan proyek yang disepakati.",
+      },
+      {
+        title: "Tidak dijual.",
+        text: "Data Anda tidak pernah dijual atau disewakan ke pihak ketiga.",
+      },
+      {
+        title: "Penghapusan.",
+        text: `Anda bisa meminta data Anda dihapus dengan mengirim email ke ${site.id.email}.`,
+      },
+    ],
+  },
+];
+
+export const legalDocuments: Record<Lang, LegalDocument[]> = { en, id };

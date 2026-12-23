@@ -1,18 +1,19 @@
 import { PriceText } from "@/components/atoms/PriceText";
 import { EmailCta } from "@/components/molecules/EmailCta";
 import { Section } from "@/components/molecules/Section";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 
-export function ClosingSection() {
+export function ClosingSection({ lang }: { lang: Lang }) {
+  const text = ui[lang].closing;
+
   return (
-    <Section id="closing" title="Tell me what's stuck in your backlog" narrow>
+    <Section id="closing" title={text.title} narrow>
+      <p>{text.text}</p>
       <p>
-        A few lines is enough: what your business does, what you need built, and when you&apos;d
-        like it live.
+        <PriceText lang={lang} />
       </p>
-      <p>
-        <PriceText />
-      </p>
-      <EmailCta />
+      <EmailCta lang={lang} />
     </Section>
   );
 }

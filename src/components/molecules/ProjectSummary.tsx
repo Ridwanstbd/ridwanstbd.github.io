@@ -1,20 +1,24 @@
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 import type { Project } from "@/types/project";
 import styles from "./ProjectSummary.module.css";
 
-export function ProjectSummary({ project }: { project: Project }) {
+export function ProjectSummary({ project, lang }: { project: Project; lang: Lang }) {
+  const text = ui[lang].project;
+
   return (
     <dl className={styles.summary}>
-      <dt>Problem</dt>
+      <dt>{text.problem}</dt>
       <dd>{project.problem}</dd>
-      <dt>What I built</dt>
+      <dt>{text.solution}</dt>
       <dd>{project.solution}</dd>
       {project.result && (
         <>
-          <dt>Result</dt>
+          <dt>{text.result}</dt>
           <dd className={styles.result}>{project.result}</dd>
         </>
       )}
-      <dt>Stack</dt>
+      <dt>{text.stack}</dt>
       <dd>{project.stack}</dd>
     </dl>
   );

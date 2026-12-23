@@ -1,68 +1,49 @@
-import type { ReactNode } from "react";
 import { CopyText } from "@/components/atoms/CopyText";
-import { FillIn } from "@/components/atoms/FillIn";
 import { Photo } from "@/components/atoms/Photo";
 import { SmallText } from "@/components/atoms/SmallText";
 import type { Testimonial } from "@/data/testimonials";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 import styles from "./TestimonialCard.module.css";
 
-function Card({
-  photo,
+export function TestimonialCard({
+  lang,
   name,
-  children,
-}: {
-  photo: ReactNode;
-  name: ReactNode;
-  children: ReactNode;
-}) {
+  role,
+  city,
+  source,
+  quote,
+  translations,
+  photo,
+}: Testimonial & { lang: Lang }) {
+  const text = ui[lang].testimonials;
+  const info = [role, city].filter(Boolean).join(" · ");
+  const translation = translations?.[lang];
+
   return (
     <div className={styles.card}>
-      {photo}
-      <span className={styles.name}>{name}</span>
-      {children}
-    </div>
-  );
-}
-
-export function TestimonialCard({ name, role, city, source, quote, photo }: Testimonial) {
-  const info = [role, city].filter(Boolean).join(" · ");
-  return (
-    <Card
-      name={name}
-      photo={
-        <Photo
-          src={photo}
-          alt={`Photo of ${name}`}
-          width={600}
-          height={400}
-          className={styles.photo}
-        />
-      }
-    >
-      {info && <SmallText>{info}</SmallText>}
-      <p>&ldquo;{quote}&rdquo;</p>
+      <div className={styles.person}>
+        {photo && (
+          <Photo
+            src={photo}
+            alt={text.photoOf(name)}
+            width={64}
+            height={64}
+            className={styles.photo}
+          />
+        )}
+        <div>
+          <span className={styles.name}>{name}</span>
+          {info && <SmallText className={styles.info}>{info}</SmallText>}
+        </div>
+      </div>
+      <p>&ldquo;{translation ?? quote}&rdquo;</p>
+      {translation && <SmallText>{text.translated}</SmallText>}
       {source && (
         <SmallText>
-          Verify: <CopyText>{source}</CopyText>
+          {text.verify} <CopyText>{source}</CopyText>
         </SmallText>
       )}
-    </Card>
-  );
-}
-
-/** Kartu pengingat selama belum ada testimoni asli. */
-export function EmptyTestimonialCard({ number }: { number: number }) {
-  return (
-    <Card
-      name={<FillIn>[ISI: Client&apos;s real name]</FillIn>}
-      photo={<Photo alt={`Testimonial Photo ${number}`} width={600} height={400} />}
-    >
-      <SmallText>
-        <FillIn>[ISI: Role, company / city / source]</FillIn>
-      </SmallText>
-      <p>
-        <FillIn>[ISI: Real testimonial text]</FillIn>
-      </p>
-    </Card>
+    </div>
   );
 }

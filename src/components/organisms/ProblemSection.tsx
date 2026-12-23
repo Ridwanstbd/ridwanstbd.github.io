@@ -1,19 +1,20 @@
 import { Section } from "@/components/molecules/Section";
 import { problems } from "@/data/problems";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 import styles from "./ProblemSection.module.css";
 
-export function ProblemSection() {
+export function ProblemSection({ lang }: { lang: Lang }) {
+  const text = ui[lang].problem;
+
   return (
-    <Section id="problem" title="Sound familiar?" narrow>
+    <Section id="problem" title={text.title} narrow>
       <ol className={styles.list}>
-        {problems.map((problem) => (
+        {problems[lang].map((problem) => (
           <li key={problem}>{problem}</li>
         ))}
       </ol>
-      <p>
-        Every week that drags on costs you money and time you could spend growing the business, or
-        at home with your family.
-      </p>
+      <p>{text.closing}</p>
     </Section>
   );
 }

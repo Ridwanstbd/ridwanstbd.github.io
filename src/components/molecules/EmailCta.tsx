@@ -1,10 +1,17 @@
 import { ButtonLink } from "@/components/atoms/Button";
 import { site } from "@/data/site";
+import type { Lang } from "@/types/lang";
 
-export function EmailCta({ compact, className }: { compact?: boolean; className?: string }) {
+interface EmailCtaProps {
+  lang: Lang;
+  compact?: boolean;
+  className?: string;
+}
+
+export function EmailCta({ lang, compact, className }: EmailCtaProps) {
   return (
-    <ButtonLink href={site.ctaHref} compact={compact} className={className}>
-      {site.ctaLabel}
+    <ButtonLink href={site[lang].ctaHref} compact={compact} className={className}>
+      {site[lang].ctaLabel}
     </ButtonLink>
   );
 }

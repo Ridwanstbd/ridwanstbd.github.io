@@ -1,20 +1,19 @@
 import { Grid } from "@/components/atoms/Grid";
 import { Section } from "@/components/molecules/Section";
-import { EmptyTestimonialCard, TestimonialCard } from "@/components/molecules/TestimonialCard";
-import { hideTestimonialsWhenEmpty, testimonials } from "@/data/testimonials";
+import { TestimonialCard } from "@/components/molecules/TestimonialCard";
+import { testimonials } from "@/data/testimonials";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 
-export function TestimonialsSection() {
-  const isEmpty = testimonials.length === 0;
-  if (isEmpty && hideTestimonialsWhenEmpty) return null;
+export function TestimonialsSection({ lang }: { lang: Lang }) {
+  if (testimonials.length === 0) return null;
 
   return (
-    <Section id="testimonials" title="What clients say">
+    <Section id="testimonials" title={ui[lang].testimonials.title}>
       <Grid minColumn={320}>
-        {isEmpty
-          ? [1, 2].map((number) => <EmptyTestimonialCard key={number} number={number} />)
-          : testimonials.map((testimonial) => (
-              <TestimonialCard key={testimonial.name} {...testimonial} />
-            ))}
+        {testimonials.map((testimonial) => (
+          <TestimonialCard key={testimonial.name} lang={lang} {...testimonial} />
+        ))}
       </Grid>
     </Section>
   );

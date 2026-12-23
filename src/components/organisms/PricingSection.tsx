@@ -1,19 +1,18 @@
 import { Box } from "@/components/atoms/Box";
 import { PriceText } from "@/components/atoms/PriceText";
 import { Section } from "@/components/molecules/Section";
+import { ui } from "@/data/ui";
+import type { Lang } from "@/types/lang";
 
-export function PricingSection() {
+export function PricingSection({ lang }: { lang: Lang }) {
   return (
-    <Section id="offer" title="Pricing" narrow>
+    <Section id="offer" title={ui[lang].pricing.title} narrow>
       <Box>
         <ul>
           <li>
-            <PriceText />
+            <PriceText lang={lang} />
           </li>
-          <li>
-            Pay the way that suits you: hourly, monthly contract, milestones, or a fixed price per
-            project
-          </li>
+          <li>{ui[lang].pricing.schemes}</li>
         </ul>
       </Box>
     </Section>
