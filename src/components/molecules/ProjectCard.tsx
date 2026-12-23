@@ -25,7 +25,7 @@ export function ProjectCard({ project, lang, onOpen }: ProjectCardProps) {
       {cover !== "none" && (
         <Photo
           src={cover === "placeholder" ? undefined : cover}
-          alt={`${text.screenshot}: ${title}`}
+          alt={project.coverAlt ?? `${text.screenshot}: ${title}`}
           width={800}
           height={450}
           className={styles.cover}

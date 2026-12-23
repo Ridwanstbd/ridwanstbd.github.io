@@ -3,6 +3,7 @@ import type { Lang } from "@/types/lang";
 import type { LocalizedProject } from "@/types/project";
 import { affiliateSystem } from "./affiliate-system";
 import { analyticsDashboard } from "./analytics-dashboard";
+import { attendanceDemo } from "./attendance-demo";
 import { coursePlatformApi } from "./course-platform-api";
 import { creativeVideoApp } from "./creative-video-app";
 import { indonesian } from "./id";
@@ -23,6 +24,7 @@ const originals = {
   affiliateSystem,
   pointOfSale,
   warehouseInventory,
+  attendanceDemo,
   playStoreRelease,
   creativeVideoApp,
   whatsappEcommerce,

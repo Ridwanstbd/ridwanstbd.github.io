@@ -100,7 +100,10 @@ function ProjectDetail({ project, lang }: { project: LocalizedProject; lang: Lan
         <Photo
           key={src}
           src={src}
-          alt={`${ui[lang].project.screenshot} ${index + 1}: ${title}`}
+          alt={
+            (src === cover && project.coverAlt) ||
+            `${ui[lang].project.screenshot} ${index + 1}: ${title}`
+          }
           width={2560}
           height={1600}
         />

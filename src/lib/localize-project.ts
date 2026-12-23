@@ -22,6 +22,7 @@ export function localizeProject(
       throw new Error(`Terjemahan "${project.title}" tidak lengkap: ${field}`);
     }
   };
+  assertSame("coverAlt", project.coverAlt, translation.coverAlt);
   assertSame("decisions", project.decisions, translation.decisions);
   assertSame("smallerCalls", project.smallerCalls, translation.smallerCalls);
   assertSame("lesson", project.lesson, translation.lesson);

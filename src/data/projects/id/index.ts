@@ -1,5 +1,6 @@
 import { affiliateSystem } from "./affiliate-system";
 import { analyticsDashboard } from "./analytics-dashboard";
+import { attendanceDemo } from "./attendance-demo";
 import { coursePlatformApi } from "./course-platform-api";
 import { creativeVideoApp } from "./creative-video-app";
 import { laravelToGo } from "./laravel-to-go";
@@ -18,6 +19,7 @@ import { wordpressSync } from "./wordpress-sync";
 export const indonesian = {
   affiliateSystem,
   analyticsDashboard,
+  attendanceDemo,
   coursePlatformApi,
   creativeVideoApp,
   laravelToGo,

@@ -36,6 +36,8 @@ export interface Project {
   demoUrl?: string;
   /** Path gambar di public/, "placeholder" (kotak abu-abu), atau "none" (tanpa gambar). */
   cover: string;
+  /** Deskripsi gambar cover untuk pembaca layar. Kosong = memakai judul. */
+  coverAlt?: string;
   /** Screenshot tambahan, tampil di modal setelah cover. */
   gallery?: string[];
   decisions: Decision[];
@@ -52,6 +54,7 @@ export interface ProjectTranslation extends Pick<
 > {
   /** Kosong = sama dengan versi Inggris. */
   stack?: string;
+  coverAlt?: string;
   /** Urutan keputusan dan opsi harus sama dengan versi Inggris. */
   decisions: (Omit<Decision, "options"> & { options: string[] })[];
 }
