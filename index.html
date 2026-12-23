@@ -196,6 +196,8 @@
       .hero-media img.foto {
         aspect-ratio: 16/10;
         margin: 0;
+        border: 0;
+        background: none;
       }
       @media (min-width: 900px) {
         .hero-grid {
@@ -781,11 +783,12 @@
           <p><a href="#karya">See my work first</a></p>
         </div>
         <div class="hero-media">
-          <!-- GANTI: ganti src ini dengan URL/path foto asli -->
           <img
             class="foto"
-            alt="Placeholder Hero Photo"
-            src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='500'%3E%3Crect%20width='100%25'%20height='100%25'%20fill='%23d9d9d9'/%3E%3Ctext%20x='50%25'%20y='50%25'%20font-family='sans-serif'%20font-size='40'%20fill='%23555'%20text-anchor='middle'%20dominant-baseline='middle'%3EHero%20Photo%3C/text%3E%3C/svg%3E"
+            alt="Affiliate dashboard on a laptop and its product catalogue on a phone"
+            src="dist/img/hero-image.webp"
+            width="2304"
+            height="1728"
           />
         </div>
       </div>
@@ -994,11 +997,13 @@
         <h2>Who you'll be working with</h2>
         <div class="about-grid">
           <div class="about-foto">
-            <!-- GANTI: ganti src ini dengan URL/path foto asli -->
             <img
               class="foto"
-              alt="Placeholder Seller Photo"
-              src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='600'%3E%3Crect%20width='100%25'%20height='100%25'%20fill='%23d9d9d9'/%3E%3Ctext%20x='50%25'%20y='50%25'%20font-family='sans-serif'%20font-size='40'%20fill='%23555'%20text-anchor='middle'%20dominant-baseline='middle'%3ESeller%20Photo%3C/text%3E%3C/svg%3E"
+              alt="Ridwan Setio Budi"
+              src="dist/img/profile.webp"
+              width="848"
+              height="848"
+              loading="lazy"
             />
           </div>
           <div>
@@ -1317,6 +1322,7 @@
    - link     : alamat demo/repo sebagai teks (bukan link aktif), kosongkan "" kalau tidak ada
    - foto     : URL/path screenshot. Kosongkan "" untuk memakai placeholder abu-abu.
                 Isi "tanpa" kalau kartu ini tidak perlu gambar sama sekali.
+   - galeri   : (opsional) daftar screenshot tambahan, tampil di lightbox setelah foto utama
 
    ISI LIGHTBOX (muncul saat kartu diklik). Kalau "keputusan" kosong [], kartu tidak bisa diklik.
    - keputusan : daftar keputusan teknis, tiap keputusan berisi:
@@ -1402,7 +1408,7 @@
             "5 roles through one API · 1 phone handles scanning, checkout and printing",
           stack: "CodeIgniter 4, JWT, React Native",
           link: "",
-          foto: "",
+          foto: "dist/img/kasir-eleanor.webp",
           keputusan: [
             {
               judul: "Fix how receipts print, not which printer prints them",
@@ -1501,7 +1507,8 @@
           hasil: "In daily production use since January 2024",
           stack: "PHP, MySQL triggers, PDF reports",
           link: "gudangeleanor.com",
-          foto: "",
+          foto: "dist/img/gudang-eleanor2.webp",
+          galeri: ["dist/img/gudang-eleanor.webp"],
           keputusan: [
             {
               judul: "Separate product data from per-warehouse stock",
@@ -2516,6 +2523,18 @@
             "<dt>Stack</dt><dd>" +
             esc(k.stack) +
             "</dd></dl>";
+          (k.foto && k.foto !== "tanpa" ? [k.foto] : [])
+            .concat(k.galeri || [])
+            .forEach(function (src, n) {
+              h +=
+                '<img class="foto" loading="lazy" alt="Screenshot ' +
+                (n + 1) +
+                ": " +
+                esc(k.judul) +
+                '" src="' +
+                esc(src) +
+                '">';
+            });
           h += "<h3>Key decisions</h3>";
           k.keputusan.forEach(function (d, n) {
             h +=
