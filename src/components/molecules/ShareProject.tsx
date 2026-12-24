@@ -31,7 +31,7 @@ export function ShareProject({ project, lang }: { project: LocalizedProject; lan
 
   return (
     <div className={styles.share}>
-      <Button variant="outline" onClick={share}>
+      <Button variant="secondary" onClick={share}>
         {text.share}
       </Button>
       <div role="status">

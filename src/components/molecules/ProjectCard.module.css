@@ -2,64 +2,63 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: clamp(14px, 1.6vw, 18px);
-  border: var(--line);
-  border-radius: var(--card-radius);
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
 }
 .card:has(.open:focus-visible) {
-  outline: var(--focus);
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
 .cover {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.image {
   aspect-ratio: 16 / 9;
-  margin-bottom: 12px;
 }
 .card h3 {
-  margin-bottom: 8px;
+  margin: 0;
+  font-size: 17px;
 }
 .card dl {
-  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 22.75px;
 }
 .card dt {
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mute);
+  color: var(--text-muted);
 }
-.card dd {
-  margin: 0;
+.card dd + dt {
+  margin-top: 8px;
 }
 .result {
-  margin-top: auto;
-  padding-top: 8px;
-  font-weight: 700;
-  color: var(--acc);
+  color: var(--link);
+  font-weight: 600;
 }
 /* Di atas .open::after supaya tetap bisa diklik sendiri. */
 .demo {
   position: relative;
   z-index: 1;
-  align-self: flex-start;
-  margin-top: 12px;
+}
+.footer {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 8px;
 }
 .open {
-  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
   min-height: 44px;
-  margin-top: 12px;
-  padding: 8px 0;
+  padding: 0;
   border: 0;
   background: none;
-  color: var(--acc);
-  font: 700 15px/1.3 var(--font);
+  color: var(--link);
+  font: 500 14px/20px var(--font);
   text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
 }
 /* Seluruh kartu bisa diklik lewat tombol ini. */
@@ -67,28 +66,32 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--card-radius);
+  border-radius: var(--radius-xl);
 }
 .open:focus-visible {
   outline: none;
 }
-.count {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: var(--mute);
+.circle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  background: var(--sunken);
+  box-shadow: var(--shadow-inset-sm);
 }
-@media (hover: hover) {
-  .clickable:hover {
-    transform: var(--card-hover-shift);
-    box-shadow: var(--card-hover-shadow);
+@media (min-width: 768px) {
+  .card h3 {
+    font-size: 18px;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
+  .featured {
+    gap: 16px;
+    padding: 32px;
   }
-  .clickable:hover {
-    transform: none;
+  .card.featured h3 {
+    font-size: 24px;
+    line-height: 32px;
   }
 }
 @media print {

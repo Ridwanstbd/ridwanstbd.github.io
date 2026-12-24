@@ -9,7 +9,7 @@ export function ProjectBadges({ project, lang }: { project: LocalizedProject; la
 
   return (
     <div className={styles.badges}>
-      <Badge tone={project.type === "Client project" ? "default" : "warning"}>
+      <Badge tone={project.type === "Client project" ? "strong" : "default"}>
         {project.typeLabel ?? types[project.type]}
       </Badge>
       <Badge>{categories[project.category] ?? project.category}</Badge>

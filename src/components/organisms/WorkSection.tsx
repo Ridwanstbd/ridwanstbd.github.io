@@ -3,14 +3,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button";
-import { Grid } from "@/components/atoms/Grid";
 import { SmallText } from "@/components/atoms/SmallText";
 import { CategoryFilter } from "@/components/molecules/CategoryFilter";
 import { ProjectCard } from "@/components/molecules/ProjectCard";
-import { Section } from "@/components/molecules/Section";
+import { Section, SectionHead } from "@/components/molecules/Section";
 import { ui } from "@/data/ui";
+import { cardDelay, easeUi } from "@/lib/motion";
 import { projectHash } from "@/lib/project-hash";
-import { stagger } from "@/lib/stagger";
 import type { Lang } from "@/types/lang";
 import type { LocalizedProject } from "@/types/project";
 import { ProjectDialog } from "./ProjectDialog";
@@ -19,6 +18,13 @@ import styles from "./WorkSection.module.css";
 const ALL = "All";
 /** Jumlah kartu sebelum tombol "Show more projects". */
 const INITIAL_COUNT = 6;
+/** Kartu besar di baris pertama. */
+const FEATURED_COUNT = 2;
+
+/** Jeda per kartu: 6 kartu pertama berurutan, sisanya diulang tiap baris berisi 4. */
+function revealDelay(index: number) {
+  return (index < INITIAL_COUNT ? index : (index - FEATURED_COUNT) % 4) * cardDelay;
+}
 
 function setHash(hash: string) {
   history.replaceState(history.state, "", hash || location.pathname + location.search);
@@ -76,44 +82,51 @@ export function WorkSection({ lang, projects }: WorkSectionProps) {
   const next = position >= 0 ? browsable[position + 1] : undefined;
 
   return (
-    <Section id="karya" title={text.title} soft>
-      <p>{text.intro}</p>
+    <Section id="karya">
+      <SectionHead title={text.title} lead={text.intro} />
       <CategoryFilter
         lang={lang}
         categories={categories}
         active={category}
         onChange={changeCategory}
       />
-      <Grid>
+      <div className={styles.grid}>
         {/* Kartu bergeser ke posisi barunya saat filter diganti. */}
         <AnimatePresence mode="popLayout">
           {visible.map((project, index) => (
             <motion.div
               key={project.slug}
               data-reveal
-              layout
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                transition: { duration: 0.45, delay: stagger(index) },
-              }}
+              layout="position"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-              transition={{ layout: { type: "spring", stiffness: 260, damping: 28 } }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+              transition={{
+                duration: 0.5,
+                ease: easeUi,
+                delay: revealDelay(index),
+                layout: { duration: 0.5, ease: easeUi },
+              }}
             >
-              <ProjectCard project={project} lang={lang} onOpen={open} />
+              <ProjectCard
+                project={project}
+                lang={lang}
+                featured={index < FEATURED_COUNT}
+                onOpen={open}
+              />
             </motion.div>
           ))}
         </AnimatePresence>
-      </Grid>
-      {visible.length < filtered.length && (
-        <Button className={styles.more} onClick={() => setShowAll(true)}>
-          {text.showMore}
-        </Button>
-      )}
-      <SmallText>{text.typesNote}</SmallText>
+      </div>
+      <div className={styles.after}>
+        {visible.length < filtered.length && (
+          <Button variant="secondary" className={styles.more} onClick={() => setShowAll(true)}>
+            {text.showMore}
+          </Button>
+        )}
+        <SmallText>{text.typesNote}</SmallText>
+      </div>
       <ProjectDialog
         lang={lang}
         project={selected}

@@ -1,5 +1,31 @@
-.more {
-  margin-top: 20px;
+/* Dua kartu besar, lalu empat kartu kecil per baris. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+.after {
+  display: grid;
+  justify-items: start;
+  gap: 28px;
+  margin-top: var(--grid-gap);
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid > :nth-child(-n + 2),
+  /* Satu atau dua kartu yang tersisa di baris terakhir mengisi ruang kosong. */
+  .grid > :last-child:nth-child(4n + 3),
+  .grid > :nth-last-child(2):nth-child(4n + 3),
+  .grid > :nth-last-child(2):nth-child(4n + 3) + * {
+    grid-column: span 2;
+  }
 }
 @media print {
   .more {

@@ -1,12 +1,14 @@
 .badge {
-  font-size: 13px;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: var(--badge-radius);
-  background: var(--badge-bg);
-  color: var(--badge-ink);
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16.5px;
 }
-.warning {
-  background: var(--badge-warning-bg);
-  color: var(--badge-warning-ink);
+.strong {
+  background: var(--primary);
+  color: var(--on-primary);
 }

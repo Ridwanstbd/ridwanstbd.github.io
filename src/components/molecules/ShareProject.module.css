@@ -2,6 +2,3 @@
   /* Tombol dan status ikut baris tombol induk, supaya tombol tidak bergeser. */
   display: contents;
 }
-.share p {
-  margin: 0;
-}

@@ -1,79 +1,64 @@
-import { ExternalLink, FileCheck2 } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import Image from "next/image";
-import { AnimatedWords } from "@/components/atoms/AnimatedWords";
-import { IconWrap } from "@/components/atoms/IconWrap";
+import { ButtonLink } from "@/components/atoms/Button";
+import { IconBox } from "@/components/atoms/IconBox";
+import { Intro } from "@/components/atoms/Intro";
 import { Reveal } from "@/components/atoms/Reveal";
-import { company, content } from "@/data/readonelabs";
-import { stagger } from "@/lib/stagger";
+import { Section, SectionHead } from "@/components/molecules/Section";
+import { content } from "@/data/readonelabs";
+import { accentWords } from "@/lib/accent-words";
 import type { Lang } from "@/types/lang";
-import { HeroGlow } from "./MotionEffects";
 
 export function HeroSection({ lang }: { lang: Lang }) {
-  const { hero, cta } = content[lang];
+  const { hero, cta, contractTitle, contractPoints } = content[lang];
 
   return (
-    <Reveal as="section" className="glass-card hero" id="atas">
-      <HeroGlow />
-      <h1 className="hero-title">
-        <AnimatedWords text={hero.title} />
-      </h1>
-      <figure className="hero-photo">
-        <Image
-          src="/img/profile.webp"
-          alt="Ridwan Setio Budi"
-          width={848}
-          height={848}
-          loading="eager"
-        />
-        <figcaption>{hero.photoCaption}</figcaption>
-      </figure>
-      <div className="hero-body">
-        <p className="hero-subtitle">{hero.subtitle}</p>
-        <div className="hero-actions">
-          <a className="btn btn-primary" href="#kontak">
-            {cta}
-          </a>
-          <a className="btn btn-secondary" href={hero.secondary.href}>
-            {hero.secondary.label}
-          </a>
+    <Section id="atas" className="hero-section">
+      <div className="hero">
+        <div>
+          <Intro as="h1">
+            {accentWords(hero.title).map(({ word, accent }, index) => (
+              <span key={index} className={accent ? "accent" : undefined}>
+                {index > 0 && " "}
+                {word}
+              </span>
+            ))}
+          </Intro>
+          <Intro as="p" className="lead" delay={0.09}>
+            {hero.subtitle}
+          </Intro>
+          <Intro className="hero-actions" delay={0.18}>
+            <ButtonLink href="#kontak">{cta}</ButtonLink>
+            <ButtonLink variant="secondary" href={hero.secondary.href}>
+              {hero.secondary.label}
+            </ButtonLink>
+          </Intro>
+          <Intro className="hero-points" delay={0.27}>
+            <h2>{contractTitle}</h2>
+            <ol>
+              {contractPoints.map(({ icon, text }) => (
+                <li key={text}>
+                  <IconBox icon={icon} small />
+                  {text}
+                </li>
+              ))}
+            </ol>
+          </Intro>
         </div>
+        <Intro as="figure" className="hero-visual" visual delay={0.36}>
+          <div className="hero-frame">
+            <Image
+              src="/img/profile.webp"
+              alt="Ridwan Setio Budi"
+              width={848}
+              height={848}
+              loading="eager"
+            />
+          </div>
+          <figcaption>{hero.photoCaption}</figcaption>
+        </Intro>
       </div>
-    </Reveal>
-  );
-}
-
-export function ContractSection({ lang }: { lang: Lang }) {
-  const { contractTitle, contractPoints } = content[lang];
-
-  return (
-    <Reveal as="section" className="glass-card">
-      <h2>{contractTitle}</h2>
-      <ol className="contract">
-        {contractPoints.map(({ icon, text }, index) => (
-          <Reveal as="li" key={text} effect="right" delay={stagger(index, 4)} className="surface">
-            <IconWrap icon={icon} accent="emerald" soft />
-            <span>{text}</span>
-          </Reveal>
-        ))}
-      </ol>
-    </Reveal>
-  );
-}
-
-export function IdentityStrip({ lang }: { lang: Lang }) {
-  const { identity } = content[lang];
-
-  return (
-    <Reveal as="section" className="glass-card identity" aria-label={identity.label}>
-      <strong>{company.legalName}</strong>
-      <span>
-        NIB <strong className="mono">{company.nib}</strong>
-      </span>
-      <span className="with-icon">
-        <FileCheck2 size={16} aria-hidden="true" />
-        {identity.note}
-      </span>
-    </Reveal>
+    </Section>
   );
 }
 
@@ -81,37 +66,26 @@ export function IntroductionSection({ lang }: { lang: Lang }) {
   const { introduction } = content[lang];
 
   return (
-    <Reveal as="section" className="glass-card split">
-      <h2>{introduction.title}</h2>
-      <div>
-        {introduction.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-        <a className="btn btn-secondary" href="https://linkedin.com/in/ridwansetiobudi">
-          {introduction.linkedin}
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
+    <Section>
+      <div className="split">
+        <SectionHead title={introduction.title} />
+        <Reveal>
+          <div className="card introduction">
+            {introduction.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <ButtonLink
+              variant="secondary"
+              className="introduction-action"
+              href="https://linkedin.com/in/ridwansetiobudi"
+            >
+              {introduction.linkedin}
+              <ExternalLink size={16} aria-hidden="true" />
+            </ButtonLink>
+          </div>
+        </Reveal>
       </div>
-    </Reveal>
-  );
-}
-
-export function DoubtsSection({ lang }: { lang: Lang }) {
-  const { doubtsTitle, doubts } = content[lang];
-
-  return (
-    <Reveal as="section" className="glass-card" id="keraguan">
-      <h2>{doubtsTitle}</h2>
-      <div className="grid-3">
-        {doubts.map(({ icon, accent, title, text }, index) => (
-          <Reveal as="article" key={title} effect="tilt" delay={stagger(index)} className="surface">
-            <IconWrap icon={icon} accent={accent} soft />
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </Reveal>
-        ))}
-      </div>
-    </Reveal>
+    </Section>
   );
 }
 
@@ -119,28 +93,23 @@ export function StepsSection({ lang }: { lang: Lang }) {
   const { stepsTitle, steps } = content[lang];
 
   return (
-    <Reveal as="section" className="glass-card split">
-      <h2>{stepsTitle}</h2>
-      <ol className="timeline">
-        {steps.map(({ icon, accent, title, text }, index) => (
-          <Reveal as="li" key={title} effect="right" delay={index * 0.12} className="timeline-item">
-            {index < steps.length - 1 && (
-              <Reveal
-                as="span"
-                effect="draw"
-                delay={0.3 + index * 0.12}
-                className="timeline-line"
-                aria-hidden="true"
-              />
-            )}
-            <IconWrap icon={icon} accent={accent} soft />
-            <div className="timeline-content">
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </ol>
-    </Reveal>
+    <Section>
+      <div className="panel">
+        <SectionHead title={stepsTitle} />
+        <ol className="grid steps">
+          {steps.map(({ icon, title, text }, index) => (
+            <Reveal as="li" key={title} index={index}>
+              <div className="step">
+                <IconBox icon={icon} />
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </Section>
   );
 }

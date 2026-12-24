@@ -1,28 +1,28 @@
 .summary {
   display: grid;
   gap: 4px 20px;
-  margin: 0 0 24px;
-  padding: 16px;
-  background: var(--soft);
-  border-radius: 10px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--sunken);
+  box-shadow: var(--shadow-inset-sm);
+}
+.summary dt {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.summary dd {
+  margin-bottom: 12px;
+}
+.summary dd:last-child {
+  margin-bottom: 0;
+}
+.summary .result {
+  color: var(--link);
+  font-weight: 600;
 }
 @media (min-width: 640px) {
   .summary {
     grid-template-columns: 150px minmax(0, 1fr);
   }
-}
-.summary dt {
-  padding-top: 3px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mute);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.summary dd {
-  margin: 0 0 8px;
-}
-.summary .result {
-  font-weight: 700;
-  color: var(--acc);
 }

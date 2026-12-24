@@ -3,31 +3,18 @@ import { cx } from "@/lib/cx";
 import styles from "./Photo.module.css";
 
 interface PhotoProps {
-  /** Kosongkan untuk menampilkan kotak placeholder abu-abu. */
+  /** Kosongkan untuk menampilkan kotak placeholder. */
   src?: string;
   alt: string;
   width: number;
   height: number;
   /** Teks di dalam kotak placeholder. */
   placeholder?: string;
-  /** Gambar tanpa bingkai, untuk PNG/WebP transparan. */
-  plain?: boolean;
-  /** Muat segera, khusus gambar di layar pertama. */
-  eager?: boolean;
   className?: string;
 }
 
-export function Photo({
-  src,
-  alt,
-  width,
-  height,
-  placeholder,
-  plain,
-  eager,
-  className,
-}: PhotoProps) {
-  const classes = cx(styles.photo, plain && styles.plain, className);
+export function Photo({ src, alt, width, height, placeholder, className }: PhotoProps) {
+  const classes = cx(styles.photo, className);
 
   if (!src) {
     return (
@@ -42,15 +29,5 @@ export function Photo({
     );
   }
 
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
-      className={classes}
-    />
-  );
+  return <Image src={src} alt={alt} width={width} height={height} className={classes} />;
 }

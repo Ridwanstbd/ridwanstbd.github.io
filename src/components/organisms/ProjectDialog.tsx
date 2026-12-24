@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { type KeyboardEvent, useEffect, useRef } from "react";
-import { Box } from "@/components/atoms/Box";
 import { Button } from "@/components/atoms/Button";
 import { Photo } from "@/components/atoms/Photo";
 import { SmallText } from "@/components/atoms/SmallText";
@@ -13,6 +13,7 @@ import { ProjectBadges } from "@/components/molecules/ProjectBadges";
 import { ProjectSummary } from "@/components/molecules/ProjectSummary";
 import { ShareProject } from "@/components/molecules/ShareProject";
 import { ui } from "@/data/ui";
+import { easeUi } from "@/lib/motion";
 import type { Lang } from "@/types/lang";
 import type { LocalizedProject } from "@/types/project";
 import styles from "./ProjectDialog.module.css";
@@ -55,21 +56,22 @@ export function ProjectDialog({ lang, project, onClose, onPrevious, onNext }: Pr
       // Klik di area gelap mengenai elemen dialog itu sendiri.
       onClick={(event) => event.target === event.currentTarget && dialogRef.current?.close()}
     >
-      <button
-        type="button"
+      <Button
+        variant="secondary"
+        iconOnly
         className={styles.close}
         aria-label={text.close}
         onClick={() => dialogRef.current?.close()}
       >
-        &times;
-      </button>
+        <X size={18} aria-hidden="true" />
+      </Button>
       <div ref={scrollRef} className={styles.scroll}>
         {project && (
           <motion.div
             key={project.slug}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            transition={{ duration: 0.55, ease: easeUi }}
           >
             <ProjectDetail project={project} lang={lang} />
           </motion.div>
@@ -77,18 +79,20 @@ export function ProjectDialog({ lang, project, onClose, onPrevious, onNext }: Pr
       </div>
       <div className={styles.nav}>
         <Button
-          variant="outline"
+          variant="secondary"
           aria-label={text.previous}
           disabled={!onPrevious}
           onClick={onPrevious}
         >
-          &larr;&nbsp;<span className={styles.long}>{text.previous}</span>
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span className={styles.long}>{text.previous}</span>
           <span className={styles.short}>{text.previousShort}</span>
         </Button>
-        <WhatsappCta lang={lang} compact className={styles.cta} />
-        <Button variant="outline" aria-label={text.next} disabled={!onNext} onClick={onNext}>
+        <WhatsappCta lang={lang} className={styles.cta} />
+        <Button variant="secondary" aria-label={text.next} disabled={!onNext} onClick={onNext}>
           <span className={styles.long}>{text.next}</span>
-          <span className={styles.short}>{text.nextShort}</span>&nbsp;&rarr;
+          <span className={styles.short}>{text.nextShort}</span>
+          <ArrowRight size={16} aria-hidden="true" />
         </Button>
       </div>
     </dialog>
@@ -123,29 +127,30 @@ function ProjectDetail({ project, lang }: { project: LocalizedProject; lang: Lan
           }
           width={2560}
           height={1600}
+          className={styles.photo}
         />
       ))}
-      <h3>{text.decisions}</h3>
+      <h3 className={styles.heading}>{text.decisions}</h3>
       {decisions.map((decision, index) => (
         <DecisionItem key={decision.title} number={index + 1} decision={decision} lang={lang} />
       ))}
       {smallerCalls && (
-        <div className={styles.smallerCalls}>
-          <h3>{text.smallerCalls}</h3>
-          <ul>
+        <>
+          <h3 className={styles.heading}>{text.smallerCalls}</h3>
+          <ul className={styles.smallerCalls}>
             {smallerCalls.map((call) => (
               <li key={call}>{call}</li>
             ))}
           </ul>
-        </div>
+        </>
       )}
       {lesson && (
-        <Box tone="note">
+        <div className={styles.lesson}>
           <p>
             <strong>{text.lesson}</strong>
           </p>
           <p>{lesson}</p>
-        </Box>
+        </div>
       )}
     </>
   );

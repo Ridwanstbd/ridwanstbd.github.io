@@ -1,39 +1,47 @@
 "use client";
 
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ButtonLink } from "@/components/atoms/Button";
 import { content } from "@/data/readonelabs";
-import { cx } from "@/lib/cx";
+import { easeUi } from "@/lib/motion";
 import type { Lang } from "@/types/lang";
 
-/** Muncul setelah hero terlewati, hilang saat formulir kontak terlihat atau sudah lewat. */
+/** Muncul setelah halaman digulir 500px, hilang saat formulir kontak terlihat atau sudah lewat. */
 export function FloatingCta({ lang }: { lang: Lang }) {
-  const [visible, setVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [atContact, setAtContact] = useState(false);
+  const { scrollY } = useScroll();
+  const visible = scrolled && !atContact;
+
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y >= 500));
 
   useEffect(() => {
-    const hero = document.getElementById("atas");
     const contact = document.getElementById("kontak");
-    if (!hero || !contact) return;
-
-    let pastHero = false;
-    let atContact = false;
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting, boundingClientRect } of entries) {
-        const above = boundingClientRect.top < 0;
-        if (target === contact) atContact = isIntersecting || above;
-        else pastHero = !isIntersecting && above;
-      }
-      setVisible(pastHero && !atContact);
-    });
-    observer.observe(hero);
+    if (!contact) return;
+    const observer = new IntersectionObserver(([{ isIntersecting, boundingClientRect }]) =>
+      setAtContact(isIntersecting || boundingClientRect.top < 0),
+    );
     observer.observe(contact);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <a className={cx("btn btn-primary floating-cta", visible && "visible")} href="#kontak">
+    <ButtonLink
+      variant="whatsapp"
+      className="floating-cta"
+      href="#kontak"
+      initial={false}
+      animate={
+        visible
+          ? { opacity: 1, scale: 1, visibility: "visible" }
+          : { opacity: 0, scale: 0.8, transitionEnd: { visibility: "hidden" } }
+      }
+      transition={{ duration: 0.3, ease: easeUi }}
+    >
       <MessageCircle size={16} aria-hidden="true" />
       {content[lang].cta}
-    </a>
+    </ButtonLink>
   );
 }

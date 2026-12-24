@@ -1,11 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 
-/** Warna aksen ikon, lihat docs/DESIGN.md bagian 2.1. */
-export type Accent = "blue" | "emerald" | "rose" | "amber";
-
 export interface IconItem {
   icon: LucideIcon;
-  accent: Accent;
   title: string;
   text: string;
 }
@@ -13,7 +9,10 @@ export interface IconItem {
 export type ProblemKey =
   "cashier" | "recap" | "marketplace" | "attendance" | "profile" | "abandoned" | "other";
 
-/** Seluruh teks halaman, satu objek per bahasa. */
+/**
+ * Seluruh teks halaman, satu objek per bahasa. Di judul, satu frasa di antara tanda bintang
+ * (`Cek *sendiri*`) tampil dengan huruf aksen. Tanda baca setelahnya ikut di dalam bintang.
+ */
 export interface PageContent {
   metadata: { title: string; shareTitle: string; description: string; locale: string };
   menu: { label: string; open: string; close: string };

@@ -1,24 +1,28 @@
 import type { ReactNode } from "react";
-import { Container } from "@/components/atoms/Container";
+import { SplitTitle } from "@/components/atoms/SplitTitle";
 import { cx } from "@/lib/cx";
-import styles from "./Section.module.css";
 
 interface SectionProps {
-  id: string;
-  title?: string;
-  /** Latar biru muda. */
-  soft?: boolean;
-  narrow?: boolean;
+  id?: string;
+  className?: string;
   children: ReactNode;
 }
 
-export function Section({ id, title, soft, narrow, children }: SectionProps) {
+/** Bagian halaman dengan jarak vertikal dan lebar kontainer yang seragam. */
+export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cx(styles.section, soft && styles.soft)}>
-      <Container narrow={narrow}>
-        {title && <h2>{title}</h2>}
-        {children}
-      </Container>
+    <section id={id} className={cx("section", className)}>
+      <div className="container">{children}</div>
     </section>
+  );
+}
+
+/** Judul bagian dan keterangannya. Frasa aksen ditulis di antara tanda bintang. */
+export function SectionHead({ title, lead }: { title: string; lead?: string }) {
+  return (
+    <div className="section-head">
+      <SplitTitle text={title} />
+      {lead && <p className="lead">{lead}</p>}
+    </div>
   );
 }

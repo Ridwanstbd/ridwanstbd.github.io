@@ -1,12 +1,15 @@
 "use client";
 
-import { ArrowRight, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
-import { IconWrap } from "@/components/atoms/IconWrap";
+import { Button } from "@/components/atoms/Button";
+import { IconBox } from "@/components/atoms/IconBox";
+import { ParallaxRing } from "@/components/atoms/ParallaxRing";
 import { Reveal } from "@/components/atoms/Reveal";
+import { TextLink } from "@/components/atoms/TextLink";
+import { Section, SectionHead } from "@/components/molecules/Section";
 import { content, type ProblemKey } from "@/data/readonelabs";
 import { whatsappLink } from "@/data/site";
-import { stagger } from "@/lib/stagger";
 import type { Lang } from "@/types/lang";
 
 interface ServicesContactProps {
@@ -34,67 +37,62 @@ export function ServicesContact({ lang, children }: ServicesContactProps) {
 
   return (
     <>
-      <Reveal as="section" className="glass-card" id="layanan">
-        <h2>{servicesTitle}</h2>
-        <div className="grid-services">
+      <Section id="layanan">
+        <SectionHead title={servicesTitle} />
+        <div className="grid grid-services">
           {services.map((service, index) => (
-            <Reveal
-              as="article"
-              key={service.title}
-              effect="bounce"
-              delay={stagger(index, 5)}
-              className="surface"
-            >
-              <IconWrap icon={service.icon} accent={service.accent} />
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              {service.price && <strong>{service.price}</strong>}
-              <a className="text-link" href="#kontak" onClick={() => setProblem(service.problem)}>
-                {service.link}
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
+            <Reveal key={service.title} index={index % 3}>
+              <article className="card service">
+                <IconBox icon={service.icon} />
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                {service.price && <strong>{service.price}</strong>}
+                <TextLink href="#kontak" onClick={() => setProblem(service.problem)}>
+                  {service.link}
+                </TextLink>
+              </article>
             </Reveal>
           ))}
         </div>
         <p className="note price-note">{priceNote}</p>
-      </Reveal>
+      </Section>
       {children}
-      <Reveal as="section" className="glass-card split" id="kontak">
-        <Reveal effect="left" delay={0.1}>
-          <h2>{contact.title}</h2>
-          <p>{contact.text}</p>
-        </Reveal>
-        <Reveal effect="right" delay={0.1}>
-          <form className="surface form" onSubmit={send}>
-            <label>
-              {contact.problem}
-              <select
-                value={problem}
-                onChange={(event) => setProblem(event.target.value as ProblemKey)}
-              >
-                {Object.entries(problems).map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {contact.business}
-              <input type="text" name="usaha" required placeholder={contact.businessExample} />
-            </label>
-            <label>
-              {contact.story}
-              <textarea name="cerita" rows={4} required placeholder={contact.storyExample} />
-            </label>
-            <button type="submit" className="btn btn-primary">
-              <Send size={16} aria-hidden="true" />
-              {contact.send}
-            </button>
-            <p className="note">{contact.note}</p>
-          </form>
-        </Reveal>
-      </Reveal>
+      <Section id="kontak">
+        <div className="panel contact">
+          <ParallaxRing />
+          <SectionHead title={contact.title} lead={contact.text} />
+          <Reveal>
+            <form className="card form" onSubmit={send}>
+              <label>
+                {contact.problem}
+                <select
+                  value={problem}
+                  onChange={(event) => setProblem(event.target.value as ProblemKey)}
+                >
+                  {Object.entries(problems).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {contact.business}
+                <input type="text" name="usaha" required placeholder={contact.businessExample} />
+              </label>
+              <label>
+                {contact.story}
+                <textarea name="cerita" rows={4} required placeholder={contact.storyExample} />
+              </label>
+              <Button type="submit" variant="whatsapp">
+                <Send size={16} aria-hidden="true" />
+                {contact.send}
+              </Button>
+              <p className="note">{contact.note}</p>
+            </form>
+          </Reveal>
+        </div>
+      </Section>
     </>
   );
 }

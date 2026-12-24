@@ -1,40 +1,44 @@
 .filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 20px;
+  gap: 12px;
+  margin-bottom: var(--grid-gap);
 }
 .chip {
   min-height: 44px;
-  padding: 9px 16px;
-  border: var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 15px/1.2 var(--font);
+  padding: 6px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--secondary);
+  box-shadow: var(--shadow-raised-sm);
+  color: var(--heading);
+  font: 500 14px/20px var(--font);
   cursor: pointer;
-}
-.chip:focus-visible {
-  outline: var(--focus);
-  outline-offset: 3px;
+  transition:
+    background-color var(--hover-duration) var(--ease-ui),
+    color var(--hover-duration) var(--ease-ui),
+    box-shadow var(--hover-duration) var(--ease-ui);
 }
 @media (hover: hover) {
   .chip:hover {
-    background: var(--hover);
+    background: var(--secondary-hover);
+    color: var(--secondary-text-hover);
   }
 }
 .chip[aria-pressed="true"] {
-  background: var(--chip-active-bg);
-  color: var(--chip-active-ink);
+  background: var(--sunken);
+  box-shadow: var(--shadow-inset-sm);
+  color: var(--link);
 }
-@media (max-width: 479px) {
+@media (max-width: 639px) {
+  /* Digeser ke samping. Padding memberi ruang untuk bayangan. */
   .filter {
     flex-wrap: nowrap;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    padding-bottom: 6px;
-    margin-inline: calc(var(--pad) * -1);
-    padding-inline: var(--pad);
+    margin: -12px calc(var(--side) * -1) 8px;
+    padding: 12px var(--side);
+    scroll-padding-inline: var(--side);
   }
   .chip {
     flex: none;

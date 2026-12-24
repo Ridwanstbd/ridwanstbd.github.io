@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/atoms/Button";
 import { ui } from "@/data/ui";
 import type { Lang } from "@/types/lang";
@@ -15,14 +16,15 @@ export function DemoLink({ project, lang, className }: DemoLinkProps) {
 
   return (
     <ButtonLink
-      variant="outline"
+      variant="secondary"
       className={className}
       href={project.demoUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ui[lang].project.demoLabel(project.title)}
     >
-      {ui[lang].project.demo} &#8599;
+      {ui[lang].project.demo}
+      <ArrowUpRight size={16} aria-hidden="true" />
     </ButtonLink>
   );
 }

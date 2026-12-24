@@ -3,8 +3,9 @@ import type { Lang } from "@/types/lang";
 /** Teks blok proyek dan tombol bahasa. Teks halaman lainnya ada di data/readonelabs/. */
 const en = {
   languageSwitch: "Change language",
+  theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
   work: {
-    title: "Projects I've worked on",
+    title: "Projects *I've worked on*",
     intro: "I write up every project the same way: the problem, what I built, and what changed.",
     filterLabel: "Filter projects by category",
     showMore: "Show more projects",
@@ -54,8 +55,9 @@ const en = {
 
 const id: typeof en = {
   languageSwitch: "Ganti bahasa",
+  theme: { toLight: "Ganti ke mode terang", toDark: "Ganti ke mode gelap" },
   work: {
-    title: "Proyek yang pernah saya kerjakan",
+    title: "Proyek yang *pernah saya kerjakan*",
     intro:
       "Setiap proyek saya tulis dengan pola yang sama: masalahnya, apa yang saya bangun, dan apa yang berubah.",
     filterLabel: "Saring proyek berdasarkan kategori",

@@ -4,13 +4,12 @@ import type { Lang } from "@/types/lang";
 
 interface WhatsappCtaProps {
   lang: Lang;
-  compact?: boolean;
   className?: string;
 }
 
-export function WhatsappCta({ lang, compact, className }: WhatsappCtaProps) {
+export function WhatsappCta({ lang, className }: WhatsappCtaProps) {
   return (
-    <ButtonLink href={site[lang].ctaHref} compact={compact} className={className}>
+    <ButtonLink variant="whatsapp" href={site[lang].ctaHref} className={className}>
       {site[lang].ctaLabel}
     </ButtonLink>
   );

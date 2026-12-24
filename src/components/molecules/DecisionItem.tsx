@@ -1,3 +1,4 @@
+import { Badge } from "@/components/atoms/Badge";
 import { SmallText } from "@/components/atoms/SmallText";
 import { ui } from "@/data/ui";
 import { cx } from "@/lib/cx";
@@ -29,12 +30,14 @@ export function DecisionItem({ number, decision, lang }: DecisionItemProps) {
       <ul className={styles.options}>
         {decision.options.map(({ text: option, chosen }) => (
           <li key={option} className={cx(chosen && styles.chosen)}>
-            <span className={styles.label}>{chosen ? text.chosen : text.rejected}</span>
+            <Badge tone={chosen ? "strong" : "default"}>
+              {chosen ? text.chosen : text.rejected}
+            </Badge>
             <span>{option}</span>
           </li>
         ))}
       </ul>
-      <p className={styles.reason}>
+      <p>
         <strong>{text.why}</strong> {decision.reason}
       </p>
     </section>

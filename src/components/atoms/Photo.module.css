@@ -2,22 +2,16 @@
   display: block;
   width: 100%;
   height: auto;
-  border: var(--line);
-  border-radius: var(--photo-radius);
-  background: var(--surface);
-  margin: 0 0 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
   object-fit: cover;
-}
-.plain {
-  border: 0;
-  background: none;
 }
 .placeholder {
   display: grid;
   place-items: center;
-  padding: 12px;
-  background: #d9d9d9;
-  color: var(--mute);
+  padding: 16px;
+  color: var(--text-muted);
   font-size: 14px;
+  line-height: 20px;
   text-align: center;
 }

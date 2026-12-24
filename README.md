@@ -16,9 +16,9 @@ npm run build      # hasil statis di out/
 
 ```
 src/
-  app/                 layout, halaman, dan CSS global (warna, tipografi)
+  app/                 layout, halaman, theme.css (token terang/gelap), globals.css (dasar dan bagian halaman)
   components/
-    atoms/             elemen dasar: Button, Badge, Photo, Container, ...
+    atoms/             elemen dasar: Button, Badge, Photo, Reveal, ...
     molecules/         gabungan atom: ProjectCard, DecisionItem, WhatsappCta, ...
     organisms/         bagian halaman: WorkSection, ProjectDialog, readonelabs/, ...
     templates/         kerangka halaman: ReadonelabsPage, RootDocument
@@ -44,9 +44,17 @@ Komponen hanya mengimpor dari tingkat yang sama atau di bawahnya. Isi halaman ti
 
 Penjelasan tiap kolom proyek ada di `src/types/project.ts`.
 
+## Desain
+
+Desain mengikuti `docs/design-1.md`. Nilai yang bertanda ❓ di sana diambil dari `docs/DESIGN.md`.
+
+- **Tema.** Semua warna, bayangan, dan jarak ada di `app/theme.css`: `:root` untuk mode terang, `[data-theme="dark"]` untuk mode gelap. Pakai token, jangan menulis warna langsung di komponen. Tema awal mengikuti perangkat, dan pilihan pengunjung disimpan di `localStorage` (`lib/theme.ts`).
+- **Gerak.** Semua gerakan memakai framer-motion lewat `Intro`, `Reveal`, `SplitTitle`, `CountUp`, `Arrow`, dan `ParallaxRing` di `components/atoms/`. CSS hanya mengurus perubahan warna dan bayangan.
+- **Huruf aksen.** Di judul, frasa di antara tanda bintang (`"Cek nama dan nomornya *sendiri*"`) tampil dengan Instrument Serif Italic.
+
 ## Bahasa
 
-Inggris ada di `/`, Indonesia di `/id/`. Keduanya memakai `components/templates/ReadonelabsPage.tsx` dengan prop `lang`. Teksnya ada di `data/readonelabs/en.ts` dan `id.ts`, dan gayanya di `app/theme.css` yang mengikuti `docs/DESIGN.md`. Teks Indonesia mengikuti `docs/naskah-readonelabs.md`, dan teks Inggris adalah terjemahannya.
+Inggris ada di `/`, Indonesia di `/id/`. Keduanya memakai `components/templates/ReadonelabsPage.tsx` dengan prop `lang`. Teksnya ada di `data/readonelabs/en.ts` dan `id.ts`, dan gayanya sama untuk kedua bahasa. Teks Indonesia mengikuti `docs/naskah-readonelabs.md`, dan teks Inggris adalah terjemahannya.
 
 Tautan proyek yang dibagikan memakai alamat halaman yang sedang dibuka, jadi bahasanya ikut terbawa: `/id/#proyek-...` selalu terbuka dalam bahasa Indonesia. Bagian `#proyek-...` dibuat dari judul Inggris (atau kolom `slug`) dan sama di kedua bahasa.
 

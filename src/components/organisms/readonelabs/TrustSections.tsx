@@ -1,42 +1,53 @@
-import { AnimatedWords } from "@/components/atoms/AnimatedWords";
-import { IconWrap } from "@/components/atoms/IconWrap";
+import { FileCheck2 } from "lucide-react";
+import { CountUp } from "@/components/atoms/CountUp";
+import { IconBox } from "@/components/atoms/IconBox";
 import { Reveal } from "@/components/atoms/Reveal";
+import { Section, SectionHead } from "@/components/molecules/Section";
 import { company, content } from "@/data/readonelabs";
-import { stagger } from "@/lib/stagger";
 import type { Lang } from "@/types/lang";
 
 export function ProofSection({ lang }: { lang: Lang }) {
-  const { proof, proofs } = content[lang];
+  const { proof, proofs, identity } = content[lang];
 
   return (
-    <section className="proof" id="bukti">
-      <Reveal className="glass-card">
-        <h2>{proof.title}</h2>
-        <p className="note">{proof.note}</p>
-      </Reveal>
-      <div className="stat-grid">
-        {proofs.map(({ icon, accent, title, text }, index) => (
-          <Reveal
-            key={title}
-            effect="bounce"
-            delay={stagger(index)}
-            className="glass-card stat-card"
-          >
-            <IconWrap icon={icon} accent={accent} />
-            <strong className="stat-value">{title}</strong>
-            <p>{text}</p>
-          </Reveal>
-        ))}
+    <Section id="bukti">
+      <SectionHead title={proof.title} lead={proof.note} />
+      <div className="grid">
+        <div className="grid grid-3">
+          {proofs.map(({ icon, title, text }, index) => (
+            <Reveal key={title} index={index}>
+              <div className="card">
+                <IconBox icon={icon} />
+                <strong className="stat">
+                  <CountUp text={title} />
+                </strong>
+                <p>{text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal as="figure">
+          <div className="card quote">
+            <blockquote>“{proof.quote}”</blockquote>
+            <figcaption>
+              <strong>Rizal Wiyono</strong>, {proof.quoteSource}
+            </figcaption>
+          </div>
+        </Reveal>
+        <Reveal>
+          <section className="card identity" aria-label={identity.label}>
+            <strong>{company.legalName}</strong>
+            <span>
+              NIB <strong className="mono">{company.nib}</strong>
+            </span>
+            <span>
+              <FileCheck2 size={16} aria-hidden="true" />
+              {identity.note}
+            </span>
+          </section>
+        </Reveal>
       </div>
-      <Reveal as="figure" className="glass-card quote">
-        <blockquote>
-          <AnimatedWords text={`“${proof.quote}”`} />
-        </blockquote>
-        <figcaption>
-          <strong>Rizal Wiyono</strong>, {proof.quoteSource}
-        </figcaption>
-      </Reveal>
-    </section>
+    </Section>
   );
 }
 
@@ -49,25 +60,26 @@ export function LegalitySection({ lang }: { lang: Lang }) {
   ].filter(({ value }) => value);
 
   return (
-    <Reveal as="section" className="glass-card split" id="legalitas">
-      <div>
-        <h2>{legality.title}</h2>
-        <p>{legality.intro}</p>
+    <Section id="legalitas">
+      <div className="split">
+        <SectionHead title={legality.title} lead={legality.intro} />
+        <Reveal>
+          <div className="card">
+            <dl className="legal-list">
+              {rows.map(({ label, value, mono }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className={mono ? "mono" : undefined}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              {legality.verifyBefore} <a href="https://oss.go.id">oss.go.id</a>
+              {legality.verifyAfter}
+            </p>
+          </div>
+        </Reveal>
       </div>
-      <div>
-        <dl className="legal-list">
-          {rows.map(({ label, value, mono }) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd className={mono ? "mono" : undefined}>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p>
-          {legality.verifyBefore} <a href="https://oss.go.id">oss.go.id</a>
-          {legality.verifyAfter}
-        </p>
-      </div>
-    </Reveal>
+    </Section>
   );
 }
