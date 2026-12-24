@@ -33,7 +33,6 @@ export interface PageContent {
   introduction: { title: string; paragraphs: string[]; linkedin: string };
   doubtsTitle: string;
   doubts: IconItem[];
-  whyNotAi: { title: string; paragraphs: string[]; closing: string };
   stepsTitle: string;
   steps: IconItem[];
   proof: { title: string; note: string; quote: string; quoteSource: string };

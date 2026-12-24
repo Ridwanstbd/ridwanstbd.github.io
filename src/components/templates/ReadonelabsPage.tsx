@@ -7,7 +7,6 @@ import {
   IdentityStrip,
   IntroductionSection,
   StepsSection,
-  WhyNotAiSection,
 } from "@/components/organisms/readonelabs/IntroSections";
 import { MotionProvider, ScrollProgress } from "@/components/organisms/readonelabs/MotionEffects";
 import { ServicesContact } from "@/components/organisms/readonelabs/ServicesContact";
@@ -31,7 +30,6 @@ export function ReadonelabsPage({ lang }: { lang: Lang }) {
           <IdentityStrip lang={lang} />
           <IntroductionSection lang={lang} />
           <DoubtsSection lang={lang} />
-          <WhyNotAiSection lang={lang} />
           <StepsSection lang={lang} />
           <ProofSection lang={lang} />
           <Reveal className="glass-card work">

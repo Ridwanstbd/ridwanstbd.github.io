@@ -115,22 +115,6 @@ export function DoubtsSection({ lang }: { lang: Lang }) {
   );
 }
 
-export function WhyNotAiSection({ lang }: { lang: Lang }) {
-  const { whyNotAi } = content[lang];
-
-  return (
-    <Reveal as="section" className="glass-card split">
-      <h2>{whyNotAi.title}</h2>
-      <div>
-        {whyNotAi.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-        <p className="closing">{whyNotAi.closing}</p>
-      </div>
-    </Reveal>
-  );
-}
-
 export function StepsSection({ lang }: { lang: Lang }) {
   const { stepsTitle, steps } = content[lang];
 

@@ -119,16 +119,6 @@ export const en: PageContent = {
       text: "I'll tell you. If a tidy Excel file is still enough, that's what I'll recommend.",
     },
   ],
-  whyNotAi: {
-    title: "An app is about more than code",
-    paragraphs: [
-      "AI can make an app that looks finished in a day. I'm not against AI either. The problems only show up when the app is used for real: two cashiers sell the last item at the same time, staff open data they shouldn't see, or the internet drops in the middle of a transaction.",
-      "AI writes what it's asked to write. My job is to think of what nobody remembered to ask for. That's why I use Spec-Driven Development (SDD): I write down the business rules, security and possible failures and agree on them with you first, and only then build the system.",
-      "After that, I test the system under heavy use and read the code myself, including the parts AI helped with. I explain the pros and cons of each choice in plain language, and you help make the decision.",
-    ],
-    closing:
-      "You're not just paying for code. You're paying for someone who thinks about what could go wrong before it costs your business.",
-  },
   stepsTitle: "You pay after you've tried the result",
   steps: [
     {

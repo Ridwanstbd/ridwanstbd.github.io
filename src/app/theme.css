@@ -501,13 +501,6 @@ dd {
   font-size: 14px;
 }
 
-.closing {
-  color: var(--text-primary);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
 /* Timeline */
 .timeline {
   margin: 0;

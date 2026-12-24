@@ -116,16 +116,6 @@ export const id: PageContent = {
       text: "Saya akan mengatakannya. Kalau Excel yang rapi masih cukup, itu yang saya sarankan.",
     },
   ],
-  whyNotAi: {
-    title: "Aplikasi bukan cuma soal koding",
-    paragraphs: [
-      "AI bisa membuat aplikasi yang terlihat jadi dalam sehari. Saya juga tidak menolak AI. Masalahnya baru muncul saat aplikasi itu dipakai sungguhan: dua kasir menjual barang terakhir bersamaan, staf membuka data yang bukan haknya, atau internet putus di tengah transaksi.",
-      "AI menulis apa yang diminta. Tugas saya adalah memikirkan yang lupa diminta. Karena itu saya memakai Spec-Driven Development (SDD): aturan usaha, keamanan, dan kemungkinan gagal saya tulis dan sepakati dengan Anda dulu, baru sistemnya saya bangun.",
-      "Setelah itu sistemnya saya uji dalam kondisi ramai, dan kodenya saya baca sendiri, termasuk bagian yang dibantu AI. Setiap pilihan saya jelaskan untung dan ruginya dengan bahasa biasa, lalu Anda ikut memutuskan.",
-    ],
-    closing:
-      "Anda tidak hanya membayar kode. Anda membayar orang yang memikirkan apa yang bisa salah sebelum itu merugikan usaha Anda.",
-  },
   stepsTitle: "Uang keluar setelah hasilnya Anda coba",
   steps: [
     {
