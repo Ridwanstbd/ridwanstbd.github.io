@@ -13,7 +13,7 @@ export function localizeProject(
   project: Project,
   translation?: ProjectTranslation,
 ): LocalizedProject {
-  const slug = toSlug(project.title);
+  const slug = project.slug ?? toSlug(project.title);
   if (!translation) return { ...project, slug };
 
   const assertSame = (field: string, original?: unknown, translated?: unknown) => {
@@ -23,6 +23,8 @@ export function localizeProject(
     }
   };
   assertSame("coverAlt", project.coverAlt, translation.coverAlt);
+  assertSame("card", project.card, translation.card);
+  assertSame("typeLabel", project.typeLabel, translation.typeLabel);
   assertSame("decisions", project.decisions, translation.decisions);
   assertSame("smallerCalls", project.smallerCalls, translation.smallerCalls);
   assertSame("lesson", project.lesson, translation.lesson);

@@ -1,7 +1,15 @@
 import type { Project } from "@/types/project";
 
 export const pointOfSale: Project = {
-  title: "Point-of-sale system with a mobile cashier app",
+  title: "A checkout that only needs one phone",
+  slug: "point-of-sale-system-with-a-mobile-cashier-app",
+  card: {
+    problem:
+      "Staff had different jobs, and cashiers needed to scan and print without a lot of equipment.",
+    solution:
+      "A phone cashier app with camera barcode scanning and Bluetooth receipt printing. Access is separated for 5 roles.",
+    result: "One phone to scan, take payment, and print receipts.",
+  },
   type: "Client project",
   category: "Mobile",
   role: "Solo developer for PT Eleanor Project Global Indonesia (Eleanor Farm & Shanie Hijab), working directly with the owner",

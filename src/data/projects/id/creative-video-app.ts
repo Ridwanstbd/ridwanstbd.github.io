@@ -1,7 +1,14 @@
 import type { ProjectTranslation } from "@/types/project";
 
 export const creativeVideoApp: ProjectTranslation = {
-  title: "Perbaikan crash dan performa aplikasi video kreatif",
+  title: "Aplikasi video yang terus menutup sendiri",
+  card: {
+    problem: "Aplikasi menutup hampir setiap kali pindah halaman, dan berandanya sangat lambat.",
+    solutionLabel: "Yang saya kerjakan",
+    solution:
+      "Video hanya diputar saat terlihat, dan sisa pemutar dibersihkan saat halaman ditutup.",
+    result: "Aplikasi tidak lagi menutup sendiri saat pindah halaman.",
+  },
   role: "Developer di PT Sukses Sistem Nusantara (EstontInc), bersama seorang ketua proyek",
   period: "Mar – Apr 2026",
   problem:

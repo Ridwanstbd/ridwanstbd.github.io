@@ -1,7 +1,14 @@
 import type { ProjectTranslation } from "@/types/project";
 
 export const warehouseInventory: ProjectTranslation = {
-  title: "Sistem inventaris multi-gudang",
+  title: "Stok beberapa gudang yang harus selalu cocok",
+  card: {
+    problem:
+      "Barang tersebar di beberapa gudang, dan jumlahnya harus tetap benar setiap kali ada yang masuk, keluar, atau pindah.",
+    solution:
+      "Sistem stok dengan 9 modul, termasuk penyesuaian stok dan laporan PDF. Jumlah stok berubah bersama setiap pergerakan barang.",
+    result: "Dipakai setiap hari sejak Januari 2024.",
+  },
   role: "Developer tunggal untuk PT Eleanor Project Global Indonesia (Eleanor Farm), bekerja langsung dengan pemilik usaha",
   period: "Jan 2024 – Okt 2024, dirawat sejak itu",
   problem: "Stok tersebar di beberapa gudang dan harus tetap benar setelah setiap pergerakan.",

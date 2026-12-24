@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Send } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type ReactNode, useState } from "react";
 import { IconWrap } from "@/components/atoms/IconWrap";
 import { Reveal } from "@/components/atoms/Reveal";
 import { content, type ProblemKey } from "@/data/readonelabs";
@@ -9,9 +9,15 @@ import { whatsappLink } from "@/data/site";
 import { stagger } from "@/lib/stagger";
 import type { Lang } from "@/types/lang";
 
+interface ServicesContactProps {
+  lang: Lang;
+  /** Blok di antara layanan dan formulir. */
+  children?: ReactNode;
+}
+
 /** Layanan dan formulir kontak. Satu komponen karena tautan layanan mengisi pilihan di formulir. */
-export function ServicesContact({ lang }: { lang: Lang }) {
-  const { servicesTitle, services, problems, contact } = content[lang];
+export function ServicesContact({ lang, children }: ServicesContactProps) {
+  const { servicesTitle, services, priceNote, problems, contact } = content[lang];
   const [problem, setProblem] = useState<ProblemKey>("cashier");
 
   function send(event: FormEvent<HTMLFormElement>) {
@@ -42,6 +48,7 @@ export function ServicesContact({ lang }: { lang: Lang }) {
               <IconWrap icon={service.icon} accent={service.accent} />
               <h3>{service.title}</h3>
               <p>{service.text}</p>
+              {service.price && <strong>{service.price}</strong>}
               <a className="text-link" href="#kontak" onClick={() => setProblem(service.problem)}>
                 {service.link}
                 <ArrowRight size={15} aria-hidden="true" />
@@ -49,7 +56,9 @@ export function ServicesContact({ lang }: { lang: Lang }) {
             </Reveal>
           ))}
         </div>
+        <p className="note price-note">{priceNote}</p>
       </Reveal>
+      {children}
       <Reveal as="section" className="glass-card split" id="kontak">
         <Reveal effect="left" delay={0.1}>
           <h2>{contact.title}</h2>

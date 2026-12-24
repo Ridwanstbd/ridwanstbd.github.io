@@ -1,7 +1,14 @@
 import type { Project } from "@/types/project";
 
 export const playStoreRelease: Project = {
-  title: "Google Play release & padel recording app",
+  title: "Releasing a padel recording app on Google Play",
+  slug: "google-play-release-padel-recording-app",
+  card: {
+    problem: "The app had to reach users and keep them on the latest version.",
+    solution:
+      "The Google Play release process and 6 app modules, including video playback and editing.",
+    result: "146 downloads, and 83% of devices on the latest version after an update.",
+  },
   type: "Client project",
   category: "Mobile",
   role: "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",

@@ -1,7 +1,15 @@
 import type { Project } from "@/types/project";
 
 export const creativeVideoApp: Project = {
-  title: "Crash and performance fixes for a creative video app",
+  title: "A video app that kept closing itself",
+  slug: "crash-and-performance-fixes-for-a-creative-video-app",
+  card: {
+    problem: "The app closed almost every time you changed pages, and its homepage was very slow.",
+    solutionLabel: "What I did",
+    solution:
+      "Videos play only while visible, and leftover players are cleaned up when a page closes.",
+    result: "The app no longer closes itself when you change pages.",
+  },
   type: "Client project",
   category: "Mobile",
   role: "Developer at PT Sukses Sistem Nusantara (EstontInc), with a project lead",

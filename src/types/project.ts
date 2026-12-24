@@ -19,6 +19,12 @@ export interface Decision {
 
 export interface Project {
   title: string;
+  /** Alamat tautan. Kosong = dari judul. Isi dengan alamat lama kalau judulnya diganti. */
+  slug?: string;
+  /** Kosong = kartu memakai teks yang sama dengan modal. */
+  card?: ProjectCardText;
+  /** Label pengganti tipe proyek, mis. "Thesis project". */
+  typeLabel?: string;
   /** Proyek dummy WAJIB memakai "Demo project" supaya klien tidak tertipu. */
   type: ProjectType;
   /** Dipakai sebagai filter. Kategori baru otomatis muncul di filter. */
@@ -47,6 +53,12 @@ export interface Project {
   lesson?: string;
 }
 
+/** Teks kartu tanpa istilah teknis. Versi teknisnya tetap tampil di modal. */
+export interface ProjectCardText extends Pick<Project, "problem" | "solution" | "result"> {
+  /** Kosong = "Yang saya bangun". */
+  solutionLabel?: string;
+}
+
 /** Teks terjemahan. Data lain (tipe, gambar, link, opsi terpilih) tetap diambil dari `Project`. */
 export interface ProjectTranslation extends Pick<
   Project,
@@ -57,6 +69,9 @@ export interface ProjectTranslation extends Pick<
   coverAlt?: string;
   /** Urutan keputusan dan opsi harus sama dengan versi Inggris. */
   decisions: (Omit<Decision, "options"> & { options: string[] })[];
+  /** Wajib diisi kalau versi Inggrisnya diisi. */
+  card?: ProjectCardText;
+  typeLabel?: string;
 }
 
 export interface LocalizedProject extends Project {

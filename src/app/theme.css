@@ -162,7 +162,6 @@ dd {
 .surface > .icon-wrap {
   margin-bottom: 14px;
 }
-.grid-2,
 .grid-3,
 .grid-services,
 .stat-grid,
@@ -170,7 +169,6 @@ dd {
   display: grid;
   gap: 20px;
 }
-.grid-2,
 .split {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -183,11 +181,6 @@ dd {
 }
 .split {
   gap: 24px 40px;
-}
-.card-title {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0;
 }
 .note {
   margin: 0;
@@ -424,9 +417,12 @@ dd {
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
+  grid-template:
+    ". photo" 1fr
+    "title photo" auto
+    "body photo" auto
+    ". photo" 1fr / minmax(0, 1fr) 240px;
+  column-gap: 48px;
   padding: 32px;
   overflow: hidden;
 }
@@ -440,15 +436,36 @@ dd {
   filter: blur(50px);
   pointer-events: none;
 }
-.hero-copy,
-.contract {
+.hero-title,
+.hero-photo,
+.hero-body {
   position: relative;
 }
 .hero-title {
+  grid-area: title;
+  align-self: end;
   margin-bottom: 14px;
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.5px;
+}
+.hero-photo {
+  grid-area: photo;
+}
+.hero-body {
+  grid-area: body;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary-blue-soft), var(--emerald-soft));
+}
+.hero-photo figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
 }
 .hero-subtitle {
   max-width: 58ch;
@@ -460,23 +477,19 @@ dd {
   flex-wrap: wrap;
   gap: 10px;
 }
-.contract ol {
+.contract {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .contract li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin: 0;
-  padding: 9px 0;
   color: var(--text-primary);
   font-size: 14px;
   font-weight: 600;
-}
-.contract li:last-child {
-  padding-bottom: 0;
 }
 .identity {
   display: flex;
@@ -486,6 +499,13 @@ dd {
   gap: 8px 32px;
   padding-block: 18px;
   font-size: 14px;
+}
+
+.closing {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 /* Timeline */
@@ -595,19 +615,6 @@ dd {
   color: var(--text-primary);
   font-weight: 700;
 }
-.person {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-.person img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--primary-blue-soft), var(--emerald-soft));
-}
-
 /* Layanan */
 .grid-services .surface {
   display: flex;
@@ -616,6 +623,9 @@ dd {
 }
 .grid-services .text-link {
   margin-top: auto;
+}
+.price-note {
+  margin-top: 16px;
 }
 
 /* Formulir */
@@ -716,6 +726,17 @@ dd {
   }
 }
 
+/* Kartu terakhir yang sendirian di barisnya dilebarkan. */
+@media (min-width: 1101px) {
+  .grid-3 > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  .grid-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 @media (min-width: 1101px) {
   .stat-card:nth-child(2):not(:hover) {
     translate: 0 -8px;
@@ -730,10 +751,22 @@ dd {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 1100px) {
+  .contract {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contract li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+  }
+  .contract li > .icon-wrap {
+    margin-bottom: 0;
+  }
+}
 @media (max-width: 960px) {
-  .grid-2,
-  .split,
-  .hero {
+  .split {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -776,6 +809,20 @@ dd {
   .hero-title {
     font-size: 21px;
   }
+  .hero {
+    grid-template:
+      "title photo" auto
+      "body body" auto / minmax(0, 1fr) 104px;
+    gap: 14px;
+  }
+  .hero-title {
+    align-self: center;
+    margin-bottom: 0;
+  }
+  .contract {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
   h2 {
     font-size: 19px;
   }
@@ -787,12 +834,8 @@ dd {
   }
   .grid-3,
   .grid-services,
-  .person,
   .legal-list div {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .person img {
-    max-width: 170px;
   }
   /* 16px mencegah iOS memperbesar halaman saat kolom difokus. */
   .form select,

@@ -9,7 +9,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
   return (
     <footer className="glass-card site-footer">
       <div>
-        <strong>{brand}</strong>
+        <strong>{brand}</strong> {footer.byline}
         <br />
         {legalName}, NIB {nib}
         {address && (

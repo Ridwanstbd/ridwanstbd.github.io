@@ -1,7 +1,15 @@
 import type { Project } from "@/types/project";
 
 export const affiliateSystem: Project = {
-  title: "TikTok affiliate management system",
+  title: "TikTok affiliate checks that took an hour",
+  slug: "tiktok-affiliate-management-system",
+  typeLabel: "Thesis project",
+  card: {
+    problem: "A marketing supervisor checked affiliate activity one by one, by hand.",
+    solution:
+      "A dashboard that calculates the profit and loss of affiliate partnerships and connects to courier data.",
+    result: "From 1 hour to 10 minutes per check.",
+  },
   type: "Client project",
   category: "Dashboard",
   role: "Solo developer for PT Eleanor Project Global Indonesia (Eleanor Farm), working directly with the owner",

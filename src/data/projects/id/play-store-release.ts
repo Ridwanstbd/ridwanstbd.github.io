@@ -1,7 +1,12 @@
 import type { ProjectTranslation } from "@/types/project";
 
 export const playStoreRelease: ProjectTranslation = {
-  title: "Rilis Google Play & aplikasi rekaman padel",
+  title: "Rilis aplikasi rekaman padel di Google Play",
+  card: {
+    problem: "Aplikasi harus sampai ke pengguna dan selalu memakai versi terbaru.",
+    solution: "Proses rilis ke Google Play dan 6 modul aplikasi, termasuk pemutar dan edit video.",
+    result: "146 unduhan, dan 83% perangkat memakai versi terbaru setelah pembaruan.",
+  },
   role: "Developer di PT Sukses Sistem Nusantara (EstontInc), bersama seorang ketua proyek",
   period: "Sep 2025 – Nov 2026",
   problem:

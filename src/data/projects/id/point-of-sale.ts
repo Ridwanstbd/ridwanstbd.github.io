@@ -1,7 +1,14 @@
 import type { ProjectTranslation } from "@/types/project";
 
 export const pointOfSale: ProjectTranslation = {
-  title: "Sistem point-of-sale dengan aplikasi kasir mobile",
+  title: "Kasir yang cukup memakai satu HP",
+  card: {
+    problem:
+      "Staf punya tugas berbeda-beda, dan kasir perlu memindai serta mencetak tanpa banyak alat.",
+    solution:
+      "Aplikasi kasir di HP dengan pemindaian barcode lewat kamera dan cetak struk Bluetooth. Hak akses dibedakan untuk 5 peran.",
+    result: "Satu HP untuk memindai, menerima pembayaran, dan mencetak struk.",
+  },
   role: "Developer tunggal untuk PT Eleanor Project Global Indonesia (Eleanor Farm & Shanie Hijab), bekerja langsung dengan pemilik usaha",
   period: "Mar 2024 – Okt 2026",
   problem:

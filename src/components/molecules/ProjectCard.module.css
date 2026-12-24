@@ -41,11 +41,6 @@
   font-weight: 700;
   color: var(--acc);
 }
-.stack {
-  margin: 6px 0 0;
-  font-size: 14px;
-  color: var(--mute);
-}
 /* Di atas .open::after supaya tetap bisa diklik sendiri. */
 .demo {
   position: relative;

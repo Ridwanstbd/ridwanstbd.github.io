@@ -20,11 +20,20 @@ export interface PageContent {
   /** `href` sama di semua bahasa supaya posisi baca ikut saat ganti bahasa. */
   navigation: { href: string; label: string }[];
   cta: string;
-  hero: { title: string; subtitle: string; checkLegality: string; contractTitle: string };
+  hero: {
+    title: string;
+    subtitle: string;
+    /** Tombol kedua. */
+    secondary: { href: string; label: string };
+    photoCaption: string;
+  };
+  contractTitle: string;
   contractPoints: { icon: LucideIcon; text: string }[];
   identity: { label: string; note: string };
+  introduction: { title: string; paragraphs: string[]; linkedin: string };
   doubtsTitle: string;
   doubts: IconItem[];
+  whyNotAi: { title: string; paragraphs: string[]; closing: string };
   stepsTitle: string;
   steps: IconItem[];
   proof: { title: string; note: string; quote: string; quoteSource: string };
@@ -35,16 +44,19 @@ export interface PageContent {
     companyName: string;
     nib: string;
     address: string;
-    payment: string;
-    paymentValue: string;
     /** Teks sebelum dan sesudah tautan oss.go.id. */
     verifyBefore: string;
     verifyAfter: string;
   };
-  person: { title: string; paragraphs: string[]; linkedin: string };
   servicesTitle: string;
   /** `problem` otomatis terpilih di formulir saat tautannya diklik. */
-  services: (IconItem & { link: string; problem: ProblemKey })[];
+  services: (IconItem & {
+    link: string;
+    problem: ProblemKey;
+    /** Harga awal. Kosong = tidak tampil. */
+    price?: string;
+  })[];
+  priceNote: string;
   /** Pilihan "Masalah utama" di formulir. */
   problems: Record<ProblemKey, string>;
   contact: {
@@ -59,5 +71,5 @@ export interface PageContent {
     note: string;
     message: (answers: { problem: string; business: string; story: string }) => string;
   };
-  footer: { home: string; warning: string; warningText: string };
+  footer: { byline: string; home: string; warning: string; warningText: string };
 }

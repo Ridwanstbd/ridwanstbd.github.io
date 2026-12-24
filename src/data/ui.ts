@@ -4,9 +4,8 @@ import type { Lang } from "@/types/lang";
 const en = {
   languageSwitch: "Change language",
   work: {
-    title: "Selected work",
-    intro:
-      "Each project is written the same way: the problem, what I built, and what changed. Tap a project to see the technical decisions behind it: the options I weighed, what I chose, why, and what I'd do differently. Each decision is labelled with my real role, so you can see which calls were mine and which came from a lead.",
+    title: "Projects I've worked on",
+    intro: "I write up every project the same way: the problem, what I built, and what changed.",
     filterLabel: "Filter projects by category",
     showMore: "Show more projects",
     typesNote:
@@ -56,9 +55,9 @@ const en = {
 const id: typeof en = {
   languageSwitch: "Ganti bahasa",
   work: {
-    title: "Proyek pilihan",
+    title: "Proyek yang pernah saya kerjakan",
     intro:
-      "Setiap proyek ditulis dengan pola yang sama: masalahnya, apa yang saya bangun, dan apa yang berubah. Ketuk sebuah proyek untuk melihat keputusan teknis di baliknya: opsi yang saya pertimbangkan, apa yang saya pilih, alasannya, dan apa yang akan saya lakukan secara berbeda. Setiap keputusan diberi label peran saya yang sebenarnya, jadi Anda bisa melihat mana keputusan saya dan mana yang datang dari ketua proyek.",
+      "Setiap proyek saya tulis dengan pola yang sama: masalahnya, apa yang saya bangun, dan apa yang berubah.",
     filterLabel: "Saring proyek berdasarkan kategori",
     showMore: "Tampilkan proyek lainnya",
     typesNote:

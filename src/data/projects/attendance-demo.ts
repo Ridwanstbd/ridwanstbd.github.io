@@ -1,7 +1,15 @@
 import type { Project } from "@/types/project";
 
 export const attendanceDemo: Project = {
-  title: "HadirPasti: an attendance demo that keeps working when the internet is down",
+  title: "Attendance that keeps working when the internet is down",
+  slug: "hadirpasti-an-attendance-demo-that-keeps-working-when-the-internet-is-down",
+  card: {
+    problem:
+      "An employee arrives on time, but the app fails. They're marked late and their pay is cut.",
+    solution:
+      "A demo you can try yourself, as an employee and as HR. The screens are in Indonesian.",
+    result: "",
+  },
   type: "Demo project",
   category: "Web app",
   role: "Product designer and developer, with AI assistance",

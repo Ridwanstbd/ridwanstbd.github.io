@@ -1,7 +1,15 @@
 import type { Project } from "@/types/project";
 
 export const warehouseInventory: Project = {
-  title: "Multi-warehouse inventory system",
+  title: "Stock across several warehouses that must always match",
+  slug: "multi-warehouse-inventory-system",
+  card: {
+    problem:
+      "Goods were spread across several warehouses, and the counts had to stay correct every time something came in, went out, or moved.",
+    solution:
+      "A stock system with 9 modules, including stock adjustments and PDF reports. Stock counts change together with every movement of goods.",
+    result: "Used every day since January 2024.",
+  },
   type: "Client project",
   category: "Web app",
   role: "Solo developer for PT Eleanor Project Global Indonesia (Eleanor Farm), working directly with the owner",

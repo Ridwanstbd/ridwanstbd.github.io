@@ -1,5 +1,3 @@
-import { ExternalLink } from "lucide-react";
-import Image from "next/image";
 import { AnimatedWords } from "@/components/atoms/AnimatedWords";
 import { IconWrap } from "@/components/atoms/IconWrap";
 import { Reveal } from "@/components/atoms/Reveal";
@@ -43,19 +41,20 @@ export function ProofSection({ lang }: { lang: Lang }) {
 }
 
 export function LegalitySection({ lang }: { lang: Lang }) {
-  const { legality, person } = content[lang];
+  const { legality } = content[lang];
   const rows = [
     { label: legality.companyName, value: company.legalName.toUpperCase() },
     { label: legality.nib, value: company.nib, mono: true },
     { label: legality.address, value: company.address },
-    { label: legality.payment, value: legality.paymentValue },
   ].filter(({ value }) => value);
 
   return (
-    <section className="grid-2" id="legalitas">
-      <Reveal effect="left" className="glass-card">
+    <Reveal as="section" className="glass-card split" id="legalitas">
+      <div>
         <h2>{legality.title}</h2>
         <p>{legality.intro}</p>
+      </div>
+      <div>
         <dl className="legal-list">
           {rows.map(({ label, value, mono }) => (
             <div key={label}>
@@ -68,20 +67,7 @@ export function LegalitySection({ lang }: { lang: Lang }) {
           {legality.verifyBefore} <a href="https://oss.go.id">oss.go.id</a>
           {legality.verifyAfter}
         </p>
-      </Reveal>
-      <Reveal effect="right" className="glass-card person">
-        <Image src="/img/profile.webp" alt="Ridwan Setio Budi" width={848} height={848} />
-        <div>
-          <h2>{person.title}</h2>
-          {person.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <a className="btn btn-secondary" href="https://linkedin.com/in/ridwansetiobudi">
-            {person.linkedin}
-            <ExternalLink size={16} aria-hidden="true" />
-          </a>
-        </div>
-      </Reveal>
-    </section>
+      </div>
+    </Reveal>
   );
 }

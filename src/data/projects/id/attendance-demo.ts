@@ -1,7 +1,13 @@
 import type { ProjectTranslation } from "@/types/project";
 
 export const attendanceDemo: ProjectTranslation = {
-  title: "HadirPasti: Demo Absensi yang Tetap Berjalan Saat Internet Mati",
+  title: "Absensi yang tetap jalan saat internet mati",
+  card: {
+    problem:
+      "Karyawan datang tepat waktu, tetapi aplikasinya gagal. Ia tercatat telat dan gajinya dipotong.",
+    solution: "Demo yang bisa Anda coba sendiri, sebagai karyawan dan sebagai HR.",
+    result: "",
+  },
   role: "Perancang produk dan pengembang, dengan bantuan AI",
   period: "Des 2026",
   problem:

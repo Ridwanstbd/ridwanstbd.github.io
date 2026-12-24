@@ -1,3 +1,4 @@
+import { CopyText } from "@/components/atoms/CopyText";
 import { ui } from "@/data/ui";
 import type { Lang } from "@/types/lang";
 import type { Project } from "@/types/project";
@@ -20,6 +21,14 @@ export function ProjectSummary({ project, lang }: { project: Project; lang: Lang
       )}
       <dt>{text.stack}</dt>
       <dd>{project.stack}</dd>
+      {project.link && (
+        <>
+          <dt>{text.checkIt}</dt>
+          <dd>
+            <CopyText>{project.link}</CopyText>
+          </dd>
+        </>
+      )}
     </dl>
   );
 }

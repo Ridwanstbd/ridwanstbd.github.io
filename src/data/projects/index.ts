@@ -21,9 +21,9 @@ import { wordpressSync } from "./wordpress-sync";
 
 /** Urutan di sini = urutan kartu di halaman. */
 const originals = {
-  affiliateSystem,
-  pointOfSale,
   warehouseInventory,
+  pointOfSale,
+  affiliateSystem,
   attendanceDemo,
   playStoreRelease,
   creativeVideoApp,

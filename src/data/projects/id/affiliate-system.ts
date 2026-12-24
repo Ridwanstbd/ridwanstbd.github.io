@@ -1,7 +1,14 @@
 import type { ProjectTranslation } from "@/types/project";
 
 export const affiliateSystem: ProjectTranslation = {
-  title: "Sistem manajemen afiliasi TikTok",
+  title: "Pengecekan afiliasi TikTok yang memakan satu jam",
+  /** Tambahkan nama usaha tempat sistem ini dipakai kalau sudah pasti. */
+  typeLabel: "Proyek skripsi",
+  card: {
+    problem: "Supervisor pemasaran mengecek aktivitas afiliasi satu per satu secara manual.",
+    solution: "Dasbor yang menghitung untung-rugi kerja sama afiliasi dan terhubung ke data kurir.",
+    result: "Dari 1 jam menjadi 10 menit per pengecekan.",
+  },
   role: "Developer tunggal untuk PT Eleanor Project Global Indonesia (Eleanor Farm), bekerja langsung dengan pemilik usaha",
   period: "Feb – Jul 2026",
   problem:
