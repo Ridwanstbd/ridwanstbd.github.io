@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { type KeyboardEvent, useEffect, useRef } from "react";
 import { Box } from "@/components/atoms/Box";
 import { Button } from "@/components/atoms/Button";
@@ -63,15 +64,31 @@ export function ProjectDialog({ lang, project, onClose, onPrevious, onNext }: Pr
         &times;
       </button>
       <div ref={scrollRef} className={styles.scroll}>
-        {project && <ProjectDetail project={project} lang={lang} />}
+        {project && (
+          <motion.div
+            key={project.slug}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+          >
+            <ProjectDetail project={project} lang={lang} />
+          </motion.div>
+        )}
       </div>
       <div className={styles.nav}>
-        <Button variant="outline" disabled={!onPrevious} onClick={onPrevious}>
-          &larr; {text.previous}
+        <Button
+          variant="outline"
+          aria-label={text.previous}
+          disabled={!onPrevious}
+          onClick={onPrevious}
+        >
+          &larr;&nbsp;<span className={styles.long}>{text.previous}</span>
+          <span className={styles.short}>{text.previousShort}</span>
         </Button>
         <WhatsappCta lang={lang} compact className={styles.cta} />
-        <Button variant="outline" disabled={!onNext} onClick={onNext}>
-          {text.next} &rarr;
+        <Button variant="outline" aria-label={text.next} disabled={!onNext} onClick={onNext}>
+          <span className={styles.long}>{text.next}</span>
+          <span className={styles.short}>{text.nextShort}</span>&nbsp;&rarr;
         </Button>
       </div>
     </dialog>

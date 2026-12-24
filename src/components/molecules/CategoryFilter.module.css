@@ -7,15 +7,15 @@
 .chip {
   min-height: 44px;
   padding: 9px 16px;
-  border: 2px solid #000;
+  border: var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font: 600 15px/1.2 var(--font);
   cursor: pointer;
 }
 .chip:focus-visible {
-  outline: 3px solid #000;
+  outline: var(--focus);
   outline-offset: 3px;
 }
 @media (hover: hover) {
@@ -24,8 +24,8 @@
   }
 }
 .chip[aria-pressed="true"] {
-  background: #111;
-  color: #fff;
+  background: var(--chip-active-bg);
+  color: var(--chip-active-ink);
 }
 @media (max-width: 479px) {
   .filter {

@@ -8,7 +8,7 @@
   cursor: pointer;
 }
 .button:focus-visible {
-  outline: 3px solid #000;
+  outline: var(--focus);
   outline-offset: 3px;
 }
 .button:disabled {
@@ -21,8 +21,9 @@
   margin: 8px 0 10px;
   padding: 14px 22px;
   border: 0;
-  border-radius: 10px;
-  background: var(--acc);
+  border-radius: var(--button-radius);
+  background: var(--button-bg);
+  box-shadow: var(--button-shadow);
   color: #fff;
   font-weight: 700;
   font-size: clamp(16px, 0.4vw + 15px, 18px);
@@ -30,9 +31,9 @@
 .outline {
   min-height: 44px;
   padding: 8px 14px;
-  border: 2px solid #000;
-  border-radius: 8px;
-  background: #fff;
+  border: var(--line);
+  border-radius: var(--outline-radius);
+  background: var(--surface);
   color: var(--ink);
   font-weight: 600;
   font-size: 15px;
@@ -53,7 +54,7 @@
 }
 @media (hover: hover) {
   .primary:hover {
-    background: var(--acc-dark);
+    background: var(--button-bg-hover);
   }
   .outline:not(:disabled):hover {
     background: var(--hover);

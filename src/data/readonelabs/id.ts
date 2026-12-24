@@ -1,0 +1,248 @@
+import {
+  AppWindow,
+  Banknote,
+  Boxes,
+  Bug,
+  CalendarClock,
+  Clock,
+  Code2,
+  FileSpreadsheet,
+  Globe,
+  Handshake,
+  KeyRound,
+  LifeBuoy,
+  MessageCircle,
+  Rocket,
+  ShieldCheck,
+  ShoppingBag,
+  Smartphone,
+  Store,
+  TrendingUp,
+  UserX,
+  Users,
+} from "lucide-react";
+import { company } from "./company";
+import type { PageContent } from "./types";
+
+export const id: PageContent = {
+  metadata: {
+    title: "Jasa Pembuatan Sistem & Aplikasi Usaha | Readonelabs",
+    shareTitle: "Pernah kecewa dengan developer? Periksa kami dulu.",
+    description:
+      "Jasa pembuatan sistem dan aplikasi custom untuk usaha, oleh PT Arta Harsika Niaga. Bayar per tahap, kode milik Anda, kontrak atas nama PT.",
+    locale: "id_ID",
+  },
+  menu: { label: "Menu utama", open: "Buka menu", close: "Tutup menu" },
+  navigation: [
+    { href: "#keraguan", label: "Keraguan" },
+    { href: "#bukti", label: "Bukti" },
+    { href: "#legalitas", label: "Legalitas" },
+    { href: "#karya", label: "Proyek" },
+    { href: "#layanan", label: "Layanan" },
+    { href: "#kontak", label: "Kontak" },
+  ],
+  cta: "Ceritakan masalah Anda",
+  hero: {
+    title: "Pernah kecewa dengan developer? Periksa kami dulu.",
+    subtitle:
+      "Kami membuat sistem dan aplikasi untuk usaha yang sudah repot diurus dengan buku, Excel, dan chat. Anda bekerja sama dengan PT yang jelas dan bicara langsung dengan pembuatnya.",
+    checkLegality: "Periksa legalitas",
+    contractTitle: "Yang kami tulis di kontrak",
+  },
+  contractPoints: [
+    { icon: Banknote, text: "Coba hasilnya dulu, baru bayar tahap itu" },
+    { icon: Globe, text: "Domain, hosting, dan data atas nama Anda" },
+    { icon: Code2, text: "Kode dan dokumentasi diserahkan" },
+    {
+      icon: Bug,
+      text: company.warrantyDays
+        ? `Perbaikan bug gratis ${company.warrantyDays} hari`
+        : "Masa perbaikan bug yang jelas",
+    },
+    { icon: ShieldCheck, text: "Pembayaran hanya ke rekening atas nama PT" },
+  ],
+  identity: { label: "Identitas perusahaan", note: "Penawaran dan kontrak tertulis atas nama PT" },
+  doubtsTitle: "Anda wajar ragu. Ini jawaban kami.",
+  doubts: [
+    {
+      icon: UserX,
+      accent: "rose",
+      title: "Bagaimana kalau developernya kabur setelah DP?",
+      text: "Pekerjaan dibagi per tahap. Anda mencoba hasil satu tahap dulu, lalu membayarnya sebelum tahap berikutnya dimulai. Uang Anda tidak pernah jauh mendahului pekerjaan.",
+    },
+    {
+      icon: KeyRound,
+      accent: "amber",
+      title: "Bagaimana kalau domain dan data saya ditahan?",
+      text: "Domain, hosting, dan data memakai nama Anda sejak hari pertama. Kode dan dokumentasi diserahkan, jadi Anda bebas pindah ke developer lain.",
+    },
+    {
+      icon: TrendingUp,
+      accent: "rose",
+      title: "Bagaimana kalau biayanya membengkak di tengah jalan?",
+      text: "Isi pekerjaan dan harganya tertulis sebelum mulai. Permintaan baru dihitung terpisah dan baru dikerjakan setelah Anda setuju.",
+    },
+    {
+      icon: Users,
+      accent: "blue",
+      title: "Bagaimana kalau staf saya tidak mau memakainya?",
+      text: "Layar dibuat mengikuti cara kerja mereka, lalu mereka berlatih dengan pekerjaan sendiri. Sistem yang tidak dipakai adalah sistem yang gagal.",
+    },
+    {
+      icon: ShieldCheck,
+      accent: "emerald",
+      title: "Bagaimana kalau data usaha saya bocor?",
+      text: "Akses dibatasi sesuai tugas, perubahan penting tercatat, dan cadangan data dibuat rutin. Cerita usaha dan kode Anda juga tidak kami bagikan.",
+    },
+    {
+      icon: FileSpreadsheet,
+      accent: "emerald",
+      title: "Bagaimana kalau ternyata saya belum perlu sistem?",
+      text: "Kami akan mengatakannya. Kalau Excel yang rapi masih cukup, itu yang kami sarankan.",
+    },
+  ],
+  stepsTitle: "Uang keluar setelah hasilnya Anda coba",
+  steps: [
+    {
+      icon: MessageCircle,
+      accent: "blue",
+      title: "1. Cerita",
+      text: "Anda jelaskan masalahnya. Kami bertanya balik dan memberi pendapat. Gratis.",
+    },
+    {
+      icon: Handshake,
+      accent: "blue",
+      title: "2. Sepakat",
+      text: 'Isi pekerjaan, harga, jadwal, dan arti "selesai" ditulis di kontrak.',
+    },
+    {
+      icon: Rocket,
+      accent: "emerald",
+      title: "3. Coba dan bayar",
+      text: "Satu tahap selesai, Anda coba, lalu bayar. Diulang sampai tahap terakhir.",
+    },
+    {
+      icon: LifeBuoy,
+      accent: "emerald",
+      title: "4. Pakai",
+      text: "Staf dilatih, semua akses diserahkan, dan bug diperbaiki selama masa garansi.",
+    },
+  ],
+  proof: {
+    title: "Sudah dipakai kerja, bukan hanya dipamerkan",
+    note: "Proyek dikerjakan oleh Ridwan Setio Budi. Hasil tiap usaha berbeda, tergantung data dan cara sistem dipakai.",
+    quote:
+      "Ia orang yang sangat bisa diandalkan dan tidak pernah meninggalkan tugas setengah jadi.",
+    quoteSource: "CTO PT Sukses Sistem Nusantara, tentang Ridwan.",
+  },
+  proofs: [
+    {
+      icon: Boxes,
+      accent: "blue",
+      title: "Sejak Januari 2024",
+      text: "Sistem stok multi-gudang dengan 9 modul dipakai klien setiap hari.",
+    },
+    {
+      icon: Clock,
+      accent: "emerald",
+      title: "1 jam jadi 10 menit",
+      text: "Waktu supervisor untuk satu kali pengecekan aktivitas afiliasi TikTok.",
+    },
+    {
+      icon: Smartphone,
+      accent: "amber",
+      title: "1 HP, 3 pekerjaan",
+      text: "Aplikasi kasir yang memindai barcode, memproses pembayaran, dan mencetak struk.",
+    },
+  ],
+  legality: {
+    title: "Cek nama dan nomornya sendiri",
+    intro: "Readonelabs adalah layanan pembuatan sistem dari PT Arta Harsika Niaga.",
+    companyName: "Nama perusahaan",
+    nib: "Nomor Induk Berusaha",
+    address: "Alamat",
+    payment: "Pembayaran",
+    paymentValue: "Hanya ke rekening atas nama PT",
+    verifyBefore: "Cocokkan di",
+    verifyAfter: ", situs resmi perizinan berusaha.",
+  },
+  person: {
+    title: "Anda bicara langsung dengan Ridwan",
+    paragraphs: [
+      "Ridwan Setio Budi membangun sistem Anda dan membalas pesan Anda. Tidak ada perantara, jadi tidak ada cerita yang hilang di tengah jalan.",
+      "S.Kom. Informatika, berdomisili di Magetan, Jawa Timur.",
+    ],
+    linkedin: "Lihat profil LinkedIn",
+  },
+  servicesTitle: "Masalah apa yang ingin Anda bereskan?",
+  services: [
+    {
+      icon: Store,
+      accent: "blue",
+      title: "Catatan kasir dan gudang tidak pernah cocok",
+      text: "Barang terjual di kasir, stok gudang ikut berubah.",
+      link: "Ceritakan kasir dan stok gudang",
+      problem: "cashier",
+    },
+    {
+      icon: FileSpreadsheet,
+      accent: "emerald",
+      title: "Lembur untuk mencocokkan angka",
+      text: "Nota, Excel, dan chat dicatat sekali, lalu laporannya tinggal dibuka.",
+      link: "Ceritakan rekap manual",
+      problem: "recap",
+    },
+    {
+      icon: ShoppingBag,
+      accent: "rose",
+      title: "Omzet besar, sisanya habis dipotong",
+      text: "Toko online sendiri untuk pembeli lama yang sudah percaya.",
+      link: "Ceritakan potongan marketplace",
+      problem: "marketplace",
+    },
+    {
+      icon: CalendarClock,
+      accent: "amber",
+      title: "Datang tepat waktu, dihitung telat",
+      text: "Absen tetap tersimpan saat internet mati, lalu diperiksa HR.",
+      link: "Ceritakan absensi karyawan",
+      problem: "attendance",
+    },
+    {
+      icon: AppWindow,
+      accent: "blue",
+      title: "Klien meminta website, Anda mengirim Instagram",
+      text: "Profil usaha yang siap diperiksa calon klien besar.",
+      link: "Ceritakan profil perusahaan",
+      problem: "profile",
+    },
+  ],
+  problems: {
+    cashier: "Kasir dan stok gudang",
+    recap: "Rekap manual",
+    marketplace: "Potongan marketplace",
+    attendance: "Absensi karyawan",
+    profile: "Profil perusahaan",
+    abandoned: "Pernah ditinggal developer",
+    other: "Lainnya",
+  },
+  contact: {
+    title: "Ceritakan masalah Anda",
+    text: "Tidak perlu tahu istilah teknis. Tulis apa yang sering salah, siapa yang mengerjakannya, dan apa akibatnya. Kami balas dengan pertanyaan lanjutan dan pendapat jujur.",
+    problem: "Masalah utama",
+    business: "Jenis usaha",
+    businessExample: "Contoh: toko bangunan, 2 gudang",
+    story: "Apa yang sering terjadi?",
+    storyExample: "Contoh: tiap akhir bulan stok semen selalu selisih",
+    send: "Kirim lewat WhatsApp",
+    note: "Pesan akan terbuka di WhatsApp. Halaman ini tidak menyimpan data Anda.",
+    message: ({ problem, business, story }) =>
+      `Halo Readonelabs.\nMasalah: ${problem}\nUsaha: ${business}\nCerita: ${story}`,
+  },
+  footer: {
+    home: "Beranda",
+    warning: "Peringatan:",
+    warningText:
+      "Kami tidak melayani pembuatan aplikasi judi, game berkedok judi, atau aplikasi penipuan.",
+  },
+};

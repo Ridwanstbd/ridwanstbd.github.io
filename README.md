@@ -1,6 +1,6 @@
 # Ridwanstbd.github.io
 
-Portofolio Ridwan Setio Budi. Dibangun dengan Next.js (App Router, TypeScript, CSS Modules) sebagai situs statis.
+Situs Readonelabs (PT Arta Harsika Niaga) dan proyek Ridwan Setio Budi. Dibangun dengan Next.js (App Router, TypeScript, CSS Modules) sebagai situs statis.
 
 ## Perintah
 
@@ -19,9 +19,9 @@ src/
   app/                 layout, halaman, dan CSS global (warna, tipografi)
   components/
     atoms/             elemen dasar: Button, Badge, Photo, Container, ...
-    molecules/         gabungan atom: ProjectCard, FaqItem, WhatsappCta, ...
-    organisms/         bagian halaman: HeroSection, WorkSection, ProjectDialog, ...
-    templates/         kerangka halaman: LandingTemplate
+    molecules/         gabungan atom: ProjectCard, DecisionItem, WhatsappCta, ...
+    organisms/         bagian halaman: WorkSection, ProjectDialog, readonelabs/, ...
+    templates/         kerangka halaman: ReadonelabsPage, RootDocument
   data/                semua isi halaman
   lib/                 fungsi bantu
   types/               tipe data
@@ -34,20 +34,18 @@ Komponen hanya mengimpor dari tingkat yang sama atau di bawahnya. Isi halaman ti
 
 | Yang diubah | File |
 |---|---|
-| Harga, email, nomor WhatsApp, teks tombol | `src/data/site.ts` |
-| Judul bagian, label, teks tombol | `src/data/ui.ts` |
+| Teks halaman | `src/data/readonelabs/en.ts` dan `id.ts` |
+| Nama merek, NIB, email dan alamat PT, lama garansi | `src/data/readonelabs/company.ts` |
+| Nomor WhatsApp, tombol WhatsApp di detail proyek | `src/data/site.ts` |
+| Teks blok proyek (judul, label, tombol) | `src/data/ui.ts` |
 | Proyek | satu file per proyek di `src/data/projects/`, lalu daftarkan di `index.ts` |
 | Teks Indonesia proyek | file bernama sama di `src/data/projects/id/`, lalu daftarkan di `index.ts`-nya |
-| Testimoni | `src/data/testimonials.ts` |
-| FAQ | `src/data/faqs.tsx` |
-| Profil | `src/data/about.ts` |
-| Terms & Privacy | `src/data/legal.ts` |
 
 Penjelasan tiap kolom proyek ada di `src/types/project.ts`.
 
 ## Bahasa
 
-Inggris ada di `/`, Indonesia di `/id/`. Keduanya memakai komponen yang sama dengan prop `lang`, dan setiap file di `data/` memuat teks `en` dan `id`.
+Inggris ada di `/`, Indonesia di `/id/`. Keduanya memakai `components/templates/ReadonelabsPage.tsx` dengan prop `lang`. Teksnya ada di `data/readonelabs/en.ts` dan `id.ts`, dan gayanya di `app/theme.css` yang mengikuti `docs/DESIGN.md`.
 
 Tautan proyek yang dibagikan memakai alamat halaman yang sedang dibuka, jadi bahasanya ikut terbawa: `/id/#proyek-...` selalu terbuka dalam bahasa Indonesia. Bagian `#proyek-...` dibuat dari judul Inggris dan sama di kedua bahasa.
 

@@ -8,6 +8,39 @@
   --font: -apple-system, "Segoe UI", Roboto, sans-serif;
   --pad: clamp(16px, 4vw, 40px);
   --gap: clamp(14px, 2.2vw, 24px);
+
+  /* Bentuk komponen bersama. Ditimpa oleh app/theme.css. */
+  --line: 2px solid #000;
+  --line-soft: 1px solid #d5d9e6;
+  --focus: 3px solid #000;
+  --surface: #fff;
+  --surface-solid: #fff;
+  --card-radius: 12px;
+  --card-shadow: none;
+  --card-hover-shift: translate(-3px, -3px);
+  --card-hover-shadow: 6px 6px 0 #000;
+  --button-bg: var(--acc);
+  --button-bg-hover: var(--acc-dark);
+  --button-radius: 10px;
+  --button-shadow: none;
+  --outline-radius: 8px;
+  --photo-radius: 6px;
+  --dialog-radius: 14px;
+  --dialog-backdrop: rgba(11, 13, 20, 0.72);
+  --dialog-blur: none;
+  --chip-active-bg: #111;
+  --chip-active-ink: #fff;
+  --badge-radius: 4px;
+  --badge-bg: #e6ebff;
+  --badge-ink: var(--acc-dark);
+  --badge-warning-bg: #ffe9c7;
+  --badge-warning-ink: #7a4300;
+  --note-bg: #fffbe6;
+  --code-bg: #eef1f8;
+  --success: #0f7a3a;
+  --success-bg: #effaf3;
+  --section-space: clamp(40px, 7vw, 96px);
+  --section-soft-bg: var(--soft);
 }
 *,
 *::before,

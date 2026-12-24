@@ -1,8 +1,8 @@
 .section {
-  padding: clamp(40px, 7vw, 96px) 0;
+  padding: var(--section-space) 0;
 }
 .soft {
-  background: var(--soft);
+  background: var(--section-soft-bg);
 }
 @media print {
   .section {

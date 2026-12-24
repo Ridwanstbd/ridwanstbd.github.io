@@ -1,22 +1,8 @@
 import type { Lang } from "@/types/lang";
 
-/** Judul bagian, label, dan teks tombol. */
+/** Teks blok proyek dan tombol bahasa. Teks halaman lainnya ada di data/readonelabs/. */
 const en = {
   languageSwitch: "Change language",
-  hero: {
-    title: "Your backlog keeps growing. Hand the build to a developer who ships to production.",
-    intro:
-      "I'm Ridwan, a remote fullstack developer (Laravel, Go, Node.js, React / Next.js, React Native). I build POS, inventory, e-commerce and mobile systems that real businesses use every day, not demos that stay on a laptop.",
-    ctaNote:
-      "Opens a WhatsApp chat with me and the first message already started. Just describe what you need and hit send.",
-    workLink: "See my work first",
-    imageAlt: "Affiliate dashboard on a laptop and its product catalogue on a phone",
-  },
-  problem: {
-    title: "Sound familiar?",
-    closing:
-      "Every week that drags on costs you money and time you could spend growing the business, or at home with your family.",
-  },
   work: {
     title: "Selected work",
     intro:
@@ -53,6 +39,9 @@ const en = {
     close: "Close project details",
     previous: "Previous project",
     next: "Next project",
+    /** Label di layar HP. */
+    previousShort: "Previous project",
+    nextShort: "Next project",
     decisions: "Key decisions",
     smallerCalls: "Smaller calls in the same project",
     lesson: "What I'd do differently",
@@ -62,50 +51,10 @@ const en = {
     rejected: "Rejected",
     why: "Why:",
   },
-  benefitsTitle: "What changes when I'm on your project",
-  howIWork: { title: "How I work", improvements: "What I'm still improving" },
-  testimonials: {
-    title: "What people I've worked with say",
-    translated: "Translated from the original.",
-    photoOf: (name: string) => `Photo of ${name}`,
-    verify: "Verify:",
-  },
-  about: {
-    title: "Who you'll be working with",
-    contact: "Contact details",
-    address: "Address:",
-    proofs: "Work you can verify yourself",
-    proofsNote: "(copy the address into your browser):",
-  },
-  pricing: {
-    title: "Pricing",
-    schemes:
-      "Pay the way that suits you: hourly, monthly contract, milestones, or a fixed price per project",
-  },
-  faqTitle: "Questions clients usually ask",
-  closing: {
-    title: "Tell me what's stuck in your backlog",
-    text: "A few lines is enough: what your business does, what you need built, and when you'd like it live.",
-  },
 };
 
 const id: typeof en = {
   languageSwitch: "Ganti bahasa",
-  hero: {
-    title:
-      "Backlog Anda terus menumpuk. Serahkan ke developer yang mengerjakannya sampai production.",
-    intro:
-      "Saya Ridwan, developer fullstack remote (Laravel, Go, Node.js, React / Next.js, React Native). Saya membangun sistem POS, inventaris, e-commerce, dan mobile yang dipakai bisnis sungguhan setiap hari, bukan demo yang hanya berjalan di laptop.",
-    ctaNote:
-      "Membuka chat WhatsApp dengan saya dan pesan pembuka yang sudah terisi. Cukup jelaskan kebutuhan Anda, lalu kirim.",
-    workLink: "Lihat hasil kerja saya dulu",
-    imageAlt: "Dasbor afiliasi di laptop dan katalog produknya di HP",
-  },
-  problem: {
-    title: "Pernah mengalami ini?",
-    closing:
-      "Setiap minggu yang berlarut-larut memakan uang dan waktu yang bisa Anda pakai untuk mengembangkan bisnis, atau bersama keluarga di rumah.",
-  },
   work: {
     title: "Proyek pilihan",
     intro:
@@ -145,6 +94,8 @@ const id: typeof en = {
     close: "Tutup detail proyek",
     previous: "Proyek sebelumnya",
     next: "Proyek berikutnya",
+    previousShort: "Pryk sljtnya",
+    nextShort: "Pryk brktnya",
     decisions: "Keputusan utama",
     smallerCalls: "Keputusan kecil di proyek yang sama",
     lesson: "Yang akan saya lakukan secara berbeda",
@@ -153,31 +104,6 @@ const id: typeof en = {
     chosen: "Dipilih",
     rejected: "Ditolak",
     why: "Alasannya:",
-  },
-  benefitsTitle: "Yang berubah saat saya mengerjakan proyek Anda",
-  howIWork: { title: "Cara saya bekerja", improvements: "Yang masih saya perbaiki" },
-  testimonials: {
-    title: "Kata orang yang pernah bekerja dengan saya",
-    translated: "Diterjemahkan dari teks aslinya dalam bahasa Inggris.",
-    photoOf: (name) => `Foto ${name}`,
-    verify: "Verifikasi:",
-  },
-  about: {
-    title: "Dengan siapa Anda akan bekerja",
-    contact: "Kontak",
-    address: "Alamat:",
-    proofs: "Hasil kerja yang bisa Anda cek sendiri",
-    proofsNote: "(salin alamatnya ke browser):",
-  },
-  pricing: {
-    title: "Harga",
-    schemes:
-      "Bayar dengan cara yang cocok untuk Anda: per jam, kontrak bulanan, per milestone, atau harga tetap per proyek",
-  },
-  faqTitle: "Pertanyaan yang sering diajukan klien",
-  closing: {
-    title: "Ceritakan apa yang tertahan di backlog Anda",
-    text: "Beberapa baris saja cukup: apa bisnis Anda, apa yang perlu dibangun, dan kapan Anda ingin sistemnya mulai dipakai.",
   },
 };
 

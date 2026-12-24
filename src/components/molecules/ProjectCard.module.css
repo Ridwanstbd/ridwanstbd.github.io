@@ -4,15 +4,16 @@
   flex-direction: column;
   height: 100%;
   padding: clamp(14px, 1.6vw, 18px);
-  border: 2px solid #000;
-  border-radius: 12px;
-  background: #fff;
+  border: var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
 }
 .card:has(.open:focus-visible) {
-  outline: 3px solid #000;
+  outline: var(--focus);
   outline-offset: 3px;
 }
 .cover {
@@ -71,7 +72,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: var(--card-radius);
 }
 .open:focus-visible {
   outline: none;
@@ -83,8 +84,8 @@
 }
 @media (hover: hover) {
   .clickable:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 #000;
+    transform: var(--card-hover-shift);
+    box-shadow: var(--card-hover-shadow);
   }
 }
 @media (prefers-reduced-motion: reduce) {

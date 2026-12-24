@@ -3,10 +3,10 @@
   max-width: none;
   max-height: min(92vh, calc(100dvh - 24px));
   padding: 0;
-  border: 2px solid #000;
-  border-radius: 14px;
+  border: var(--line);
+  border-radius: var(--dialog-radius);
   color: var(--ink);
-  background: #fff;
+  background: var(--surface-solid);
   overflow: hidden;
 }
 .dialog[open] {
@@ -14,7 +14,8 @@
   flex-direction: column;
 }
 .dialog::backdrop {
-  background: rgba(11, 13, 20, 0.72);
+  background: var(--dialog-backdrop);
+  backdrop-filter: var(--dialog-blur);
 }
 .close {
   position: absolute;
@@ -23,15 +24,15 @@
   z-index: 2;
   width: 44px;
   height: 44px;
-  border: 2px solid #000;
+  border: var(--line);
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface-solid);
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
 }
 .close:focus-visible {
-  outline: 3px solid #000;
+  outline: var(--focus);
   outline-offset: 2px;
 }
 @media (hover: hover) {
@@ -66,8 +67,20 @@
   justify-content: space-between;
   gap: 8px;
   padding: 10px clamp(12px, 2vw, 20px);
-  border-top: 2px solid #000;
-  background: #fff;
+  border-top: var(--line);
+  background: var(--surface-solid);
+}
+.short {
+  display: none;
+}
+/* Mencakup HP 6,7 inci (lebar 412-440px) dan yang lebih kecil. */
+@media (max-width: 480px) {
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
 }
 @media (max-width: 719px) {
   .nav {

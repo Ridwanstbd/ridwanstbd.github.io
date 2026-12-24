@@ -19,13 +19,13 @@
   align-items: flex-start;
   margin-bottom: 8px;
   padding: 10px 12px;
-  border: 1px solid #d5d9e6;
+  border: var(--line-soft);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
 }
 .options .chosen {
-  border: 2px solid #0f7a3a;
-  background: #effaf3;
+  border: 2px solid var(--success);
+  background: var(--success-bg);
 }
 .label {
   flex: none;
@@ -38,7 +38,7 @@
   font-weight: 700;
 }
 .chosen .label {
-  background: #0f7a3a;
+  background: var(--success);
   color: #fff;
 }
 .reason {

@@ -1,50 +1,31 @@
 .switch {
-  position: fixed;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  z-index: 11;
   display: flex;
-  border: 2px solid #000;
-  border-radius: 10px;
-  background: #fff;
+  border: var(--line);
+  border-radius: var(--outline-radius);
+  background: var(--surface);
   overflow: hidden;
 }
 .option {
   display: grid;
   place-items: center;
-  min-width: 44px;
+  min-width: 40px;
   min-height: 44px;
-  color: var(--ink);
-  font-size: 15px;
+  color: var(--mute);
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
 .option[aria-current] {
-  background: var(--acc);
-  color: #fff;
+  background: var(--chip-active-bg);
+  color: var(--chip-active-ink);
 }
 .option:focus-visible {
-  outline: 3px solid #000;
-  outline-offset: -5px;
-}
-.option[aria-current]:focus-visible {
-  outline-color: #fff;
+  outline: var(--focus);
+  outline-offset: -4px;
 }
 @media (hover: hover) {
   .option:not([aria-current]):hover {
     background: var(--hover);
-  }
-}
-@media (max-width: 767px) {
-  /* Naik di atas CTA melayang supaya tidak saling menutupi. */
-  body:has([data-sticky-cta]) .switch {
-    bottom: calc(86px + env(safe-area-inset-bottom));
-  }
-}
-@media (min-width: 768px) {
-  .switch {
-    top: 14px;
-    bottom: auto;
   }
 }
 @media print {

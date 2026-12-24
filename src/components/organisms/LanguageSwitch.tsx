@@ -8,14 +8,14 @@ import styles from "./LanguageSwitch.module.css";
 
 /** Bagian yang sedang dibaca, supaya ganti bahasa tidak kembali ke atas. Hero = tanpa hash. */
 function currentSectionHash() {
-  const [, ...sections] = document.querySelectorAll("main > section[id]");
+  const [, ...sections] = document.querySelectorAll("main section[id]");
   const current = sections
     .filter((section) => section.getBoundingClientRect().top <= window.innerHeight / 2)
     .pop();
   return current ? `#${current.id}` : "";
 }
 
-/** Pindah ke halaman bahasa lain. Kanan bawah di HP, kanan atas di tablet dan desktop. */
+/** Pindah ke halaman bahasa lain. Tampil di header. */
 export function LanguageSwitch({ lang }: { lang: Lang }) {
   function keepSection(event: MouseEvent<HTMLAnchorElement>) {
     event.currentTarget.hash = currentSectionHash();

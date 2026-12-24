@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Grid } from "@/components/atoms/Grid";
@@ -9,6 +10,7 @@ import { ProjectCard } from "@/components/molecules/ProjectCard";
 import { Section } from "@/components/molecules/Section";
 import { ui } from "@/data/ui";
 import { projectHash } from "@/lib/project-hash";
+import { stagger } from "@/lib/stagger";
 import type { Lang } from "@/types/lang";
 import type { LocalizedProject } from "@/types/project";
 import { ProjectDialog } from "./ProjectDialog";
@@ -83,9 +85,28 @@ export function WorkSection({ lang, projects }: WorkSectionProps) {
         onChange={changeCategory}
       />
       <Grid>
-        {visible.map((project) => (
-          <ProjectCard key={project.title} project={project} lang={lang} onOpen={open} />
-        ))}
+        {/* Kartu bergeser ke posisi barunya saat filter diganti. */}
+        <AnimatePresence mode="popLayout">
+          {visible.map((project, index) => (
+            <motion.div
+              key={project.slug}
+              data-reveal
+              layout
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: { duration: 0.45, delay: stagger(index) },
+              }}
+              viewport={{ once: true }}
+              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+              transition={{ layout: { type: "spring", stiffness: 260, damping: 28 } }}
+            >
+              <ProjectCard project={project} lang={lang} onOpen={open} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </Grid>
       {visible.length < filtered.length && (
         <Button className={styles.more} onClick={() => setShowAll(true)}>

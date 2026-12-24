@@ -1,5 +1,5 @@
-import { HomePage } from "@/components/templates/HomePage";
+import { ReadonelabsPage } from "@/components/templates/ReadonelabsPage";
 
 export default function Page() {
-  return <HomePage lang="en" />;
+  return <ReadonelabsPage lang="en" />;
 }
