@@ -9,9 +9,9 @@ export const whatsappEcommerce: Project = {
   problem:
     "Selling through chat meant shipping costs, waybills and vouchers were handled manually.",
   solution:
-    "WhatsApp OTP login, JNE courier API for shipping cost, waybills and tracking, QR vouchers, Docker deployment.",
+    "WhatsApp OTP login, JNE courier API for shipping cost, waybills and tracking, and QR vouchers.",
   result: "Delivered through 35 reviewed pull requests",
-  stack: "Laravel 11, Docker, JNE API",
+  stack: "Laravel 11, JNE API",
   link: "eleanorfarm.com",
   demoUrl: "https://eleanorfarm.com",
   cover: "placeholder",

@@ -22,7 +22,7 @@ Tugas: buat halaman `/hire` (Inggris) dan `/id/hire` (Indonesia) di situs ridwan
 | WhatsApp               | +62 857-0441-2510                                                                                                                                                              |
 | LinkedIn               | https://linkedin.com/in/ridwansetiobudi                                                                                                                                        |
 | GitHub                 | https://github.com/ridwanstbd                                                                                                                                                  |
-| File CV                | EN: https://drive.google.com/file/d/112gFuIPhVEpO3g-DaLjEFAHE0cEAQHLY/view?usp=sharing ID : https://drive.google.com/file/d/1wNNWIEMIdIGJIHkyGSjmwJmUy6Y49RyL/view?usp=sharing |
+| File CV                | EN: https://drive.google.com/file/d/1C8a3INqg_ga-R_p_2eOQPs0hP10iF-sP/view?usp=sharing ID : https://drive.google.com/file/d/17Xepe5IxR_WZtmwqd2T-kxMMj1FbmmP9/view?usp=sharing |
 | Jenis kerja            | penuh waktu dan kontrak                                                                                                                                                        |
 | Lokasi kerja           | Remote APAC juga bisa WFO Solo Raya dan Jawa Timur                                                                                                                             |
 | Bisa mulai             | 7 Januari 2027                                                                                                                                                                 |
@@ -95,12 +95,12 @@ Saya Ridwan Setio Budi. Sejak Januari 2024 saya membangun sistem stok, kasir, e-
 
 **Peran:** Developer tunggal untuk PT Eleanor Project Global Indonesia
 **Waktu:** Juni 2024 sampai Oktober 2025
-**Stack:** Laravel 11, Docker, API JNE
+**Stack:** Laravel 11, API JNE
 **Tautan:** https://eleanorfarm.com
 
 **Masalah:** Ongkir, resi, dan voucher diurus manual karena penjualan dilakukan lewat chat.
 
-**Yang saya kerjakan:** Login OTP WhatsApp, integrasi JNE untuk ongkir, resi, dan pelacakan, voucher QR, serta deployment dengan Docker.
+**Yang saya kerjakan:** Login OTP WhatsApp, integrasi JNE untuk ongkir, resi, dan pelacakan, serta voucher QR.
 
 **Hasil:** Dikirim melalui 35 pull request yang di-review.
 
@@ -117,7 +117,7 @@ Tautan: **Lihat semua proyek** → `/id/#karya`
 - **Backend:** PHP, Laravel, CodeIgniter 4, Go, Node.js, REST API, JWT
 - **Data:** MySQL (termasuk triggers), Redis
 - **Mobile dan frontend:** React Native, Bootstrap
-- **Deployment:** Docker, rilis Google Play
+- **Deployment:** VPS, rilis Google Play
 - **Integrasi:** kurir JNE, OTP WhatsApp, WordPress REST API
 
 ## Cara saya bekerja
@@ -214,12 +214,12 @@ I'm Ridwan Setio Budi. Since January 2024 I've built stock, point-of-sale, e-com
 
 **Role:** Solo developer for PT Eleanor Project Global Indonesia
 **When:** June 2024 to October 2025
-**Stack:** Laravel 11, Docker, JNE API
+**Stack:** Laravel 11, JNE API
 **Link:** https://eleanorfarm.com
 
 **Problem:** Selling through chat meant shipping costs, waybills and vouchers were handled manually.
 
-**What I did:** Built WhatsApp OTP login, JNE integration for shipping costs, waybills and tracking, QR vouchers, and Docker deployment.
+**What I did:** Built WhatsApp OTP login, JNE integration for shipping costs, waybills and tracking, and QR vouchers.
 
 **Result:** Delivered through 35 reviewed pull requests.
 
@@ -236,7 +236,7 @@ Link: **See all projects** → `/#karya`
 - **Backend:** PHP, Laravel, CodeIgniter 4, Go, Node.js, REST APIs, JWT
 - **Data:** MySQL (including triggers), Redis
 - **Mobile and frontend:** React Native, Bootstrap
-- **Deployment:** Docker, Google Play releases
+- **Deployment:** VPS, Google Play releases
 - **Integrations:** JNE courier, WhatsApp OTP, WordPress REST API
 
 ## How I work

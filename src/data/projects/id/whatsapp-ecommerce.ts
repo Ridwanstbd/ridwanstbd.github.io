@@ -6,9 +6,9 @@ export const whatsappEcommerce: ProjectTranslation = {
   period: "Jun 2024 – Okt 2025",
   problem: "Berjualan lewat chat membuat ongkir, resi, dan voucher ditangani secara manual.",
   solution:
-    "Login OTP WhatsApp, API kurir JNE untuk ongkir, resi, dan pelacakan, voucher QR, deployment dengan Docker.",
+    "Login OTP WhatsApp, API kurir JNE untuk ongkir, resi, dan pelacakan, serta voucher QR.",
   result: "Diselesaikan lewat 35 pull request yang di-review",
-  stack: "Laravel 11, Docker, API JNE",
+  stack: "Laravel 11, API JNE",
   decisions: [
     {
       title: "Laporkan batasan integrasi sebelum membangun di sekitarnya",
